@@ -26,6 +26,7 @@ body#index {
     background: var(--paper);
     color: var(--ink);
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.6;
     padding-top: 76px;
     padding-bottom: var(--footer-height)
@@ -139,7 +140,8 @@ main {
 }
 
 .eyebrow {
-    font-size: .68rem;
+    /* font-size: .68rem; */
+    font-size: 1.25rem;
     letter-spacing: .19em;
     text-transform: uppercase;
     color: #9aa9d0;
@@ -196,7 +198,8 @@ main {
 .count {
     color: var(--muted);
     font-variant-numeric: tabular-nums;
-    font-size: .8rem
+    /* font-size: .8rem; */
+    font-size: 1.45rem;
 }
 
 .site-map {
@@ -216,22 +219,24 @@ main {
 
 .directory-card h3 {
     margin: 0 0 .65rem;
-    font-size: 1.15rem;
-    font-weight: 500
+    font-size: 1.5rem;
+    font-weight: 500;
 }
 
 .directory-card p,
 .section-intro {
     margin: 0;
     color: var(--muted);
-    font-size: .9rem
+    /* font-size: .9rem; */
+    font-size: 1.45rem;
 }
 
 .directory-card small {
     display: block;
     color: #8394c5;
     margin-top: 1rem;
-    font-size: .68rem;
+    /* font-size: .68rem; */
+    font-size: 1rem;
     letter-spacing: .1em;
     text-transform: uppercase
 }
@@ -256,7 +261,8 @@ main {
 
 .journey-card p {
     color: var(--muted);
-    font-size: .85rem
+    /* font-size: .85rem; */
+    font-size: .85rem;
 }
 
 .journey-steps {
@@ -264,7 +270,8 @@ main {
     flex-wrap: wrap;
     gap: .45rem;
     align-items: center;
-    font-size: .78rem
+    /* font-size: .78rem; */
+    font-size: 1rem;
 }
 
 .journey-steps a {
@@ -285,7 +292,7 @@ main {
 }
 
 .filter-row input {
-    width: min(100%, 420px);
+    width: min(100%, 420px) !important;
     background: #111722;
     color: var(--ink);
     border: 1px solid var(--line);
@@ -296,7 +303,8 @@ main {
 
 .filter-row span {
     color: var(--muted);
-    font-size: .8rem
+    /* font-size: .8rem; */
+    font-size: 1rem;
 }
 
 .sandbox-list {
@@ -315,14 +323,16 @@ main {
     background: rgba(224, 233, 254, .045);
     border: 1px solid var(--line);
     text-decoration: none;
-    font-size: .85rem;
+    /* font-size: .85rem; */
+    font-size: 1rem;
     overflow-wrap: anywhere
 }
 
 .sandbox-item small {
     flex-shrink: 0;
     color: #91a0c7;
-    font-size: .65rem;
+    /* font-size: .65rem; */
+    font-size: .95rem;
     text-transform: uppercase;
     letter-spacing: .08em
 }
@@ -350,7 +360,8 @@ main {
 }
 
 .affiliate-link small {
-    font-size: .68rem;
+    /* font-size: .68rem; */
+    font-size: .95rem;
     color: var(--muted)
 }
 
@@ -368,7 +379,7 @@ main {
 
 .parallax-footer {
     position: fixed;
-    z-index: 0;
+    z-index: 0 !important;
     left: 0;
     right: 0;
     bottom: 0;
@@ -377,6 +388,10 @@ main {
     /* border-top: 1px solid rgba(224,233,254,.2); */
     display: flex;
     align-items: center;
+}
+
+.parallax-footer a {
+    border-bottom: none !important;
 }
 
 .footer-inner {
@@ -391,7 +406,7 @@ main {
 }
 
 .footer-mark {
-    font-size: 1.3rem;
+    font-size: 1.53rem;
     letter-spacing: .12em;
     text-decoration: none;
     font-weight: 400
@@ -400,18 +415,21 @@ main {
 .footer-note {
     margin: .3rem 0 0;
     color: var(--muted);
-    font-size: .75rem
+    /* font-size: .75rem; */
+    font-size: 1.5rem;
 }
 
 .footer-nav {
     display: flex;
     gap: 1.5rem;
     flex-wrap: wrap;
-    font-size: .85rem
+    /* font-size: .85rem; */
+    font-size: 1.5rem;
 }
 
 .footer-nav a {
-    text-decoration: none
+    text-decoration: none !important;
+    border-bottom: none !important;
 }
 
 .back-top {
@@ -430,7 +448,7 @@ main {
 .footer-inner>small {
     grid-column: 1/-1;
     color: #78839c;
-    font-size: .68rem
+    font-size: 1.25rem;
 }
 
 .top-anchor {
