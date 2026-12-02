@@ -194,14 +194,14 @@ main {
 }
 
 .journey-card h3 {
-    font-size: 1rem;
+    font-size: 1.5rem;
     margin: .25rem 0
 }
 
 .journey-card p {
     color: var(--muted);
     /* font-size: .85rem; */
-    font-size: .85rem;
+    font-size: 1.25rem;
 }
 
 .journey-steps {
@@ -210,7 +210,7 @@ main {
     gap: .45rem;
     align-items: center;
     /* font-size: .78rem; */
-    font-size: 1rem;
+    font-size: 1.25rem;
 }
 
 .journey-steps a {
