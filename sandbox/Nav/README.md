@@ -56,19 +56,19 @@ Important findings:
 2. `greybox/js/main.js` is a large bundled legacy script, not a navbar-only file. It includes the site's custom navbar initialization and menuAim interaction. The navbar code calls `menuAim()`, Bootstrap's `dropdown("toggle")`, jQuery event methods, `css()`, `toggleClass()`, and `fadeToggle()`.
 3. The navbar code also uses Modernizr's `mq()` helper to distinguish wider-screen behavior from touch/mobile behavior.
 4. The same `main.js` bundle includes other unrelated features (including carousel/swipe, picturefill, Google Maps, and inactive-tab title behavior). It should not be copied wholesale into a future modular navbar.
-5. The page's Bootstrap 3 JavaScript CDN include is commented out. The dropdown plugin behavior appears to be supplied by the legacy `main.js` bundle itself; this must be verified in a browser before treating Bootstrap JS as an independent dependency.
+5. The page's Bootstrap 3 JavaScript CDN include is commented out. The legacy `main.js` bundle itself contains the Bootstrap dropdown plugin implementation (`a.fn.dropdown`) and its data API, as well as the custom menuAim plugin. A separate Bootstrap JS include is therefore not required for this source page's navbar.
 6. The HTML includes jQuery 1.11.3 twice in different places: WordPress's `jquery.js?ver=1.11.3` in the head and Google's CDN `jquery.min.js` near the end of the body. It also loads jQuery Migrate 1.2.1 after the head copy. This is redundant and can create plugin-instance conflicts if plugins are attached to one jQuery instance and a second instance later replaces the global `window.jQuery` / `window.$`.
 
 ### Which jQuery file is actually used?
 
-The markup alone does **not** prove which copy is ultimately used by every script. The two jQuery URLs both identify version 1.11.3, but they are separate script downloads and therefore separate runtime instances.
+The two jQuery URLs both identify version 1.11.3, but they are separate script downloads and therefore separate runtime instances. The navbar's jQuery instance can be identified by script order: the head's WordPress-hosted jQuery is the global when `main.js` runs, so the navbar initialization and its plugin closures use that first instance. The later Google CDN copy replaces the global only for scripts that execute after it.
 
 The order is significant:
 
 - Head: WordPress jQuery 1.11.3 → jQuery Migrate 1.2.1.
 - End of body: `sandbox.js` → `main.js` → quote/contact scripts → commented Bootstrap JS → Google CDN jQuery 1.11.3 → typed-content → theme.js (and KUMO on the source page).
 
-The navbar initialization in `main.js` executes against the jQuery global present when that file runs. The later CDN include then replaces the global jQuery reference for scripts that execute afterward. Existing event handlers registered by the earlier instance may remain attached, but plugins/data attached to that earlier instance are not automatically transferred to the later one. This ordering is a prime suspect for inconsistent behavior and should be tested by removing one copy at a time.
+The navbar initialization in `main.js` executes against the WordPress jQuery 1.11.3 instance from the head (with Migrate 1.2.1 attached). `sandbox.js` also runs before `main.js`, so its back-to-top handlers use that same first instance. The later Google CDN jQuery 1.11.3 copy replaces the global only after the navbar code has initialized; scripts loaded after it (such as `typed-content.js` and `theme.js`) use the second instance. The earlier handlers continue to exist, but plugins/data attached to the first instance are not transferred to the second. For the navbar specifically, the first WordPress copy is the one in use; the second copy is redundant for this page's nav.
 
 ### Likely jQuery / plugin features used
 
@@ -92,7 +92,7 @@ jQuery Migrate is a compatibility layer for older jQuery APIs. Its presence indi
 - [menuAim](https://github.com/kamens/jQuery-menu-aim) — hover-intent menu plugin used by the bundled navbar code.
 - [Modernizr](https://modernizr.com/docs) — feature detection; the source specifically calls `Modernizr.mq()`.
 
-The page includes jQuery 1.11.3 and Migrate 1.2.1 by URL/version marker. The bundled `main.js` does not expose a clear standalone dependency manifest, so exact internal library versions and the bundle's full composition remain to be confirmed from source/license headers and browser inspection.
+The page includes jQuery 1.11.3 and Migrate 1.2.1 by URL/version marker. `greybox/js/main.js` is not a second jQuery core: it is a plugin/site bundle that expects a preloaded jQuery global. Its contents include menuAim, Bootstrap 3 dropdown logic, jQuery Mobile touch/swipe helpers, and other unrelated site plugins. The exact build/version metadata for every bundled plugin still needs confirmation from source/license headers and browser inspection.
 
 ## Local dependency preservation
 
