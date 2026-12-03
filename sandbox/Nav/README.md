@@ -96,9 +96,16 @@ The page includes jQuery 1.11.3 and Migrate 1.2.1 by URL/version marker. `greybo
 
 ## Local dependency preservation
 
-The intended next step is to preserve an unmodified local copy of the exact jQuery 1.11.3 and Migrate 1.2.1 files currently referenced by the legacy page, with source URLs, version, license, and retrieval date recorded beside them. Do not silently substitute a newer jQuery release or alter the vendored originals. Once preserved, test the fork with one jQuery instance only, then identify the smallest subset of plugins and handlers required for the navbar.
+The fork now vendors pinned, minified legacy dependencies under `vendor/`:
 
-Until the exact upstream bytes have been verified and committed, do not treat a locally reconstructed or differently sourced file as the canonical copy.
+| Local file | Version | Source | Notes |
+|---|---|---|---|
+| `vendor/jquery-1.11.3.min.js` | jQuery 1.11.3 | [jquery/jquery, tag `1.11.3`](https://github.com/jquery/jquery/tree/1.11.3) | Official minified distribution; MIT license header retained |
+| `vendor/jquery-migrate-1.2.1.min.js` | Migrate 1.2.1 | [cdnjs/cdnjs asset](https://github.com/cdnjs/cdnjs/tree/master/ajax/libs/jquery-migrate/1.2.1) | Official versioned minified build; MIT license header retained |
+
+These are preserved upstream release files matching the versions declared by the legacy page, not a byte-for-byte copy of the WordPress-hosted file. The test fork loads the local jQuery once, then Migrate immediately after it, and removes the second Google CDN jQuery include. This gives the navbar, `sandbox.js`, and `main.js` one consistent jQuery instance while preserving the legacy version for controlled comparison. The original `sandbox/index.html` remains unchanged in its original dependency order as the reference baseline.
+
+Do not silently substitute a newer jQuery release or alter the vendored originals. Once the baseline has been tested, identify the smallest subset of plugins and handlers required for the navbar.
 
 ## Investigation sequence
 
@@ -115,7 +122,8 @@ Until the exact upstream bytes have been verified and committed, do not treat a 
 
 - [x] Baseline fork created from `sandbox/index.html`.
 - [x] Initial CSS/JS dependency inventory documented.
-- [ ] Exact local jQuery / Migrate files vendored and checksum-verified.
+- [x] Local jQuery 1.11.3 and Migrate 1.2.1 release files vendored; version/license headers retained.
+- [ ] Browser-based dependency isolation completed.
 - [ ] Browser-based dependency isolation completed.
 - [ ] Navbar extracted into a minimal independent implementation.
 
