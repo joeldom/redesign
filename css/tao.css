@@ -78,9 +78,8 @@ body.dark-mode .palette-darkolive.雲血 h2,
 body.dark-mode .palette-darkolive.雲血 h3,
 body.dark-mode .palette-darkolive.雲血 h4,
 body.dark-mode .palette-darkolive.雲血 h5,
-body.dark-mode .palette-darkolive.雲血 h6,
-{
-    color: #a92121;
+body.dark-mode .palette-darkolive.雲血 h6 {
+    color: #a92121 !important;
 }
 
 
