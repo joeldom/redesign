@@ -1,5 +1,4 @@
 /* NAV V1 — isolated navigation presentation and state rules. */
-.nav-v1-page { min-height: 100vh; }
 .nav-v1-inner {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 72px; padding: 0 28px;
@@ -40,13 +39,6 @@
 .nav-v1-inner .navbar-toggle[aria-expanded="true"] .ventnav svg { transform: rotate(45deg); }
 .nav-v1-inner .navbar-toggle:focus-visible,
 .nav-v1-inner a:focus-visible { outline: 2px solid var(--brand-blue, #1a3acc); outline-offset: 4px; }
-.nav-v1-content { max-width: 760px; margin: 0 auto; padding: 150px 28px 80px; color: #e8e8e8; }
-.nav-v1-content h1 { color: #fff; }
-.nav-v1-kicker { color: #a6a6a6; font-size: .8rem; letter-spacing: .14em; }
-.nav-v1-note {
-  margin-top: 2rem; padding: 1rem; border-left: 3px solid var(--brand-blue, #1a3acc);
-  background: rgba(255,255,255,.06);
-}
 @media (max-width: 767px) {
   .nav-v1-inner { min-height: 64px; padding: 0 18px; }
   .nav-v1-inner .navbar-toggle {
@@ -66,7 +58,6 @@
     padding: 4px 0 8px 14px; background: rgba(255,255,255,.045);
     border: 0; box-shadow: none;
   }
-  .nav-v1-content { padding: 112px 22px 60px; }
 }
 @media (min-width: 768px) {
   .nav-v1-inner .navbar-toggle { display: none !important; }
