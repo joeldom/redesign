@@ -152,6 +152,16 @@ Do not silently substitute a newer jQuery release or alter the vendored original
 8. Verify desktop hover, click, touch, keyboard, focus, responsive layout, and parent/child link behavior.
 
 
+## V1 standalone extraction
+
+The first independent implementation now lives in [v1/](./v1/). It has its own [index.html](./v1/index.html), [nav.js](./v1/nav.js), and [nav-v1.css](./v1/nav-v1.css).
+
+V1 intentionally does not load jQuery, Migrate, Bootstrap JavaScript, menuAim, Modernizr, or the legacy main.js bundle. It uses native browser APIs for dropdowns, responsive state, keyboard Escape handling, and the mobile toggle. The custom nine-triangle .ventnav artwork is retained.
+
+The legacy main.js script remains in the V1 HTML as a commented-out comparison reference, with an adjacent explanation. Do not enable it while nav.js is active: main.js bundles jQuery 1.10.2 and registers its own navbar handlers. For a deliberate fallback test, disable nav.js before enabling main.js. The parent Nav page remains the legacy baseline; V1 is a separate experiment.
+
+The initial desktop hover implementation uses pointer enter/leave with a short close delay rather than menuAim's pointer-trajectory logic. This is an intentional first approximation and must be compared against the original before deciding whether to implement a more sophisticated hover-intent algorithm.
+
 ## Custom `.ventnav` nine-triangle icon
 
 The `.ventnav` class is intentional project-specific styling for Joel's custom SVG navigation icon: a nine-triangle design created to replace the stock hamburger icon. It is not a Bootstrap icon class and should not be treated as a missing or mismatched selector.
@@ -185,6 +195,7 @@ Do not assume that desktop dark-mode styling automatically covers the expanded m
 - [x] Initial CSS/JS dependency inventory documented.
 - [x] Local jQuery 1.11.3 and Migrate 1.2.1 release files vendored; version/license headers retained.
 - [ ] Browser-based dependency isolation completed.
-- [ ] Navbar extracted into a minimal independent implementation.
+- [x] First standalone navbar extraction created in `v1/`.
+- [ ] Browser-tested and compared against the legacy baseline.
 
 This README is the working design and investigation record. Update it as findings become confirmed; distinguish observed behavior from hypotheses.
