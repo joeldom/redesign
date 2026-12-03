@@ -35,7 +35,7 @@ The original `sandbox/index.html` loads these local stylesheets:
 
 | File | Initial assessment |
 |---|---|
-| `greybox/css/coma.css` | Bootstrap 3-era base/layout styles and navbar/dropdown/collapse structural rules; also contains extensive unrelated site styling |
+| `greybox/css/coma.css` | Bootstrap 3-era base/layout styles and navbar/dropdown/collapse structural rules; also contains extensive unrelated site styling. Its header explicitly says **DO NOT WORK IN THIS FILE**—treat it as a reference and extract only the needed rules elsewhere |
 | `css/tao.css` | General site layout helpers; the navbar-specific match found so far is `body.with-navbar` |
 | `css/lib.css` | Not yet isolated; inspect for utility or component dependencies before removing |
 | `css/sandbox.css` | Clear navbar-specific visual overrides, including link typography, brand SVG, and `#sandbox.parallax #navbar` |
@@ -53,11 +53,72 @@ The source page loads Modernizr, the WordPress-hosted jQuery 1.11.3 file, jQuery
 Important findings:
 
 1. `js/sandbox.js` uses jQuery for the **back-to-top** control: document ready, window scroll, `fadeIn()`, `fadeOut()`, click handling, and `animate({ scrollTop })`. It does not implement the navbar.
-2. `greybox/js/main.js` is a large bundled legacy script, not a navbar-only file. It includes the site's custom navbar initialization and menuAim interaction. The navbar code calls `menuAim()`, Bootstrap's `dropdown("toggle")`, jQuery event methods, `css()`, `toggleClass()`, and `fadeToggle()`.
+2. `greybox/js/main.js` is a large bundled legacy script, not a navbar-only file. It includes the site's custom navbar initialization, menuAim plugin, Bootstrap dropdown plugin, and Bootstrap collapse plugin. The navbar code calls `menuAim()`, Bootstrap's `dropdown("toggle")`, jQuery event methods, `css()`, `toggleClass()`, and `fadeToggle()`.
 3. The navbar code also uses Modernizr's `mq()` helper to distinguish wider-screen behavior from touch/mobile behavior.
 4. The same `main.js` bundle includes other unrelated features (including carousel/swipe, picturefill, Google Maps, and inactive-tab title behavior). It should not be copied wholesale into a future modular navbar.
-5. The page's Bootstrap 3 JavaScript CDN include is commented out. The legacy `main.js` bundle itself contains the Bootstrap dropdown plugin implementation (`a.fn.dropdown`) and its data API, as well as the custom menuAim plugin. A separate Bootstrap JS include is therefore not required for this source page's navbar.
-6. The HTML includes jQuery 1.11.3 twice in different places: WordPress's `jquery.js?ver=1.11.3` in the head and Google's CDN `jquery.min.js` near the end of the body. It also loads jQuery Migrate 1.2.1 after the head copy. This is redundant and can create plugin-instance conflicts if plugins are attached to one jQuery instance and a second instance later replaces the global `window.jQuery` / `window.$`.
+5. Before setting up its custom handlers, the navbar code calls `$(document).off("click.bs.dropdown.data-api")`, disabling Bootstrap's default delegated dropdown click handler. It then installs its own menuAim, click, and touchend behavior. This is a major reason the navigation cannot be understood by looking at the Bootstrap plugin alone.
+6. The page's Bootstrap 3 JavaScript CDN include is commented out. The legacy `main.js` bundle itself contains the Bootstrap dropdown plugin implementation (`a.fn.dropdown`) and its data API, as well as the custom menuAim plugin. A separate Bootstrap JS include is therefore not required for this source page's navbar.
+7. The HTML includes jQuery 1.11.3 twice in different places: WordPress's `jquery.js?ver=1.11.3` in the head and Google's CDN `jquery.min.js` near the end of the body. It also loads jQuery Migrate 1.2.1 after the head copy. This is redundant and can create plugin-instance confusion if plugins are attached to one jQuery instance and a second instance later replaces the global `window.jQuery` / `window.# NAV DEEPDIVE
+
+## Goal
+
+A dedicated, isolated sandbox for understanding, preserving, debugging, and eventually modularizing the site's legacy navigation system. This is a working fork of the navbar example from [`sandbox/index.html`](../index.html), retained as a baseline before any structural rewrite.
+
+The first objective is not to modernize the navbar. It is to establish exactly which parts make it work, which styles are essential, which scripts are coupled to unrelated page features, and which dependencies can be removed safely. Keep a known-good reference while testing smaller implementations.
+
+## What is being tested
+
+- The fixed desktop navigation and responsive/mobile navigation toggle.
+- The Work, Ideas, and Info dropdowns.
+- The custom menuAim hover behavior on wider screens.
+- Touch behavior and the two-step mobile dropdown navigation.
+- The navbar's `in` state, responsive-collapse height, and menu-toggle behavior.
+- The brand link as a top-level parent destination versus a child-page **← Go Back** link.
+- CSS isolation: Bootstrap-era structural styles versus site-specific appearance and theme overrides.
+- JavaScript isolation: jQuery core, jQuery Migrate, Bootstrap dropdown behavior, menuAim, and the custom navbar handlers.
+
+## Navigation pattern: parent and child pages
+
+The commented-out `JOEL<strong>DOMBEK</strong>` brand link in the source is an intentional alternate pattern, not dead markup to discard.
+
+- **Top-level / parent page:** use the JOELDOMBEK brand link to return to the site's primary root.
+- **Child page:** replace the brand link with a **← Go Back** link to the parent page (or use browser history only when that is explicitly the intended behavior).
+- The parent/child relationship should remain clear in both the destination URL and the visible affordance. A child page should not accidentally send visitors to an unrelated global root.
+
+The original page currently contains nested navbar wrappers, duplicate `id="navbar"` attributes, and duplicate mobile toggle buttons. The fork keeps the original structure for reference but removes duplicate IDs from the cloned wrapper markup so selectors are not ambiguous. These structural defects are candidates for controlled experiments, not evidence that the design intent should be discarded.
+
+## Confirmed source dependencies
+
+### CSS currently loaded by the source page
+
+The original `sandbox/index.html` loads these local stylesheets:
+
+| File | Initial assessment |
+|---|---|
+| `greybox/css/coma.css` | Bootstrap 3-era base/layout styles and navbar/dropdown/collapse structural rules; also contains extensive unrelated site styling. Its header explicitly says **DO NOT WORK IN THIS FILE**—treat it as a reference and extract only the needed rules elsewhere |
+| `css/tao.css` | General site layout helpers; the navbar-specific match found so far is `body.with-navbar` |
+| `css/lib.css` | Not yet isolated; inspect for utility or component dependencies before removing |
+| `css/sandbox.css` | Clear navbar-specific visual overrides, including link typography, brand SVG, and `#sandbox.parallax #navbar` |
+| `css/packet.css` | Not yet isolated; inspect for any selectors affecting the navbar or its containing layout |
+| `css/prompt.css` | Not yet isolated; inspect for any selectors affecting the navbar or its containing layout |
+| `style-guide/css/theme.css` | Theme variables and global theme behavior; exact navbar contribution still needs selector-level tracing |
+| `style-guide/css/enlarge.css` | Image-enlargement behavior; likely unrelated to navigation, but verify before removing |
+
+The page's own stylesheet (when this fork is further isolated) should eventually contain only the navbar-specific overrides required by the test. Do not assume that a stylesheet is unnecessary merely because its filename does not mention navigation.
+
+### JavaScript currently loaded
+
+The source page loads Modernizr, the WordPress-hosted jQuery 1.11.3 file, jQuery Migrate 1.2.1, `js/sandbox.js`, `greybox/js/main.js`, and several other page scripts.
+
+Important findings:
+
+1. `js/sandbox.js` uses jQuery for the **back-to-top** control: document ready, window scroll, `fadeIn()`, `fadeOut()`, click handling, and `animate({ scrollTop })`. It does not implement the navbar.
+2. `greybox/js/main.js` is a large bundled legacy script, not a navbar-only file. It includes the site's custom navbar initialization, menuAim plugin, Bootstrap dropdown plugin, and Bootstrap collapse plugin. The navbar code calls `menuAim()`, Bootstrap's `dropdown("toggle")`, jQuery event methods, `css()`, `toggleClass()`, and `fadeToggle()`.
+3. The navbar code also uses Modernizr's `mq()` helper to distinguish wider-screen behavior from touch/mobile behavior.
+4. The same `main.js` bundle includes other unrelated features (including carousel/swipe, picturefill, Google Maps, and inactive-tab title behavior). It should not be copied wholesale into a future modular navbar.
+5. Before setting up its custom handlers, the navbar code calls `$(document).off("click.bs.dropdown.data-api")`, disabling Bootstrap's default delegated dropdown click handler. It then installs its own menuAim, click, and touchend behavior. This is a major reason the navigation cannot be understood by looking at the Bootstrap plugin alone.
+6. The page's Bootstrap 3 JavaScript CDN include is commented out. The legacy `main.js` bundle itself contains the Bootstrap dropdown plugin implementation (`a.fn.dropdown`) and its data API, as well as the custom menuAim plugin. A separate Bootstrap JS include is therefore not required for this source page's navbar.
+.
 
 ### Which jQuery file is actually used?
 
@@ -79,6 +140,16 @@ The fork now loads one locally vendored jQuery 1.11.3 instance followed by Migra
 
 jQuery Migrate is a compatibility layer for older jQuery APIs. Its presence indicates that some legacy code may rely on APIs removed or changed across jQuery versions, but the current source has not yet been audited to identify a specific Migrate warning. Do not assume it is required by the navbar until the console is checked with and without it.
 
+### Custom navbar behavior traced in `main.js`
+
+- The bundle selects all `.navbar` elements into one jQuery collection, so the source's nested navbar wrappers are both included.
+- It calls `menuAim()` on `.navbar-nav`. On desktop (at least 768px), the `activate` callback opens the hovered dropdown through Bootstrap's `.dropdown("toggle")`; `deactivate` closes it. The configured `submenuDirection` is `below`.
+- The custom desktop click handler prevents the default click and follows the dropdown trigger's `href` directly. Hover intent is therefore the normal way to reveal desktop menus.
+- In the compact layout, the first tap on a closed dropdown opens it; a subsequent tap on that same open trigger follows its `href`. The `touchend` handler also prevents the native event and handles menu item navigation itself.
+- The `.navbar-toggle` click handler toggles the `in` class on the navbar collection, sets the responsive-collapse height to viewport height plus 40px, moves the toggle near the viewport bottom, and fades `.icon-chevron-up` / `.icon-bar` descendants.
+- The source markup has two `.navbar` wrappers and two `.navbar-toggle` buttons. The fork retains that nested/duplicate structure for diagnosis but keeps only one `id="navbar"` on the outer wrapper so CSS selectors and IDs remain valid. This is a deliberate diagnostic baseline, not a final markup recommendation.
+- The toggle's fade selector targets `.icon-chevron-up, .icon-bar`, while the visible custom hamburger uses `.ventnav` with an SVG. That mismatch may mean the intended icon animation no longer applies; test before changing it.
+
 ## jQuery documentation / references
 
 - [jQuery 1.11 API documentation](https://api.jquery.com/) — core selectors, traversal, events, classes, CSS, and effects.
@@ -86,8 +157,10 @@ jQuery Migrate is a compatibility layer for older jQuery APIs. Its presence indi
 - [Bootstrap 3 JavaScript: Dropdown](https://getbootstrap.com/docs/3.4/javascript/#dropdowns) — data API, `.dropdown('toggle')`, and dropdown events.
 - [menuAim](https://github.com/kamens/jQuery-menu-aim) — hover-intent menu plugin used by the bundled navbar code.
 - [Modernizr](https://modernizr.com/docs) — feature detection; the source specifically calls `Modernizr.mq()`.
+- [Bootstrap 3 JavaScript documentation](https://getbootstrap.com/docs/3.4/javascript/#dropdowns) — confirms the `.dropdown('toggle')` API, `data-toggle="dropdown"`, `.open` state, and namespaced dropdown events.
+- [jQuery menuAim README](https://github.com/kamens/jQuery-menu-aim) — explains the mouse-trajectory / hover-intent behavior and the `activate`, `deactivate`, and `submenuDirection` options.
 
-The page includes jQuery 1.11.3 and Migrate 1.2.1 by URL/version marker. `greybox/js/main.js` is not a second jQuery core: it is a plugin/site bundle that expects a preloaded jQuery global. Its contents include menuAim, Bootstrap 3 dropdown logic, jQuery Mobile touch/swipe helpers, and other unrelated site plugins. The exact build/version metadata for every bundled plugin still needs confirmation from source/license headers and browser inspection.
+The page includes jQuery 1.11.3 and Migrate 1.2.1 by URL/version marker. `greybox/js/main.js` is not a second jQuery core: it is a plugin/site bundle that expects a preloaded jQuery global. Its contents include menuAim, Bootstrap 3 dropdown and collapse logic, jQuery Mobile virtual mouse/touch/swipe helpers, and other unrelated site plugins. The dropdown implementation follows Bootstrap 3's `.open` class and `.bs.dropdown` event API, but the exact Bootstrap minor release embedded in this concatenated bundle is not confirmed by a visible version marker.
 
 ## Local dependency preservation
 
