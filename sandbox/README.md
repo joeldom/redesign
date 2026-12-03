@@ -55,6 +55,7 @@ The active sandbox lives at [`redesign/sandbox`](https://github.com/joeldom/rede
 | writing | Experiment | [writing](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/writing/) | [writing](https://joeldom.github.io/redesign/sandbox/writing/) |
 | resume-v4 | External experiment / smoke test | [v4](https://github.com/joeldom/resume/tree/master/v4/) | [Scale Diagnostics](https://joeldom.github.io/resume/v4/) |
 | Index | Template | [index](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/index/) | [Index](https://joeldom.github.io/redesign/sandbox/index/) |
+| Nav | Experiment | [Nav](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/Nav/) | [Nav](https://joeldom.github.io/redesign/sandbox/Nav/) |
 
 ## How to use it
 
@@ -204,6 +205,14 @@ feature or project
 ```
 
 There is no requirement that an experiment graduate. Keeping something in the sandbox is a valid outcome.
+
+## Navbar Deep Dive
+
+A dedicated navigation investigation lives in [`Nav/`](./Nav/). It forks the navbar-bearing [sandbox landing page](./index.html) as a baseline and is intentionally separate from the Site Index experiment. Its purpose is to understand the legacy navbar as a system before extracting or rewriting it: markup, parent/child navigation behavior, CSS contributions, jQuery and plugin dependencies, responsive/touch behavior, and the boundaries between navbar code and unrelated page features.
+
+The initial source audit found Bootstrap 3-era navbar/dropdown/collapse styling in `greybox/css/coma.css`, navbar-specific visual overrides in `css/sandbox.css`, and custom desktop menuAim plus compact-menu handling inside the large `greybox/js/main.js` bundle. The source pages also load two separate jQuery 1.11.3 instances and jQuery Migrate 1.2.1 in different positions; this ordering needs to be resolved before dependency extraction. See [`Nav/README.md`](./Nav/README.md) for the observed dependency map, hypotheses, and test sequence.
+
+The commented JOELDOMBEK brand link is an intentional parent-page pattern. Child pages may instead present a visible **← Go Back** link to their parent. Preserve and test both patterns rather than treating the comment as disposable markup.
 
 ## Site Index / Site Map (POC)
 
