@@ -61,14 +61,9 @@ Important findings:
 
 ### Which jQuery file is actually used?
 
-The two jQuery URLs both identify version 1.11.3, but they are separate script downloads and therefore separate runtime instances. The navbar's jQuery instance can be identified by script order: the head's WordPress-hosted jQuery is the global when `main.js` runs, so the navbar initialization and its plugin closures use that first instance. The later Google CDN copy replaces the global only for scripts that execute after it.
+The original source uses two separate jQuery 1.11.3 downloads. The navbar uses the **WordPress-hosted copy in the head**: it is the active global when `greybox/js/main.js` runs, and that file closes over the jQuery object it receives. `sandbox.js` also runs before `main.js`, so it uses that first instance. The Google CDN copy is loaded only after `main.js` and therefore replaces the global for later scripts such as `typed-content.js` and `theme.js`; it does not replace the jQuery object already captured by the navbar code. For the navbar, that second copy is redundant.
 
-The order is significant:
-
-- Head: WordPress jQuery 1.11.3 → jQuery Migrate 1.2.1.
-- End of body: `sandbox.js` → `main.js` → quote/contact scripts → commented Bootstrap JS → Google CDN jQuery 1.11.3 → typed-content → theme.js (and KUMO on the source page).
-
-The navbar initialization in `main.js` executes against the WordPress jQuery 1.11.3 instance from the head (with Migrate 1.2.1 attached). `sandbox.js` also runs before `main.js`, so its back-to-top handlers use that same first instance. The later Google CDN jQuery 1.11.3 copy replaces the global only after the navbar code has initialized; scripts loaded after it (such as `typed-content.js` and `theme.js`) use the second instance. The earlier handlers continue to exist, but plugins/data attached to the first instance are not transferred to the second. For the navbar specifically, the first WordPress copy is the one in use; the second copy is redundant for this page's nav.
+The fork now loads one locally vendored jQuery 1.11.3 instance followed by Migrate 1.2.1, and omits the late Google CDN copy. This is a controlled test setup; the original page remains unchanged for comparison.
 
 ### Likely jQuery / plugin features used
 
@@ -123,7 +118,6 @@ Do not silently substitute a newer jQuery release or alter the vendored original
 - [x] Baseline fork created from `sandbox/index.html`.
 - [x] Initial CSS/JS dependency inventory documented.
 - [x] Local jQuery 1.11.3 and Migrate 1.2.1 release files vendored; version/license headers retained.
-- [ ] Browser-based dependency isolation completed.
 - [ ] Browser-based dependency isolation completed.
 - [ ] Navbar extracted into a minimal independent implementation.
 
