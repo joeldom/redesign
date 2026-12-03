@@ -154,7 +154,7 @@ jQuery Migrate is a compatibility layer for older jQuery APIs. Its presence indi
 
 - [jQuery 1.11 API documentation](https://api.jquery.com/) — core selectors, traversal, events, classes, CSS, and effects.
 - [jQuery Migrate](https://github.com/jquery/jquery-migrate) — compatibility plugin and migration warnings.
-- [Bootstrap 3 JavaScript: Dropdown](https://getbootstrap.com/docs/3.4/javascript/#dropdowns) — data API, `.dropdown('toggle')`, and dropdown events.
+- [jQuery Migrate 1.2.1 release notes](https://blog.jquery.com/2013/05/08/jquery-migrate-1-2-1-released/) — confirms the preserved compatibility-plugin version.
 - [menuAim](https://github.com/kamens/jQuery-menu-aim) — hover-intent menu plugin used by the bundled navbar code.
 - [Modernizr](https://modernizr.com/docs) — feature detection; the source specifically calls `Modernizr.mq()`.
 - [Bootstrap 3 JavaScript documentation](https://getbootstrap.com/docs/3.4/javascript/#dropdowns) — confirms the `.dropdown('toggle')` API, `data-toggle="dropdown"`, `.open` state, and namespaced dropdown events.
