@@ -145,10 +145,10 @@ Do not silently substitute a newer jQuery release or alter the vendored original
 1. Keep this fork as the baseline and compare its markup against the source page.
 2. Verify which CSS files contribute to the navbar by disabling one stylesheet at a time.
 3. Trace the full `main.js` navbar block and identify the embedded menuAim / dropdown implementations.
-4. Test one jQuery 1.11.3 instance, then test whether Migrate is needed.
-5. Confirm whether the Bootstrap dropdown plugin is bundled in `main.js` and whether its data API is used.
-6. Remove unrelated page scripts from a separate test variant—not from the baseline.
-7. Extract the navbar markup, styles, and minimal behavior into a modular component only after the dependency graph is understood.
+4. Validate the legacy jQuery instances and Migrate requirement separately; do not conflate that compatibility test with the vanilla V1 experiment.
+5. Confirm which bundled Bootstrap dropdown behaviors the legacy baseline actually uses, including keyboard handling.
+6. Compare the standalone V1 page against the untouched legacy baseline, removing unrelated dependencies only in isolated variants.
+7. Refine the V1 markup, styles, and behavior based on browser testing; keep the legacy baseline unchanged.
 8. Verify desktop hover, click, touch, keyboard, focus, responsive layout, and parent/child link behavior.
 
 
