@@ -186,6 +186,34 @@ Do not silently substitute a newer jQuery release or alter the vendored original
 7. Extract the navbar markup, styles, and minimal behavior into a modular component only after the dependency graph is understood.
 8. Verify desktop hover, click, touch, keyboard, focus, responsive layout, and parent/child link behavior.
 
+
+## Custom `.ventnav` nine-triangle icon
+
+The `.ventnav` class is intentional project-specific styling for Joel's custom SVG navigation icon: a nine-triangle design created to replace the stock hamburger icon. It is not a Bootstrap icon class and should not be treated as a missing or mismatched selector.
+
+Future interaction design should explore the SVG as a small stateful navigation control rather than replacing it:
+
+- **Closed / idle:** the original nine-triangle resting composition.
+- **Open / active:** a deliberate animation or transformation that communicates the menu has opened.
+- **Open / settled idle:** a stable open-state treatment after the transition, without requiring perpetual motion.
+- **Accessibility:** preserve a clear accessible name and expanded state on the actual toggle button; support reduced-motion preferences and ensure the icon's animation is not the only indication of menu state.
+
+Keep the existing SVG artwork and `.ventnav` styling as the visual baseline. Prototype animation separately so the original icon can always be restored and compared.
+
+## Mobile dark-mode audit
+
+The mobile/compact navigation reuses the same underlying navbar markup and custom behavior rather than switching to an entirely separate navigation component. Its dark-mode appearance is not yet confirmed. It may have been an unfinished styling task in the original implementation.
+
+Add an explicit test pass for the compact menu in every supported theme, especially:
+
+- menu closed (navbar and toggle);
+- menu expanded (panel/background and links);
+- dropdown opened (submenu background, text, indicators and focus/hover states);
+- active/current page and keyboard focus;
+- contrast over the page content and while the fixed navbar is visible.
+
+Do not assume that desktop dark-mode styling automatically covers the expanded mobile panel. Trace the theme selectors and computed styles at the compact breakpoint before deciding whether a separate dark-mode rule is needed.
+
 ## Current status
 
 - [x] Baseline fork created from `sandbox/index.html`.
