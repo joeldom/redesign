@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c0e">
+  <title>NAV V1 — Standalone Navigation</title>
+  <meta name="description" content="Standalone vanilla JavaScript navigation experiment.">
+  <link rel="stylesheet" href="../../../greybox/css/coma.css">
+  <link rel="stylesheet" href="../../../css/tao.css">
+  <link rel="stylesheet" href="../../../css/lib.css">
+  <link rel="stylesheet" href="../../../css/sandbox.css">
+  <link rel="stylesheet" href="../../../css/packet.css">
+  <link rel="stylesheet" href="../../../css/prompt.css">
+  <link rel="stylesheet" href="https://joeldom.github.io/style-guide/css/theme.css">
+  <link rel="stylesheet" href="../../../css/nav-v1.css">
+</head>
+<body id="sandbox" class="parallax dark-mode nav-v1-page">
+  <header id="navbar" class="navbar navbar-fixed-top headroom" role="banner" data-nav-root>
+    <div class="nav-v1-inner">
+      <!-- Child-page pattern: this link returns to the Nav experiment. -->
+      <a class="navbar-brand" href="../" aria-label="Back to Nav Deep Dive">
+        <svg class="inline" focusable="false" aria-hidden="true" width="20" height="14" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.8 2.8L10.8 3.8 16.2 9.3 1 9.3 1 10.7 16.2 10.7 10.8 16.2 11.8 17.2 19 10z"></path>
+        </svg><span>Go Back</span>
+      </a>
+      <nav class="navbar-responsive-collapse" id="primary-navigation" aria-label="Primary navigation">
+        <ul class="nav navbar-nav pull-right">
+          <li class="dropdown">
+            <a class="dropdown-toggle" href="https://joeldom.github.io/redesign/all/" aria-haspopup="true" aria-expanded="false">Work</a>
+            <ul class="dropdown-menu">
+              <li><a href="https://joeldom.github.io/redesign/all/" title="All Work">All</a></li>
+              <li><a href="https://joeldom.github.io/redesign/brand/" title="Logos &amp; Branding">Brand</a></li>
+              <li><a href="https://joeldom.github.io/redesign/sandbox/" title="Sandbox">Code</a></li>
+              <li><a href="https://joeldom.github.io/redesign/interface/" title="UI Design">Interface</a></li>
+              <li><a href="https://joeldom.github.io/style-guide/ux/" title="UX Case Studies">UX</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a class="dropdown-toggle" href="https://joeldom.github.io/redesign/quotes/" aria-haspopup="true" aria-expanded="false">Ideas</a>
+            <ul class="dropdown-menu">
+              <li><a href="https://joeldom.github.io/redesign/quotes/">Quotes</a></li>
+              <li><a href="https://github.com/joeldom" target="_blank" rel="noopener noreferrer" title="View my GitHub profile">GitHub</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a class="dropdown-toggle" href="https://joeldom.github.io/resume/" aria-haspopup="true" aria-expanded="false">Info</a>
+            <ul class="dropdown-menu">
+              <li><a href="https://www.joeldombek.com/about/">About</a></li>
+              <li><a href="https://joeldom.github.io/style-guide/ux/">Case Studies</a></li>
+              <li><a href="https://joeldom.github.io/resume/">Resume</a></li>
+              <li><a href="https://joeldom.github.io/redesign/contact/">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <button class="navbar-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+        <span class="ventnav" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M7.77636 0.797607V8.53684H0.0371094L7.77636 0.797607Z"/>
+            <path d="M7.77636 9.42798V17.1672H0.0371094L7.77636 9.42798Z"/>
+            <path d="M7.77636 18.0583V25.7976H0.0371094L7.77636 18.0583Z"/>
+            <path d="M16.4067 0.797607V8.53684H8.66748L16.4067 0.797607Z"/>
+            <path d="M16.4067 9.42798V17.1672H8.66748L16.4067 9.42798Z"/>
+            <path d="M16.4067 18.0583V25.7976H8.66748L16.4067 18.0583Z"/>
+            <path d="M25.0371 0.797607V8.53684H17.2979L25.0371 0.797607Z"/>
+            <path d="M25.0371 9.42798V17.1672H17.2979L25.0371 9.42798Z"/>
+            <path d="M25.0371 18.0583V25.7976H17.2979L25.0371 18.0583Z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="nav-v1-content">
+    <p class="nav-v1-kicker">NAV DEEPDIVE / V1</p>
+    <h1>Standalone navigation</h1>
+    <p>This version runs the navigation through nav.js without loading jQuery, Bootstrap JavaScript, or the legacy main.js bundle.</p>
+    <p>Use the links and dropdowns to compare desktop hover, compact tap behavior, keyboard access, focus, and the custom nine-triangle toggle.</p>
+    <p class="nav-v1-note">This is an experimental extraction, not yet a site-wide replacement. The legacy bundle remains available as a commented reference in the source.</p>
+  </main>
+
+  <!--
+    LEGACY FALLBACK / COMPARISON REFERENCE
+
+    Do not uncomment this while nav.js is active: main.js initializes its own
+    navbar handlers and bundles jQuery 1.10.2 plus menuAim and Bootstrap plugins.
+    Loading both would register competing navbar behavior and replace the
+    window.jQuery / window.$ globals.
+
+    For a deliberate legacy comparison, comment out nav.js before enabling
+    main.js. The legacy bundle may also expect other page dependencies.
+
+    <script src="../../../greybox/js/main.js"></script>
+  -->
+  <script src="nav.js" defer></script>
+</body>
+</html>
