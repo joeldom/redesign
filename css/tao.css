@@ -82,14 +82,44 @@ body.dark-mode .palette-darkolive.雲血 h6 {
     color: #a92121 !important;
 }
 
-body.dark-mode .palette-darkolive.雲血 .lead-intro button {
-    color: #a92121;
-    border: 1px solid #a92121;
+body.dark-mode .palette-darkolive.雲血 .lead-intro button,
+body.dark-mode .palette-darkolive.雲血 .lead-intro a.button {
+    color: #a92121 !important;
+    font-weight: 400;
+    border: 1px solid #a92121 !important;
+    margin: 1em 0;
 }
 
-body.dark-mode .palette-darkolive.雲血 .lead-intro button:hover {
+body.dark-mode .palette-darkolive.雲血 .lead-intro button:hover,
+body.dark-mode .palette-darkolive.雲血 .lead-intro a.button:hover {
+    background-color: #000 !important;
+    color: #a92121 !important;
+}
+
+body.dark-mode .palette-darkolive.雲血 .lead-intro a.button {
+    padding: 5px 4px;
+    line-height: inherit;
+}
+
+body.dark-mode .palette-darkolive.雲血 .lead-intro a.button .material-icons {
+    vertical-align: middle;
+}
+
+body.dark-mode .palette-darkolive.雲血 .lead-intro ul {
+    font-weight: 400;
+}
+
+body.dark-mode .palette-darkolive.雲血 .lead-intro code {
+    background-color: #00000085;
+    padding: 0 4px;
+    color: #ffa2a27a;
+    border: 1px solid;
+}
+
+body.dark-mode .palette-darkolive.雲血 .lead-intro code:hover {
     background-color: #000;
-    color: #a92121;
+    color: #37937f;
+    cursor: crosshair;
 }
 
 
