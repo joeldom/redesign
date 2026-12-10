@@ -82,6 +82,16 @@ body.dark-mode .palette-darkolive.雲血 h6 {
     color: #a92121 !important;
 }
 
+body.dark-mode .palette-darkolive.雲血 .lead-intro button {
+    color: #a92121;
+    border: 1px solid #a92121;
+}
+
+body.dark-mode .palette-darkolive.雲血 .lead-intro button:hover {
+    background-color: #000;
+    color: #a92121;
+}
+
 
 /* @media (min-width: 768px) {
 .wrapper {
