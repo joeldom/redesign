@@ -209,40 +209,51 @@
                         <p>This version runs the navigation through nav.js without loading jQuery, Bootstrap JavaScript, or the legacy main.js bundle.</p>
                         <p>Use the links and dropdowns to compare desktop hover, compact tap behavior, keyboard access, focus, and the custom nine-triangle toggle.</p>
                         <p>This is an experimental extraction, not yet a site-wide replacement. The legacy bundle remains available as a commented reference in the source.</p>
-                        <button href="#collapse2" class="quote-toggle">Expand section &nbsp;<i class="material-icons">add</i></button>
+                        <button href="#collapse2" class="quote-toggle">Expand section &nbsp;<i class="material-icons">add</i></button> <a class="button" href="https://joeldom.github.io/redesign/sandbox/nav" class="quote-toggle">Stable Version&nbsp;<i class="material-icons">arrow_forward</i></a>
                         <div id="collapse2" style="display: none;">
-<h5>Purpose and status</h5>
-<p>Discrete is the first attempt to separate the navigation from the legacy site bundle. The intent is to preserve the recognizable navigation structure and custom icon while replacing the navbar's jQuery and Bootstrap-driven behavior with a small, page-specific implementation. This is an isolated experiment, not yet a site-wide replacement.</p>
-<h5>What V1 no longer needs</h5>
-<p>The standalone <code>nav.js</code> is written in native JavaScript. It does not require jQuery, jQuery Migrate, Bootstrap JavaScript, menuAim, or Modernizr to implement its own navigation behavior. It locates the component through <code>[data-nav-root]</code> and works with native browser APIs:</p>
-<ul>
-<li><code>querySelector()</code> and <code>querySelectorAll()</code> locate the navbar, toggle, panel, dropdowns, triggers, and menus.</li>
-<li><code>addEventListener()</code> handles clicks, pointer movement, keyboard input, and document-level outside clicks.</li>
-<li><code>classList</code> manages open/active and responsive navigation state.</li>
-<li><code>hidden</code> and ARIA attributes communicate menu visibility and expanded state.</li>
-<li><code>matchMedia()</code> handles the 768px layout breakpoint and detects devices suited to hover interaction.</li>
-<li>A short timeout delays closing a desktop dropdown as the pointer leaves it.</li>
-</ul>
-<h5>Interaction model</h5>
-<p>On desktop, a fine pointer can open a dropdown on pointer entry. Leaving the item schedules its closure after a short delay, allowing a little time to move into the submenu. This is deliberately a simpler first approximation of menuAim: it does not track pointer trajectory or determine whether the pointer is moving toward a submenu. That difference should be evaluated through direct comparison with Stable.</p>
-<p>On compact screens, the menu is opened with the toggle button. A first activation of a dropdown without navigating opens its submenu; an already-open or destination-bearing item can then follow its link. Opening one dropdown closes the others. Clicking outside the component closes open dropdowns and, in the compact layout, closes the navigation panel.</p>
-<p>The Escape key closes an open dropdown and returns focus to its trigger. If no dropdown is open, Escape closes the expanded navigation and returns focus to the main toggle. The breakpoint handler resets dropdown state when moving between desktop and compact layouts.</p>
-<h5>Markup, styling, and the custom icon</h5>
-<p><code>nav-v1.css</code> contains the presentation and responsive rules for the extracted component. The desktop layout uses a flex-based inner navigation row; the compact layout changes the panel to a full-width, vertically scrollable menu beneath the fixed navigation. Dropdowns become static, full-width nested lists on compact screens. The 768px breakpoint matches the legacy desktop/compact split.</p>
-<p>The nine-triangle <code>.ventnav</code> SVG is retained. V1 gives the icon a simple open-state rotation and includes a reduced-motion rule to remove that transition when the visitor requests reduced motion. The actual toggle button carries the accessible label and <code>aria-expanded</code> state; the icon is only the visual treatment.</p>
-<h5>Important comparison points</h5>
-<ul>
-<li>V1's delayed pointer-leave behavior is not equivalent to menuAim's pointer-trajectory logic. It may be easier to maintain, but needs testing around diagonal movement into dropdowns.</li>
-<li>Keyboard handling, focus return, outside-click behavior, and ARIA state are explicit in V1 rather than being inherited from the legacy plugins.</li>
-<li>The compact menu's dark background and dropdown styling are defined in the isolated stylesheet, but the full mobile dark-mode appearance still needs a deliberate audit alongside the site's theme behavior.</li>
-<li>The parent/child brand-link decision remains a markup/content responsibility: use the site brand at a top-level destination and a clear ← Go Back link on a child page.</li>
-<li>V1 should be compared at desktop and compact widths, with mouse, touch, keyboard, focus, and reduced-motion settings—not judged only by whether the menu opens.</li>
-</ul>
-<h5>Dependency check before calling this standalone</h5>
-<p>The intended V1 setup keeps the legacy <code>main.js</code> include commented out as a comparison reference. However, the current page source also contains a separate active <code>greybox/js/main.js</code> script include after <code>nav.js</code>. That means the page is still loading the legacy bundle, despite the introductory claim that it is not. Disable that live include before treating a browser test as proof that V1 runs independently; otherwise the legacy code may register competing navbar handlers and replace global jQuery state.</p>
-<h5>Next validation</h5>
-<p>Keep Stable unchanged as the comparison baseline. Test V1 for desktop hover and submenu travel, compact open/close and two-step dropdown navigation, outside clicks, Escape and focus return, breakpoint changes, nested click targets, and reduced motion. Once the behavior is reliable, the next step is to decide whether the simpler hover delay is sufficient or whether a more deliberate hover-intent strategy is warranted. The extraction should remain separate until those checks are complete.</p>
-</div>
+                            <h5>Purpose and status</h5>
+                            <p>Discrete is the first attempt to separate the navigation from the legacy site bundle. The intent is to preserve the recognizable navigation structure and custom icon while replacing the navbar's jQuery and Bootstrap-driven
+                                behavior with a small, page-specific implementation. This is an isolated experiment, not yet a site-wide replacement.</p>
+                            <h5>What V1 no longer needs</h5>
+                            <p>The standalone <code>nav.js</code> is written in native JavaScript. It does not require jQuery, jQuery Migrate, Bootstrap JavaScript, menuAim, or Modernizr to implement its own navigation behavior. It locates the component
+                                through <code>[data-nav-root]</code> and works with native browser APIs:</p>
+                            <ul>
+                                <li><code>querySelector()</code> and <code>querySelectorAll()</code> locate the navbar, toggle, panel, dropdowns, triggers, and menus.</li>
+                                <li><code>addEventListener()</code> handles clicks, pointer movement, keyboard input, and document-level outside clicks.</li>
+                                <li><code>classList</code> manages open/active and responsive navigation state.</li>
+                                <li><code>hidden</code> and ARIA attributes communicate menu visibility and expanded state.</li>
+                                <li><code>matchMedia()</code> handles the 768px layout breakpoint and detects devices suited to hover interaction.</li>
+                                <li>A short timeout delays closing a desktop dropdown as the pointer leaves it.</li>
+                            </ul>
+                            <h5>Interaction model</h5>
+                            <p>On desktop, a fine pointer can open a dropdown on pointer entry. Leaving the item schedules its closure after a short delay, allowing a little time to move into the submenu. This is deliberately a simpler first approximation
+                                of menuAim: it does not track pointer trajectory or determine whether the pointer is moving toward a submenu. That difference should be evaluated through direct comparison with Stable.</p>
+                            <p>On compact screens, the menu is opened with the toggle button. A first activation of a dropdown without navigating opens its submenu; an already-open or destination-bearing item can then follow its link. Opening one dropdown
+                                closes the others. Clicking outside the component closes open dropdowns and, in the compact layout, closes the navigation panel.</p>
+                            <p>The Escape key closes an open dropdown and returns focus to its trigger. If no dropdown is open, Escape closes the expanded navigation and returns focus to the main toggle. The breakpoint handler resets dropdown state when
+                                moving between desktop and compact layouts.</p>
+                            <h5>Markup, styling, and the custom icon</h5>
+                            <p><code>nav-v1.css</code> contains the presentation and responsive rules for the extracted component. The desktop layout uses a flex-based inner navigation row; the compact layout changes the panel to a full-width, vertically
+                                scrollable menu beneath the fixed navigation. Dropdowns become static, full-width nested lists on compact screens. The 768px breakpoint matches the legacy desktop/compact split.</p>
+                            <p>The nine-triangle <code>.ventnav</code> SVG is retained. V1 gives the icon a simple open-state rotation and includes a reduced-motion rule to remove that transition when the visitor requests reduced motion. The actual toggle
+                                button carries the accessible label and <code>aria-expanded</code> state; the icon is only the visual treatment.</p>
+                            <h5>Important comparison points</h5>
+                            <ul>
+                                <li>V1's delayed pointer-leave behavior is not equivalent to menuAim's pointer-trajectory logic. It may be easier to maintain, but needs testing around diagonal movement into dropdowns.</li>
+                                <li>Keyboard handling, focus return, outside-click behavior, and ARIA state are explicit in V1 rather than being inherited from the legacy plugins.</li>
+                                <li>The compact menu's dark background and dropdown styling are defined in the isolated stylesheet, but the full mobile dark-mode appearance still needs a deliberate audit alongside the site's theme behavior.</li>
+                                <li>The parent/child brand-link decision remains a markup/content responsibility: use the site brand at a top-level destination and a clear ← Go Back link on a child page.</li>
+                                <li>V1 should be compared at desktop and compact widths, with mouse, touch, keyboard, focus, and reduced-motion settings—not judged only by whether the menu opens.</li>
+                            </ul>
+                            <h5>Dependency check before calling this standalone</h5>
+                            <p>The intended V1 setup keeps the legacy <code>main.js</code> include commented out as a comparison reference. However, the current page source also contains a separate active <code>greybox/js/main.js</code> script include after
+                                <code>nav.js</code>. That means the page is still loading the legacy bundle, despite the introductory claim that it is not. Disable that live include before treating a browser test as proof that V1 runs independently; otherwise
+                                the legacy code may register competing navbar handlers and replace global jQuery state.</p>
+                            <h5>Next validation</h5>
+                            <p>Keep Stable unchanged as the comparison baseline. Test V1 for desktop hover and submenu travel, compact open/close and two-step dropdown navigation, outside clicks, Escape and focus return, breakpoint changes, nested click
+                                targets, and reduced motion. Once the behavior is reliable, the next step is to decide whether the simpler hover delay is sufficient or whether a more deliberate hover-intent strategy is warranted. The extraction should
+                                remain separate until those checks are complete.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-4 visible-md visible-lg">&emsp;</div>

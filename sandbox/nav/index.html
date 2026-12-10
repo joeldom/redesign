@@ -202,35 +202,45 @@
                         </ul>
                         <p>Includes conditional Brand and &lt;- Go Back options.</p>
                         <p>Top level page options with nested pages appearing on hover/focus with this carried into the small screen / mobile view.</p>
-                        <button href="#collapse2" class="quote-toggle">Expand section &nbsp;<i class="material-icons">add</i></button>
+                        <button href="#collapse2" class="quote-toggle">Expand section &nbsp;<i class="material-icons">add</i></button> <a class="button" href="https://joeldom.github.io/redesign/sandbox/nav/v1" class="quote-toggle">Discreet Version&nbsp;<i class="material-icons">arrow_forward</i></a>
                         <div id="collapse2" style="display: none;">
-<h5>Purpose and status</h5>
-<p>Stable is the reference implementation for the navigation currently used across the site. It is the known legacy baseline: the goal is to preserve its established appearance and interaction patterns while identifying exactly which parts of the older site stack are responsible for them. It is not a clean-room implementation, and it should not be treated as the standalone solution.</p>
-<h5>Navigation behavior</h5>
-<p>The navbar supports the desktop navigation and its Work, Ideas, and Info dropdowns, with nested destinations. On wider screens, dropdowns open through menuAim hover intent, which considers pointer movement so a visitor moving toward a submenu does not accidentally activate a neighboring menu. The compact layout uses a different interaction pattern: the first tap/click opens a dropdown and a subsequent activation can follow its destination. Touch handling is implemented separately from desktop hover.</p>
-<ul>
-<li>The desktop interaction switches at the 768px breakpoint.</li>
-<li>Dropdown state is represented through Bootstrap-era classes such as <code>.open</code> and the navbar's <code>.in</code> state.</li>
-<li>The main toggle opens and closes the responsive navigation panel and adjusts its height and position to the viewport.</li>
-<li>The custom <code>.ventnav</code> nine-triangle SVG is the intended menu icon, not a stock Bootstrap hamburger.</li>
-<li>The brand area has two intentional patterns: the JOELDOMBEK brand link for a top-level page, and a ← Go Back link for a child page.</li>
-</ul>
-<h5>JavaScript dependencies</h5>
-<p>The legacy behavior is initialized in <code>greybox/js/main.js</code>. That file is more than a navbar script: it contains a bundled jQuery 1.10.2 core, menuAim, Bootstrap-related plugins, and other site features. The navbar block uses jQuery for event handling, traversal, class changes, style updates, and effects; menuAim supplies desktop hover intent, while the Bootstrap dropdown plugin supplies dropdown toggling and lifecycle events. Modernizr is used to test the desktop media query.</p>
-<p>The dependency chain is easy to misread because the page also loads a separate local jQuery 1.11.3 and jQuery Migrate 1.2.1 before the legacy bundle. When <code>main.js</code> executes, its embedded jQuery 1.10.2 replaces the global <code>window.jQuery</code> and <code>window.$</code>. Its bundled plugins and navbar initialization use that embedded instance. A later jQuery include can replace the globals again, but it does not transfer plugins or event state between instances. Migrate attached to the earlier 1.11.3 instance does not automatically patch the bundled 1.10.2 copy.</p>
-<h5>Styles and page coupling</h5>
-<p>The original presentation is assembled from several stylesheets rather than one isolated navbar file. The Bootstrap 3-era structural rules live largely in <code>coma.css</code>; site layout helpers and visual overrides come from files such as <code>tao.css</code>, <code>sandbox.css</code>, and the theme styles. Other loaded stylesheets may affect the containing page even when their names do not suggest a navbar dependency. The purpose of this fork is to identify those contributions before removing anything.</p>
-<h5>Known limitations in the legacy implementation</h5>
-<ul>
-<li>The navbar code disables Bootstrap's document-level dropdown click data API and supplies its own desktop, compact, and touch behavior.</li>
-<li>Some event handlers assume the event target is the anchor itself. Clicking an icon or other nested child can therefore behave differently from clicking the anchor text.</li>
-<li>One compact-layout branch triggers <code>".hide.bs.dropdown"</code> with a leading period, unlike the correctly namespaced event used elsewhere.</li>
-<li>The legacy toggle animation targets <code>.icon-chevron-up</code> and <code>.icon-bar</code>, not the custom <code>.ventnav</code> SVG.</li>
-<li>The original markup has nested navbar structure and repeated toggle controls. These are part of the baseline being inspected, not a reason to assume every selector or state change is isolated.</li>
-</ul>
-<h5>Why keep this version?</h5>
-<p>Stable gives us a working comparison point. It lets us test a smaller implementation against real behavior instead of guessing what the old code was doing. It also remains a rollback/reference while other pages may still depend on unrelated features bundled into <code>main.js</code>. Do not remove or split that shared bundle site-wide until those other dependencies have been inventoried.</p>
-</div>
+                            <h5>Purpose and status</h5>
+                            <p>Stable is the reference implementation for the navigation currently used across the site. It is the known legacy baseline: the goal is to preserve its established appearance and interaction patterns while identifying exactly
+                                which parts of the older site stack are responsible for them. It is not a clean-room implementation, and it should not be treated as the standalone solution.</p>
+                            <h5>Navigation behavior</h5>
+                            <p>The navbar supports the desktop navigation and its Work, Ideas, and Info dropdowns, with nested destinations. On wider screens, dropdowns open through menuAim hover intent, which considers pointer movement so a visitor moving
+                                toward a submenu does not accidentally activate a neighboring menu. The compact layout uses a different interaction pattern: the first tap/click opens a dropdown and a subsequent activation can follow its destination. Touch
+                                handling is implemented separately from desktop hover.</p>
+                            <ul>
+                                <li>The desktop interaction switches at the 768px breakpoint.</li>
+                                <li>Dropdown state is represented through Bootstrap-era classes such as <code>.open</code> and the navbar's <code>.in</code> state.</li>
+                                <li>The main toggle opens and closes the responsive navigation panel and adjusts its height and position to the viewport.</li>
+                                <li>The custom <code>.ventnav</code> nine-triangle SVG is the intended menu icon, not a stock Bootstrap hamburger.</li>
+                                <li>The brand area has two intentional patterns: the JOELDOMBEK brand link for a top-level page, and a ← Go Back link for a child page.</li>
+                            </ul>
+                            <h5>JavaScript dependencies</h5>
+                            <p>The legacy behavior is initialized in <code>greybox/js/main.js</code>. That file is more than a navbar script: it contains a bundled jQuery 1.10.2 core, menuAim, Bootstrap-related plugins, and other site features. The navbar
+                                block uses jQuery for event handling, traversal, class changes, style updates, and effects; menuAim supplies desktop hover intent, while the Bootstrap dropdown plugin supplies dropdown toggling and lifecycle events. Modernizr
+                                is used to test the desktop media query.</p>
+                            <p>The dependency chain is easy to misread because the page also loads a separate local jQuery 1.11.3 and jQuery Migrate 1.2.1 before the legacy bundle. When <code>main.js</code> executes, its embedded jQuery 1.10.2 replaces the
+                                global <code>window.jQuery</code> and <code>window.$</code>. Its bundled plugins and navbar initialization use that embedded instance. A later jQuery include can replace the globals again, but it does not transfer plugins
+                                or event state between instances. Migrate attached to the earlier 1.11.3 instance does not automatically patch the bundled 1.10.2 copy.</p>
+                            <h5>Styles and page coupling</h5>
+                            <p>The original presentation is assembled from several stylesheets rather than one isolated navbar file. The Bootstrap 3-era structural rules live largely in <code>coma.css</code>; site layout helpers and visual overrides come
+                                from files such as <code>tao.css</code>, <code>sandbox.css</code>, and the theme styles. Other loaded stylesheets may affect the containing page even when their names do not suggest a navbar dependency. The purpose of this
+                                fork is to identify those contributions before removing anything.</p>
+                            <h5>Known limitations in the legacy implementation</h5>
+                            <ul>
+                                <li>The navbar code disables Bootstrap's document-level dropdown click data API and supplies its own desktop, compact, and touch behavior.</li>
+                                <li>Some event handlers assume the event target is the anchor itself. Clicking an icon or other nested child can therefore behave differently from clicking the anchor text.</li>
+                                <li>One compact-layout branch triggers <code>".hide.bs.dropdown"</code> with a leading period, unlike the correctly namespaced event used elsewhere.</li>
+                                <li>The legacy toggle animation targets <code>.icon-chevron-up</code> and <code>.icon-bar</code>, not the custom <code>.ventnav</code> SVG.</li>
+                                <li>The original markup has nested navbar structure and repeated toggle controls. These are part of the baseline being inspected, not a reason to assume every selector or state change is isolated.</li>
+                            </ul>
+                            <h5>Why keep this version?</h5>
+                            <p>Stable gives us a working comparison point. It lets us test a smaller implementation against real behavior instead of guessing what the old code was doing. It also remains a rollback/reference while other pages may still depend
+                                on unrelated features bundled into <code>main.js</code>. Do not remove or split that shared bundle site-wide until those other dependencies have been inventoried.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-4 visible-md visible-lg">&emsp;</div>
