@@ -91,6 +91,80 @@ The browser can combine those observations with a per-form nonce and submit a co
 
 **Limit:** This is an inexpensive behavioral hint, not a security boundary. It is most useful when combined with the honeypot, timing, rate limits, and a server-verified challenge.
 
+#### Practical how-to: collect a coarse pointer signal
+
+The following is an implementation pattern for the existing form. It deliberately records counts and broad interaction evidence—not a replayable mouse trail. Keep this client-side summary alongside the submission payload; it is a hint for the Worker, not proof that the visitor is human.
+
+**1. Add a small interaction collector to `issues.js`**
+
+Attach listeners to the form element (not the whole document), and keep separate counts for mouse/pen pointer activity, touch, and keyboard use. Cap the counters so a long-open form cannot generate an unbounded value.
+
+```js
+function createInteractionSummary(form) {
+  const summary = {
+    pointerEvents: 0,
+    pointerDowns: 0,
+    touchEvents: 0,
+    keyEvents: 0,
+    formInteractions: 0
+  };
+
+  const cap = (value) => Math.min(value + 1, 100);
+
+  form.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") {
+      summary.pointerEvents = cap(summary.pointerEvents);
+    } else if (event.pointerType === "touch") {
+      summary.touchEvents = cap(summary.touchEvents);
+    }
+  }, { passive: true });
+
+  form.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" || event.pointerType === "pen") {
+      summary.pointerDowns = cap(summary.pointerDowns);
+    } else if (event.pointerType === "touch") {
+      summary.touchEvents = cap(summary.touchEvents);
+    }
+  }, { passive: true });
+
+  form.addEventListener("keydown", () => {
+    summary.keyEvents = cap(summary.keyEvents);
+  });
+
+  form.addEventListener("input", () => {
+    summary.formInteractions = cap(summary.formInteractions);
+  });
+
+  return () => ({ ...summary });
+}
+
+// Initialize once the form exists:
+const getInteractionSummary = createInteractionSummary(
+  document.querySelector("#issue-form")
+);
+```
+
+Use the actual form selector when wiring this into the page. If the form can be reset and reused, decide whether to reset the summary at that point; do not accidentally create duplicate listeners on each open.
+
+**2. Include the summary in the POST body**
+
+When building the existing submission object, add the snapshot returned by `getInteractionSummary()`:
+
+```js
+const payload = {
+  // Existing validated form fields go here.
+  interaction: getInteractionSummary()
+};
+```
+
+Keep the visitor's message and contact fields separate from this metadata. Do not send pointer coordinates, timestamps for every event, device identifiers, or a movement trail.
+
+**3. Evaluate it on the Worker**
+
+The Worker should accept only the known numeric fields, clamp or reject values outside the documented range, and ignore missing or malformed interaction metadata without automatically rejecting the message. Combine it with server-measured elapsed time, the honeypot, nonce validity, and rate-limit results. A lack of pointer activity is normal for keyboard-only, touch, assistive-technology, and some privacy-focused browser sessions.
+
+Do not trust client counters as authoritative: a script can fabricate them. The useful signal is whether several independent, low-cost indicators agree—not whether a visitor moved a mouse. Keep the form usable when JavaScript interaction events are unavailable, and never make pointer activity a submission requirement.
+
 ### Concept C — Per-form nonce + server-verified interaction challenge
 
 **Effort:** Moderate  
