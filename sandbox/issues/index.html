@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Issues &amp; Work — Joel Dombek</title>
+    <meta name="description" content="A working register of site priorities, features, enhancements, experiments, and issues.">
+    <meta name="author" content="Joel Dombek">
+    <meta name="theme-color" content="#0a0c0e">
+    <link rel="canonical" href="https://joeldom.github.io/redesign/sandbox/issues/">
+    <link rel="icon" href="https://joeldom.github.io/asset/favicon/64x64.png" sizes="64x64">
+    <link rel="stylesheet" href="../index/v3/index.css">
+    <link rel="stylesheet" href="../../greybox/css/coma.css">
+    <link rel="stylesheet" href="../../css/tao.css">
+    <link rel="stylesheet" href="../../css/lib.css">
+    <link rel="stylesheet" href="../../css/sandbox.css">
+    <link rel="stylesheet" href="../../css/packet.css">
+    <link rel="stylesheet" href="../../css/prompt.css">
+    <link rel="stylesheet" href="../../../../style-guide/css/theme.css">
+    <link rel="stylesheet" href="issues.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://joeldom.github.io/14-redesign/js/modernizr.min.js"></script>
+    <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery.js?ver=1.11.3"></script>
+    <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.2.1"></script>
+    <script src="issues.js" defer></script>
+</head>
+<body id="issues" class="dark-mode">
+    <span id="top" class="top-anchor" aria-hidden="true"></span>
+    <div class="wrapper">
+        <div id="navbar" class="navbar navbar-fixed-top headroom" role="banner">
+            <div class="">
+                <a class="navbar-brand" href="https://joeldom.github.io/">JOEL<strong>DOMBEK</strong></a>
+                <nav class="navbar-responsive-collapse" aria-label="Primary navigation">
+                    <ul class="nav navbar-nav pull-right">
+                        <li><a href="https://joeldom.github.io/redesign/">Home</a></li>
+                        <li><a href="https://joeldom.github.io/redesign/all/">Work</a></li>
+                        <li><a href="https://joeldom.github.io/redesign/sandbox/">Sandbox</a></li>
+                        <li><a href="https://joeldom.github.io/resume/">Resume</a></li>
+                    </ul>
+                </nav>
+                <button type="button" class="navbar-toggle" aria-label="Navigation menu">
+                    <span class="ventnav" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                            <path d="M7.776 0.8V8.54H.037L7.776.8Zm0 8.63v7.74H.037l7.74-7.74Zm0 8.63v7.74H.037l7.74-7.74ZM16.407.8v7.74H8.667l7.74-7.74Zm0 8.63v7.74H8.667l7.74-7.74Zm0 8.63v7.74H8.667l7.74-7.74ZM25.037.8v7.74h-7.74l7.74-7.74Zm0 8.63v7.74h-7.74l7.74-7.74Zm0 8.63v7.74h-7.74l7.74-7.74Z" fill="#C5C5C5"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+        <section class="issues-intro" aria-labelledby="page-title">
+            <p class="eyebrow">Sandbox / Planning / Development register</p>
+            <h1 id="page-title">Issues <em>&amp; Work.</em></h1>
+            <p class="lede">A living view of what is being built, what needs attention, and what is still taking shape. Workstreams hold the larger goals; individual tasks and issues live underneath them.</p>
+            <div class="issues-intro-links">
+                <a href="#priorities">Current priorities ↓</a>
+                <a href="#references">Project references ↓</a>
+                <a href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/issues/issues.txt">Original brief ↗</a>
+            </div>
+        </section>
+
+        <section class="catalog-section" aria-labelledby="overview-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">00 / Overview</p><h2 id="overview-title">The work at a glance</h2></div>
+                <span class="count" id="updated-label">Working draft</span>
+            </div>
+            <div class="issues-stats" id="stats" aria-live="polite">
+                <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Workstreams</span></div>
+                <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Open items</span></div>
+                <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Features</span></div>
+                <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Experiments</span></div>
+            </div>
+            <p class="issues-note">Priority is an ordering of attention, not a measure of work type. Severity is reserved for actual problems; a feature can be important without being an emergency.</p>
+        </section>
+
+        <section class="catalog-section" id="priorities" aria-labelledby="priorities-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">01 / Ordered by attention</p><h2 id="priorities-title">Current priorities</h2></div>
+                <span class="count" id="item-count">Loading</span>
+            </div>
+            <div class="issues-toolbar">
+                <label class="visually-hidden" for="issue-search">Search work items</label>
+                <input id="issue-search" type="search" placeholder="Search work, tags, descriptions…" autocomplete="off">
+                <label class="visually-hidden" for="type-filter">Filter by work type</label>
+                <select id="type-filter">
+                    <option value="">All types</option>
+                    <option value="feature">Feature</option>
+                    <option value="enhancement">Enhancement</option>
+                    <option value="issue">Issue</option>
+                    <option value="experiment">Experiment</option>
+                    <option value="concept">Concept</option>
+                </select>
+                <label class="visually-hidden" for="status-filter">Filter by status</label>
+                <select id="status-filter">
+                    <option value="">All stages</option>
+                    <option value="active">Active</option>
+                    <option value="planned">Planned</option>
+                    <option value="backlog">Backlog</option>
+                    <option value="review">Review</option>
+                </select>
+                <span id="filter-count" aria-live="polite"></span>
+            </div>
+            <div id="workstreams" class="workstream-list">
+                <p class="issues-loading">Loading the work register…</p>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="model" aria-labelledby="model-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">02 / How to read the register</p><h2 id="model-title">A few separate dimensions</h2></div>
+            </div>
+            <div class="model-grid">
+                <article class="directory-card">
+                    <h3>Work type</h3>
+                    <p>Concept → Experiment → Issue → Enhancement → Feature describes the nature and maturity of an item. It is not a priority ladder.</p>
+                </article>
+                <article class="directory-card">
+                    <h3>Priority</h3>
+                    <p>P1–P4 orders attention across the whole workspace. It can change as dependencies, timing, and scope become clearer.</p>
+                </article>
+                <article class="directory-card">
+                    <h3>Severity</h3>
+                    <p>S1–S4 applies only to issues: how harmful or disruptive the problem is. A high-priority feature does not need an issue severity.</p>
+                </article>
+                <article class="directory-card">
+                    <h3>Stage</h3>
+                    <p>Planned, Active, Review, and Backlog describe where work stands. A parent workstream stays open until its own outcome is complete.</p>
+                </article>
+            </div>
+            <div class="taxonomy">
+                <div><strong>Concept</strong><span>An idea worth retaining; not yet a tangible build.</span></div>
+                <div><strong>Experiment</strong><span>A prototype or test used to learn what could work.</span></div>
+                <div><strong>Issue</strong><span>A specific problem with a reproducible context or use case.</span></div>
+                <div><strong>Enhancement</strong><span>An improvement or extension to something that exists.</span></div>
+                <div><strong>Feature</strong><span>A substantial capability or workstream with its own scope.</span></div>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="references" aria-labelledby="references-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">03 / Source material</p><h2 id="references-title">Project references</h2></div>
+                <span class="count">Working links</span>
+            </div>
+            <div class="reference-grid">
+                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/README.md"><strong>README</strong><span>Repository entry point and project scope.</span></a>
+                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/AGENTS.md"><strong>AGENTS</strong><span>Working instructions for agent-assisted changes.</span></a>
+                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/HUMANS.md"><strong>HUMANS</strong><span>Human-facing project guidance.</span></a>
+                <a class="reference-card" href="https://joeldom.github.io/style-guide/"><strong>Beyond / Style-guide</strong><span>Shared design language, components, and patterns.</span></a>
+                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"><strong>Work / ALL_WORK</strong><span>Catalog rules and current Work inventory.</span></a>
+                <a class="reference-card" href="https://joeldom.github.io/resume/"><strong>Resume</strong><span>Object-driven resume and professional content.</span></a>
+                <a class="reference-card" href="https://joeldom.github.io/redesign/sandbox/"><strong>Sandbox directory</strong><span>Experiments, utilities, systems, and versions.</span></a>
+                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"><strong>Sandbox README</strong><span>Lifecycle, viewer direction, and future-state concepts.</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="issues-footer">
+        <div class="issues-footer-inner">
+            <div><p class="eyebrow">Keep building</p><a class="footer-mark" href="https://joeldom.github.io/redesign/">JOEL<strong>DOMBEK</strong></a><p class="footer-note">Design · Experience · Systems · Code</p></div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="https://joeldom.github.io/redesign/">Home</a>
+                <a href="https://joeldom.github.io/redesign/all/">Work</a>
+                <a href="https://joeldom.github.io/redesign/sandbox/">Sandbox</a>
+                <a href="https://joeldom.github.io/resume/">Resume</a>
+            </nav>
+            <a class="back-top" href="#top">↑ <span>Back to top</span></a>
+            <small>© <span id="year">2026</span> Joel Dombek</small>
+        </div>
+    </footer>
+    <script src="https://joeldom.github.io/redesign/greybox/js/main.js"></script>
+    <script src="https://joeldom.github.io/redesign/greybox/js/void__quotes.js"></script>
+    <script src="https://joeldom.github.io/style-guide/js/theme.js"></script>
+</body>
+</html>
