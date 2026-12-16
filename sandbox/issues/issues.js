@@ -47,7 +47,7 @@
             escapeHTML(item.description) + '</p>' + versions + (links ? '<div class="work-item-links">' + links + '</div>' : "") +
             detailButton + '</div><div class="work-item-meta"><span class="priority-tag priority-p' + item.priority + '">' +
             priorityLabel(item.priority) + '</span><span class="stage-tag stage-' + escapeHTML(item.stage) + '">' +
-            stageLabel(item.stage) + '</span>' + severity + tags + '</div>' + detailPanel + '</article>';
+            stageLabel(item.stage) + '</span>' + severity + tags + detailButton + '</div>' + detailPanel + '</article>';
     }
     function renderWorkstreams(data) {
         $("#workstreams").innerHTML = data.workstreams.map(stream => {
