@@ -45,9 +45,11 @@
             '" data-search="' + escapeHTML(searchable) + '"><div class="work-item-main"><div class="work-item-title-row"><h4>' +
             escapeHTML(item.title) + '</h4><span class="work-tag">' + escapeHTML(item.type) + '</span></div><p>' +
             escapeHTML(item.description) + '</p>' + versions + (links ? '<div class="work-item-links">' + links + '</div>' : "") +
-            '</div><div class="work-item-meta"><span class="priority-tag priority-p' + item.priority + '">' +
+            '</div><div class="work-item-meta"><div class="work-item-meta-tags"><span class="priority-tag priority-p' + item.priority + '">' +
             priorityLabel(item.priority) + '</span><span class="stage-tag stage-' + escapeHTML(item.stage) + '">' +
-            stageLabel(item.stage) + '</span>' + severity + tags + detailButton + '</div>' + detailPanel + '</article>';
+            stageLabel(item.stage) + '</span>' + severity + tags + '</div>' +
+            (detailButton ? '<div class="work-item-actions">' + detailButton + '</div>' : '') +
+            '</div>' + detailPanel + '</article>';
     }
     function renderWorkstreams(data) {
         $("#workstreams").innerHTML = data.workstreams.map(stream => {
