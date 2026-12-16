@@ -196,9 +196,11 @@ A sensible progression is to keep the first release small and add friction only 
 
 ### Initial recommendation
 
-Start with the lightest delivery path that meets the actual need: **Formspree (or a similar hosted form endpoint) + its built-in spam controls** is the quickest proof of concept. If we want to own validation and routing while keeping GitHub Pages static, move to a **Cloudflare Worker + private email provider + honeypot + rate limiting**. Add Turnstile only if spam justifies it. Firebase is a valid alternative, but it is not inherently lighter for this one-form use case. Keep the mouse/pointer idea as a low-weight, privacy-conscious signal alongside keyboard and touch interaction—not a gate that a visitor must pass.
+The preferred direction is a **purpose-built Cloudflare Worker + email delivery**, with the existing GitHub Pages frontend retained. Formspree is no longer the preferred implementation because its hosted form flow does not provide the fully branded, in-page submission experience wanted for this project.
 
-This provides a clear path from a simple static form to a more capable serverless intake without prematurely building a custom identity-verification system.
+Keep the first release small: one endpoint, server-side validation, a honeypot, conservative rate limiting, and a private email destination. Add Turnstile only if observed spam justifies it. Firebase remains a valid alternative, but it is not inherently lighter for this one-form use case. Keep mouse/pointer activity as an optional, privacy-conscious signal alongside keyboard and touch interaction—not a gate that a visitor must pass.
+
+This provides a controlled, branded intake flow without prematurely building a custom identity-verification system.
 
 ---
 
@@ -493,11 +495,173 @@ These are starting points for reading or following along. Some tutorials use a d
 
 ## 11. Proposed decision
 
-For this project, I would keep two viable first-release choices open:
+For this project, the preferred first release is a **purpose-built Cloudflare Worker + email delivery**, called by the existing GitHub Pages form using a background POST request. Keep the frontend and backend source in the GitHub repository, deploy the Worker through GitHub Actions or Cloudflare's Git integration, and keep credentials in server-side secrets.
 
-1. **Fastest validation:** Formspree + the existing form, with built-in spam controls. Use this to validate the content model, notification flow, and user experience before investing in a backend.
-2. **Best foundation for expansion:** A Cloudflare Worker + external email API + server-side validation, honeypot, and rate limiting. Add Turnstile only if observed spam justifies it. Keep the endpoint's internal contract provider-neutral so OAuth callbacks can be added later.
+Formspree and similar hosted form services remain useful reference points or quick prototypes, but are not the selected direction because their hosted processing flow does not meet the desired fully branded, in-page experience. Do not introduce Firebase unless Firebase Auth / Firestore becomes part of the wider architecture; it is sound, but more machinery than this anonymous email-only form needs.
 
-I would not start with Firebase unless we already decide that Firebase Auth / Firestore will be part of the broader site architecture. It is a sound platform, but App Check plus Functions plus an email provider is more machinery than a basic static contact form needs.
+The account-selection and provider-messaging roadmap is deferred. The current contact use case does not need OAuth, profile retrieval, or sending messages through social platforms. Revisit those capabilities only if a later issue-intake requirement makes them genuinely useful.
 
-For account selection, the first meaningful milestone should be **Google or GitHub sign-in that retrieves a profile and attaches it to a private submission**. That proves the OAuth callback, identity normalization, consent, and token-handling architecture. It does not require sending a message through the external platform. Add other providers only after that flow is stable.
+
+---
+
+## 12. Decision log — branded, self-owned email intake (2026-12-16)
+
+### User feedback and product requirement
+
+**Formspree is not an acceptable final implementation for this page.** The concern is not simply the service's capabilities or cost: the hosted submission experience redirects the visitor to an external page that we cannot brand and control to the standard expected by the site.
+
+The form should remain visually and behaviorally part of the existing site. Submitting must happen in the background; the visitor should remain on the page and receive a locally rendered success or error state. No hosted confirmation page, third-party form branding, or forced navigation should be part of the normal flow.
+
+The scope is now intentionally narrower than the earlier account-identity exploration:
+
+- The immediate requirement is **send a message to an email inbox**.
+- No account picker, OAuth, provider profile lookup, social messaging, phone verification, or user account is needed for this first version.
+- A single shared endpoint can later support both issue reports and general contact messages, but the first delivery milestone should not require a database or public repository write access.
+- Keep the page's existing HTML/CSS/JavaScript approach. No framework migration is required.
+
+### Preferred architecture
+
+**GitHub Pages frontend + purpose-built Cloudflare Worker endpoint + email delivery.**
+
+```text
+Existing GitHub Pages contact / issue form
+        |
+        | background HTTPS POST (fetch)
+        v
+Purpose-built Cloudflare Worker
+        |
+        +-- validate request method, origin, content type and body size
+        +-- validate/normalize fields and enforce required lengths
+        +-- honeypot + conservative timing check
+        +-- rate limit / duplicate protection
+        +-- build a fixed-destination email
+        |
+        v
+Email delivery (Cloudflare Email Service or an external transactional API)
+        |
+        v
+Private inbox
+        |
+        v
+In-page success / retry message (Worker response)
+```
+
+The visitor never leaves the site. The frontend owns the form layout, labels, loading state, confirmation copy, and error presentation. The Worker owns all trusted validation, abuse controls, destination routing, and secrets.
+
+This is self-owned application code on managed serverless infrastructure, not self-hosted hardware. It avoids operating a full server while still letting us define exactly what the endpoint accepts and does.
+
+### Why GitHub Actions should deploy the endpoint, not receive public submissions
+
+GitHub Pages is static hosting: it serves files but does not execute backend code when a visitor submits a form. GitHub Actions is a CI/CD and automation runner, not a persistent public HTTP application server.
+
+Using an Action as the live form handler would require a visitor-facing trigger and an authenticated route into GitHub. The workflow-dispatch API requires authorization; placing a repository or workflow token in public browser code would expose credentials and potentially grant write access. Building a proxy around that flow would add another service and more complexity, while still using Actions for a job it was not designed to handle.
+
+**Use GitHub Actions for deployment and maintenance automation instead.** It can run tests and deploy the Worker after a commit. Keep the Cloudflare API token and account configuration in GitHub Actions secrets if deploying from CI. Alternatively, connect the repository to Cloudflare's Git integration / Workers Builds so Cloudflare deploys from Git changes. Neither approach makes Actions the runtime endpoint.
+
+References:
+- [GitHub Pages: what Pages can publish](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) — static site hosting.
+- [GitHub REST API: create a workflow dispatch event](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event) — authenticated workflow trigger.
+- [Cloudflare Workers: deploy with GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) — use Actions as CI/CD for Worker deployment.
+- [Cloudflare Workers Builds / Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/) — connect source control to Worker builds and deployments.
+
+### Why a Worker is the best fit for this specific scope
+
+- A Worker is an actual HTTPS request handler, so the browser can POST to it directly.
+- It is small: one route can validate a contact payload, send an email, and return JSON.
+- It keeps the static GitHub Pages site intact; the frontend does not need to move to Cloudflare Pages.
+- It keeps server-side secrets and the fixed recipient address out of public JavaScript.
+- It can later add a second route or submission type for issue intake without changing the basic model.
+- It can integrate with Turnstile later, but no CAPTCHA or account system is required at launch.
+- GitHub remains the source of truth for the code; deployment can be automated from the repository.
+
+A separate VPS or self-managed server would offer more infrastructure control, but it introduces patching, uptime, runtime management, firewalling, monitoring, and mail-deliverability responsibilities. That is not justified for a small contact endpoint. Netlify/Vercel functions are technically viable but introduce another platform and do not provide a compelling advantage over a Worker for this requirement.
+
+### Email delivery findings
+
+There are two reasonable implementations behind the Worker:
+
+**Option A — Cloudflare Email Service**
+
+Cloudflare supports outbound transactional email from Workers through a native binding, as well as REST API and SMTP options. Current documentation says the sending domain must be onboarded using Cloudflare DNS. On the Workers Free plan, outbound email is limited to verified destination addresses in the account; sending to arbitrary recipients requires the Workers Paid plan. Verified destination sends are free. This makes it useful for development and testing to a verified inbox, and potentially a simple production route if the plan and recipient requirements fit.
+
+This is a recent change: Email Sending became available on the Workers Free plan for verified destination addresses on November 24, 2026. Confirm current plan limits, daily/monthly quotas, sender-domain setup, and deliverability requirements when implementing; these details can change.
+
+References:
+- [Cloudflare Email Service overview and plan availability](https://developers.cloudflare.com/email-service/)
+- [Send email from a Worker](https://developers.cloudflare.com/email-service/get-started/send-emails/)
+- [Cloudflare Email Service changelog — November 24, 2026](https://developers.cloudflare.com/email-service/platform/changelog/)
+- [Destination addresses and verified-recipient restrictions](https://developers.cloudflare.com/email-service/configuration/destination-addresses/)
+
+**Option B — Worker + external transactional email API**
+
+The Worker calls an email provider's API using a server-side secret. The provider handles the mail transport and delivery infrastructure; our Worker still owns the endpoint, validation, content, routing, and response.
+
+This may be preferable if the domain's DNS is not managed by Cloudflare, if Cloudflare Email Service plan restrictions do not fit, or if we want a provider with the delivery features and reporting we prefer. It is one external dependency, but it does not impose an externally branded form experience. The provider is only used behind the scenes for email transport.
+
+Do not build or operate a custom SMTP server for this project. Mail deliverability depends on sender reputation, SPF/DKIM/DMARC configuration, bounce handling, abuse monitoring, and ongoing operations. A transactional delivery service is a sensible boundary: own the application workflow, outsource the specialized mail transport.
+
+### Initial endpoint contract
+
+Keep the request intentionally small and provider-neutral. A first contact submission can contain:
+
+- `submissionType`: `contact` or `issue` (if both entry points use the endpoint).
+- `name`: optional or required according to the final form design.
+- `email`: reply address.
+- `subject`: short subject/category.
+- `message`: message body.
+- `website`: honeypot field, expected to remain empty.
+- A server-issued challenge token or form timestamp only if implemented; do not treat a browser-generated random value as a security check.
+
+The server must enforce:
+- POST only; expected content type; strict request-body size limit.
+- Allowed origin/host policy for the production site (as a useful cross-site abuse control, not as authentication).
+- Field types, required fields, maximum lengths, and email normalization/validation.
+- A fixed server-side recipient; never let the visitor choose an arbitrary `to` address.
+- A controlled sender address on the configured domain; use the visitor's validated email as `Reply-To`, not as the message's `From`.
+- Honeypot rejection or quiet discard, conservative minimum-time/risk signals, and rate limits.
+- Safe plain-text email composition initially; escape any HTML if an HTML alternative is later added.
+- Generic client-facing error messages; detailed provider errors and secrets must not be returned to the browser.
+- No unnecessary message-body logging or persistent storage.
+
+The endpoint should return a small JSON response such as `{ "ok": true }` or a generic error with an appropriate HTTP status. The frontend should display the success message only after the endpoint confirms the email was accepted for sending. A provider acceptance response is not a guarantee of final inbox delivery, so the UI should say the message was submitted for delivery rather than promise inbox arrival.
+
+### Lightweight implementation footprint
+
+Keep the Worker project isolated beside the existing page:
+
+```text
+sandbox/
+  issues/
+    index.html
+    issues.css
+    issues.js
+    README.md
+    worker/
+      src/
+        index.js
+      wrangler.toml
+      README.md
+```
+
+This is a proposed layout, not a claim that these files have been created. The Worker can remain a single small handler with a configuration file and a short deployment workflow. Use environment bindings/secrets for the recipient, email provider credentials, and any Turnstile secret. Public site keys may appear in the frontend; private keys may not.
+
+### Revised implementation sequence
+
+1. **Confirm email delivery route:** check whether the domain's DNS is already on Cloudflare and whether the Free-plan verified-recipient restriction is suitable for initial testing. Otherwise select an external transactional email API.
+2. **Build the Worker:** one POST endpoint, strict server-side validation, fixed recipient, plain-text email, and safe generic responses.
+3. **Connect the existing form:** use `fetch()` to POST in the background; add loading, success, and failure states in the existing page styling. Do not redirect or reload on success.
+4. **Add baseline abuse controls:** honeypot, conservative timing signal, origin checks, payload limits, and rate limiting. Do not make mouse movement mandatory.
+5. **Deploy from GitHub:** use GitHub Actions with a narrowly scoped Cloudflare API token stored as a repository secret, or Cloudflare's Git-connected Worker deployment. Actions deploy the code; the Worker receives live form submissions.
+6. **Test before enabling:** valid contact, invalid email, empty message, overlong payload, honeypot-filled request, repeated requests, provider failure, mobile, keyboard-only, and screen-reader behavior.
+7. **Observe before escalating:** add Turnstile only if actual spam levels warrant it. Keep OAuth and identity features out of scope unless a real requirement emerges.
+
+### Decision summary
+
+- **Selected direction:** GitHub Pages + custom Cloudflare Worker + email delivery.
+- **Not selected:** Formspree as the final contact form because the external redirect/hosted confirmation experience is not sufficiently brandable or controllable.
+- **Not selected:** GitHub Actions as the live form endpoint because it is a workflow runner, not a public request-serving backend; use it for deployment instead.
+- **Not needed for v1:** Firebase, database, OAuth, social account selection, provider DMs, phone OTP, custom SMTP server, or CAPTCHA.
+- **Open implementation choice:** Cloudflare Email Service versus an external transactional email API. Decide based on DNS ownership, recipient restrictions, plan limits, cost, and delivery requirements.
+- **UX requirement:** submission stays on the current page and uses the site's own success/error states; no external redirect.
+
+*This section records the current decision and research findings. It supersedes earlier recommendations in this document that named Formspree as the preferred first implementation. Revisit provider limits and pricing at implementation time, since platform terms and capabilities can change.*
