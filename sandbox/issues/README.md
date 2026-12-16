@@ -665,3 +665,203 @@ This is a proposed layout, not a claim that these files have been created. The W
 - **UX requirement:** submission stays on the current page and uses the site's own success/error states; no external redirect.
 
 *This section records the current decision and research findings. It supersedes earlier recommendations in this document that named Formspree as the preferred first implementation. Revisit provider limits and pricing at implementation time, since platform terms and capabilities can change.*
+
+
+---
+
+## 13. Cloudflare Worker setup walkthrough and zero-cost feasibility (2026-12-16)
+
+### Cost requirement
+
+**Target: $0 recurring cost, no paid Workers plan, no paid email API, and no database.** The architecture must stay within free allowances and must not silently upgrade to a paid plan.
+
+The current Cloudflare documentation supports a genuinely free low-volume path, with an important condition:
+
+| Component | Free allowance / condition | Assessment |
+|---|---|---|
+| Cloudflare account | Free account is available | $0 |
+| Workers Free | 100,000 Worker requests per day; 10 ms CPU time per invocation; no duration charge | More than enough for a small contact form |
+| Cloudflare Email Service on Workers Free | Sending is free **only to verified destination addresses in the Cloudflare account** | Suitable for sending submissions to one verified owner inbox |
+| Email Sending domain | Requires a domain onboarded to Cloudflare Email Service and using Cloudflare DNS | Requires a domain we control; the `github.io` hostname is not our own sending domain |
+| GitHub repository / Actions | Can store source and run a small deployment workflow within GitHub's applicable free usage allowance | No paid runtime needed; local Wrangler deploy is also possible |
+| Database / persistent storage | Not required for a simple email-only contact form | $0 |
+
+**Important conclusion:** A Cloudflare Worker can run for $0 at this scale. Cloudflare Email Service can also send for $0 on the Free plan when the fixed recipient is a verified destination address. This is a viable zero-cost production arrangement **if we have a domain we control and can use Cloudflare DNS for the sending domain**.
+
+The form's visitor is not the email recipient. The visitor submits a message; the Worker sends it to our one fixed, verified inbox. That is exactly the use case that can fit the free-plan verified-destination restriction. We do not need to send email to arbitrary visitors.
+
+If we do not have a custom domain we control, the Cloudflare Email Service path is blocked at the sender-domain setup step. The public GitHub Pages hostname `joeldom.github.io` belongs to GitHub and cannot be onboarded as our sending domain. In that case, do not assume the Worker alone solves free email delivery. We would need either:
+- a domain we already own and can put on Cloudflare DNS (domain registration itself may have a cost, so this would not be $0 if we need to buy one); or
+- a different free email-sending mechanism, evaluated separately for quotas, CORS, reliability, and branding.
+
+Cloudflare's Paid Workers plan starts at $5/month. It is not required for the verified-recipient-only approach described here. Do not upgrade just to get started.
+
+Official pricing and limits:
+- [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
+- [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+- [Email Service pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
+- [Email Service overview and Free-plan restrictions](https://developers.cloudflare.com/email-service/)
+- [Verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/)
+
+### Before creating anything: confirm the domain situation
+
+This is the one decision that affects whether the all-Cloudflare path can be truly free.
+
+- If we already own a domain and are comfortable moving its authoritative DNS to Cloudflare, use Cloudflare Email Service.
+- If the domain is already on Cloudflare DNS, the setup is simpler: onboard it for Email Sending and verify the inbox.
+- If the site only uses `joeldom.github.io` and we do not own a separate domain, the Worker itself can still be free, but Cloudflare Email Service cannot send from the GitHub-owned hostname. Pause before building around that sender.
+- Moving DNS hosting to Cloudflare does not mean moving the website. GitHub Pages can continue serving the site; its DNS records can be recreated in Cloudflare. Take care not to disturb existing records, especially the GitHub Pages A/AAAA/CNAME records and any mail records.
+
+### Step-by-step: create the Cloudflare account and Worker
+
+The initial deployment can be done from a local computer using Wrangler. This avoids creating an API token at all for the first deploy.
+
+**Step 1 — Create or sign in to Cloudflare**
+1. Open [Cloudflare sign-up](https://dash.cloudflare.com/sign-up) or [Cloudflare dashboard](https://dash.cloudflare.com/).
+2. Create a free account or sign in.
+3. Do not select a paid Workers plan or add paid products for this prototype.
+4. If you have a domain you own, add it to Cloudflare only after checking its current DNS records and registrar setup. Cloudflare will guide you through nameserver changes if you choose to make Cloudflare authoritative DNS.
+
+**Step 2 — Create the Worker**
+1. In the dashboard, open **Workers & Pages** (or **Compute > Workers & Pages**, depending on the current navigation).
+2. Choose **Create** / **Create application**, then **Create Worker**.
+3. Give it a clear name, for example `joeldom-contact-intake`.
+4. Deploy the starter Worker. Cloudflare assigns a `workers.dev` URL, for example `https://joeldom-contact-intake.<account-subdomain>.workers.dev`.
+5. Keep this endpoint separate from the GitHub Pages site. The form will call it with JavaScript; the visitor will not navigate to it.
+
+The exact dashboard labels may change, but the result we need is one deployed Worker with a public HTTPS endpoint.
+
+**Step 3 — Find the account ID**
+1. Open the Cloudflare dashboard.
+2. Select the account that owns the Worker.
+3. Find **Account ID** in the account overview or Workers & Pages settings.
+4. Save it privately if you plan to configure GitHub Actions deployment. It is not an email credential, but it is configuration for deployment.
+
+**Step 4 — Decide how to deploy code**
+There are two valid workflows:
+
+- **Local Wrangler deployment (simplest first pass):** install Node.js, install Wrangler, run `npx wrangler login`, and authorize the browser login. Then run `npx wrangler deploy` from the Worker project folder. Wrangler uses the interactive Cloudflare login; no manually created API token is required.
+- **GitHub Actions deployment (optional automation):** create a narrowly scoped Cloudflare API token and save it in GitHub repository Actions secrets. This is for deployment only. It is not used by the public contact form and must never appear in frontend code.
+
+For a first implementation, local Wrangler deployment is less setup. Once the Worker is stable, automate deployment if desired.
+
+Official guides:
+- [Create your first Worker](https://developers.cloudflare.com/workers/get-started/guide/)
+- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
+- [Wrangler authentication](https://developers.cloudflare.com/workers/wrangler/commands/#login)
+- [Cloudflare Workers GitHub Actions deployment](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
+
+### Step-by-step: set up free outbound email
+
+This section assumes we have a domain we control and can use with Cloudflare DNS.
+
+**Step 5 — Add the domain to Cloudflare DNS**
+1. In the Cloudflare dashboard, choose **Add a site** and enter the domain we own (not `joeldom.github.io`).
+2. Choose the Free plan if prompted.
+3. Review the DNS records Cloudflare imports.
+4. At the domain registrar, change the domain's authoritative nameservers to the pair Cloudflare provides, if we decide to move DNS hosting.
+5. Wait for Cloudflare to confirm the zone is active.
+6. Recreate/verify the records needed by GitHub Pages and any existing services before relying on the domain. The website does not need to move off GitHub Pages.
+
+Do not change nameservers casually. First inventory existing A, AAAA, CNAME, MX, TXT, and verification records. If the domain currently handles email, preserve its existing mail-provider records.
+
+**Step 6 — Onboard the domain for Email Sending**
+1. In the Cloudflare dashboard, open **Compute > Email Service > Email Sending**.
+2. Select **Onboard Domain**.
+3. Choose the domain now active in the Cloudflare account.
+4. Review the suggested DNS records. Cloudflare uses records for bounce handling and sender authentication, including SPF and DKIM, and may add a DMARC record if one is not already present.
+5. Confirm onboarding and wait for the domain to become ready.
+6. Do not delete or overwrite existing mail authentication records without understanding their purpose. If another provider already sends mail for the domain, SPF and DMARC need to be coordinated rather than duplicated.
+
+**Step 7 — Verify the destination inbox**
+1. Open **Compute > Email Service > Email Routing > Destination Addresses**.
+2. Add the inbox where contact messages should arrive.
+3. Open the verification email Cloudflare sends to that inbox and complete verification.
+4. Confirm the address appears as verified.
+5. Use that exact address as the fixed recipient in the Worker configuration.
+
+On the Workers Free plan, this verified destination address is the allowed recipient. This fits the contact form because all submissions go to our inbox; visitors' email addresses are used only as the reply-to address.
+
+**Step 8 — Configure the Worker email binding**
+The Worker needs an Email Sending binding in its Wrangler configuration. The binding name can be `EMAIL`. The Worker code then calls `env.EMAIL.send(...)` with:
+- `to`: our fixed verified inbox;
+- `from`: a sender address on the onboarded domain;
+- `replyTo`: the validated visitor email address;
+- `subject` and `text`: controlled subject and plain-text message content.
+
+The recipient must not be taken from the visitor's request. Restrict the binding to the intended sender and destination if supported by the current configuration schema.
+
+Official setup:
+- [Send your first email](https://developers.cloudflare.com/email-service/get-started/send-emails/)
+- [Email Sending Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/)
+- [Email Service limits and pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
+
+### Step-by-step: connect the existing GitHub Pages form
+
+**Step 9 — Add the Worker endpoint to the existing frontend**
+1. Keep `index.html`, `issues.css`, and `issues.js` on GitHub Pages.
+2. Add a single configuration value for the deployed Worker URL in the frontend script.
+3. On submit, prevent the normal browser form navigation.
+4. Send the form data to the Worker with `fetch()` using HTTPS.
+5. Show a loading state while the request is pending.
+6. On a confirmed success response, show the site's own branded success message and clear the fields.
+7. On an error, preserve the entered message and show a retry message.
+8. Configure the Worker to allow requests from the exact production origin, currently `https://joeldom.github.io`. Since the project is served under a path, the browser Origin header is the origin only, not the `/redesign/sandbox/issues/` path.
+
+The Worker must return the appropriate CORS headers for the production origin and handle the browser's OPTIONS preflight if the request triggers one. CORS is a browser access policy, not authentication or bot protection; validate and rate-limit on the server regardless.
+
+**Step 10 — Test before public release**
+- Valid submission reaches the verified inbox.
+- Replying to the message targets the visitor's validated `Reply-To` address.
+- Empty/invalid/overlong submissions are rejected.
+- The honeypot causes rejection or quiet discard.
+- An unexpected origin is not granted CORS access.
+- Repeated submissions are rate-limited.
+- Provider failure returns a generic error without losing the visitor's message.
+- Keyboard-only and screen-reader users can submit successfully.
+- The page never redirects away from the site.
+
+### Optional: create a GitHub Actions deployment token
+
+This is optional. It does not make the Worker free or paid; it only automates deployments.
+
+1. In Cloudflare, open **My Profile / Account API Tokens**.
+2. Create a token using the **Edit Cloudflare Workers** template, or a custom token with the minimum Worker deployment permissions required by Wrangler.
+3. Scope it to the one Cloudflare account that owns this Worker. Do not grant access to unrelated accounts or zones.
+4. Copy the token once and store it in GitHub repository **Settings > Secrets and variables > Actions** as `CLOUDFLARE_API_TOKEN`.
+5. Add the account ID as `CLOUDFLARE_ACCOUNT_ID`.
+6. Add a workflow that runs Wrangler deploy from the Worker directory when the relevant files change.
+7. Never commit the token, put it in `wrangler.toml`, or expose it to browser JavaScript.
+8. Rotate/revoke it if it is ever exposed.
+
+Cloudflare's official guide describes the token and account ID setup: [Deploy Workers with GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+
+### If there is no custom domain: a possible $0 fallback to evaluate
+
+Google Apps Script can publish a `doPost(e)` web app that executes as the owner and sends email using the owner's Google account. Google's current published quota for consumer accounts is 100 email recipients per day; quotas can change and executions stop when limits are exceeded.
+
+This may avoid the custom-domain requirement and can be $0 within the consumer account quota, but it is not as clean as the Worker route:
+- It introduces a Google-hosted endpoint and Google authorization/deployment settings.
+- The public web app must be carefully validated because it executes with the owner's authority.
+- Cross-origin browser requests and readable success/error responses need a real prototype; Apps Script Content Service redirects and browser CORS behavior can complicate a seamless `fetch()` integration.
+- It is not self-hosted, and it ties email sending to the owner's Google account and quotas.
+
+Do not choose it without testing the actual cross-origin form flow. It is a fallback worth comparing only if we do not have a domain that can be used with Cloudflare Email Service.
+
+References:
+- [Google Apps Script web apps](https://developers.google.com/apps-script/guides/web)
+- [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas)
+
+### Current decision and open prerequisite
+
+- **Worker runtime:** suitable for $0 at our expected volume on the Free plan.
+- **Email delivery:** can also be $0 when sending only to our verified destination inbox.
+- **Domain prerequisite:** Cloudflare Email Service requires a domain we control and Cloudflare DNS. The GitHub Pages hostname alone is not sufficient.
+- **No paid plan:** do not upgrade to Workers Paid for this design.
+- **No external form service:** keep the user-facing form entirely branded and in-page.
+- **No GitHub Action runtime:** Actions are optional deployment automation only.
+- **No OAuth/database/CAPTCHA in v1:** keep the endpoint narrowly focused on sending contact messages.
+
+**Before implementation, confirm whether we have a custom domain we own and whether its DNS can be managed by Cloudflare.** If yes, the all-Cloudflare verified-inbox approach is the preferred zero-cost route. If not, compare the Apps Script fallback before committing to the Worker/email architecture.
+
+*Pricing and quotas are based on Cloudflare and Google documentation reviewed on 2026-12-16. Recheck before deployment because free-plan restrictions, quotas, and product availability can change.*
