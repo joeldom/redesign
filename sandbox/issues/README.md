@@ -9,6 +9,12 @@
 
 ## 1. The intended shape
 
+<badge color="success">Primary implementation direction</badge>
+
+**Decision: use Bluehost PHP for the backend.** Keep the existing site and form on GitHub Pages, send submissions to a PHP endpoint hosted on the Bluehost shared-hosting account, and have PHP deliver accepted submissions to a fixed private inbox. Use authenticated SMTP through PHPMailer for the production implementation. The detailed setup, file layout, credentials, and proof-of-concept examples are in [Section 12 — Bluehost PHP implementation](#12-bluehost-php-implementation-on-bluehost-2026-12-16).
+
+This is the selected direction, not just one option under consideration. Cloudflare, Netlify, Firebase, and hosted form services remain reference alternatives only; they are not the planned v1 backend.
+
 The issue form can double as the site's contact form without making every message look like a bug report. Use one submission pipeline with an explicit intent:
 
 - `submissionType: "issue"` — issue, enhancement, feature idea, concept, or experiment. Collect the relevant page, description, desired outcome, and optional reply details.
@@ -21,27 +27,35 @@ A successful submission should go to a **private inbox or review queue**, not di
 ### Recommended request flow
 
 ```text
-Issue / Contact entry point
+GitHub Pages — Issue / Contact entry point
           |
           v
 Shared form + client-side convenience checks
           |
+          | HTTPS fetch() POST
           v
-Serverless endpoint (authoritative validation)
+Bluehost — PHP endpoint (authoritative validation)
           |
-          +--> rate limit / origin checks
-          |
-          +--> bot and interaction signals
+          +--> exact-origin / request checks
+          +--> field validation and normalization
+          +--> honeypot / timing checks
+          +--> rate limiting
           |
           v
-Private inbox or review queue
+PHPMailer — authenticated Bluehost SMTP
+          |
+          v
+Fixed private inbox
           |
           +--> Contact: private response
           |
           +--> Issue: human triage -> approved work register
+          |
+          v
+GitHub Pages displays its own branded success / error state
 ```
 
-The browser is untrusted. Client-side validation improves the experience, but the endpoint must repeat all meaningful validation and make the final accept/reject decision.
+The browser is untrusted. Client-side validation improves the experience, but the Bluehost PHP endpoint must repeat all meaningful validation and make the final accept/reject decision. It returns JSON so the visitor stays on the GitHub Pages form rather than being redirected to a separate confirmation page.
 
 ---
 
@@ -224,9 +238,9 @@ This is not a CAPTCHA, but it is an important layer. Apply controls at the serve
 
 ---
 
-## 3. Serverless implementation routes
+## 3. Alternative backend routes
 
-The frontend can remain on GitHub Pages. A small serverless endpoint receives the POST request, validates it, performs bot checks, and forwards accepted messages to a private destination.
+**Bluehost PHP is the selected v1 backend.** The frontend remains on GitHub Pages; a PHP endpoint on the existing Bluehost shared-hosting account receives the POST request, validates it, performs abuse checks, and sends accepted submissions to the private inbox through authenticated SMTP. The options below are retained as alternatives and background research, not as equal recommendations.
 
 | Route | What it provides | Considerations |
 |---|---|---|
@@ -241,12 +255,12 @@ A hosted form service is useful for a quick delivery experiment, but it should n
 
 ## 4. Suggested first implementation
 
-A sensible progression is to keep the first release small and add friction only if actual spam warrants it.
+A sensible progression is to keep the first release small and add friction only if actual spam warrants it. The implementation target is the Bluehost PHP endpoint described in Section 12—not a generic serverless function.
 
 **Phase 1 — Establish delivery**
 - Keep the current static form UI and its disabled submit state until an endpoint exists.
 - Add a clear intent value for issue vs. contact.
-- Connect a serverless endpoint to a private email destination or review queue.
+- Connect the Bluehost PHP endpoint to the fixed private inbox using authenticated SMTP / PHPMailer.
 - Validate required fields, lengths, allowed types, and contact details on the server.
 - Add a honeypot, conservative timing check, request-size limit, and basic rate limiting.
 - Return clear success and retry states; do not claim success until the endpoint confirms acceptance.
@@ -270,9 +284,9 @@ A sensible progression is to keep the first release small and add friction only 
 
 ### Initial recommendation
 
-The preferred direction is a **purpose-built Cloudflare Worker + email delivery**, with the existing GitHub Pages frontend retained. Formspree is no longer the preferred implementation because its hosted form flow does not provide the fully branded, in-page submission experience wanted for this project.
+The preferred direction is **GitHub Pages frontend → Bluehost PHP endpoint → authenticated SMTP via PHPMailer → fixed private inbox**. The PHP endpoint returns JSON so the existing page can show its own branded success/error state. Bluehost shared hosting is already available, so there is no need to introduce a separate serverless platform for v1.
 
-Keep the first release small: one endpoint, server-side validation, a honeypot, conservative rate limiting, and a private email destination. Add Turnstile only if observed spam justifies it. Firebase remains a valid alternative, but it is not inherently lighter for this one-form use case. Keep mouse/pointer activity as an optional, privacy-conscious signal alongside keyboard and touch interaction—not a gate that a visitor must pass.
+Keep the first release small: one PHP endpoint (or two clearly named endpoints if we keep the contact and issue POCs separate), server-side validation, a honeypot, conservative rate limiting, and private configuration outside the public webroot. Add stronger bot verification only if observed spam justifies it. Cloudflare Worker, Netlify, Firebase, and hosted form services remain alternatives, not the current plan. Keep mouse/pointer activity optional and privacy-conscious—not a gate that a visitor must pass.
 
 This provides a controlled, branded intake flow without prematurely building a custom identity-verification system.
 
@@ -567,18 +581,20 @@ These are starting points for reading or following along. Some tutorials use a d
 
 ---
 
-## 11. Proposed decision
+## 11. Current decision — Bluehost PHP is the v1 path
 
-For this project, the preferred first release is a **purpose-built Cloudflare Worker + email delivery**, called by the existing GitHub Pages form using a background POST request. Keep the frontend and backend source in the GitHub repository, deploy the Worker through GitHub Actions or Cloudflare's Git integration, and keep credentials in server-side secrets.
+The selected first release is **GitHub Pages frontend → Bluehost PHP endpoint → authenticated SMTP via PHPMailer → fixed private inbox**. The form submits in the background, PHP validates and sends the message, and the existing page displays its own branded success/error state. Bluehost shared hosting is the chosen backend host.
 
-Formspree and similar hosted form services remain useful reference points or quick prototypes, but are not the selected direction because their hosted processing flow does not meet the desired fully branded, in-page experience. Do not introduce Firebase unless Firebase Auth / Firestore becomes part of the wider architecture; it is sound, but more machinery than this anonymous email-only form needs.
+The two distinct proof-of-concept endpoints—`send-contact-message.php` and `submit-issue-report.php`—are documented in Section 12. They are learning/prototyping examples, not production-ready files. Before public release, confirm the Bluehost document root, PHP version, email product and SMTP settings; move credentials into a private config outside the webroot; and add the production security controls described in Section 12.
+
+Cloudflare Worker, Netlify, Firebase, and hosted form services remain documented alternatives only. They are not the planned v1 route. Do not create a Bluehost cPanel API token for form submission; the PHP implementation needs mailbox credentials only if authenticated SMTP is used. The account-selection and provider-messaging roadmap is deferred because the current intake flow does not need OAuth or social-platform messaging.
 
 The account-selection and provider-messaging roadmap is deferred. The current contact use case does not need OAuth, profile retrieval, or sending messages through social platforms. Revisit those capabilities only if a later issue-intake requirement makes them genuinely useful.
 
 
 ---
 
-## 12. Decision log — self-hosted PHP intake on Bluehost (2026-12-16)
+## 12. Bluehost PHP implementation — architecture and setup details (2026-12-16)
 
 ### User feedback and requirements
 
