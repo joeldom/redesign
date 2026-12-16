@@ -1338,6 +1338,77 @@ The form's `data-started-at` value should be set when the form is rendered/opene
 
 *This section supersedes the Cloudflare-first recommendation in the earlier decision log. The Cloudflare research remains below as an alternative/fallback reference. No PHP endpoint or SMTP delivery has been deployed by documenting this proof of concept.*
 
+
+### Bluehost credentials and API access
+
+**We do not need a Bluehost API token for either PHP form endpoint.** The public form sends data to our PHP file; the PHP file sends an email. These are separate credential types:
+
+- **Bluehost/cPanel login:** used by us to manage the hosting account.
+- **Mailbox credentials:** the full sending email address and its password. These are needed if we use authenticated SMTP with PHPMailer. They are not needed by the simple PHP `mail()` proof of concept.
+- **cPanel API token:** used by an external application to call cPanel management functions. Our form does not call the cPanel API, so do not create one for this project.
+
+#### Find the outgoing email settings
+
+1. Sign in to the [Bluehost Portal](https://www.bluehost.com/my-account).
+2. Open **Hosting → My Plans**, then open cPanel.
+3. Open **Email Accounts** and create or select a dedicated sending mailbox.
+4. Choose **Connect Devices** / **Set Up Mail Client** beside that mailbox.
+5. Record the outgoing SMTP server, port, and encryption setting shown there.
+6. Use the full mailbox address as the SMTP username. Set its password and verify that you can sign in to webmail.
+
+Bluehost's cPanel email guide currently lists SSL/TLS SMTP on port 465, but follow the values shown for the actual mailbox. Professional Email/Titan and Google Workspace may use different settings.
+
+References:
+- [Bluehost: Email application setup and SMTP settings](https://www.bluehost.com/help/article/email-application-setup)
+- [Bluehost: Create and manage email accounts](https://www.bluehost.com/help/article/email-account-management)
+- [cPanel: Authenticated SMTP for PHP scripts](https://support.cpanel.net/hc/en-us/articles/1500006454042-How-to-configure-an-SMTP-connection-for-PHP-and-other-scripts-and-websites)
+
+#### Where credentials will be stored
+
+The mailbox password must never appear in `index.html`, `issues.js`, a public JSON file, or this GitHub repository. Keep the settings in a private PHP configuration file outside the website's public document root:
+
+```text
+/home/CPANEL_USERNAME/
+  private/
+    contact-config.php       <-- SMTP settings and mailbox password
+    vendor/                  <-- PHPMailer library, if used
+  public_html/
+    api/
+      send-contact-message.php
+      submit-issue-report.php
+```
+
+The actual home directory and document root must be confirmed in cPanel first; addon domains and subdomains may use a different public folder. Each PHP endpoint loads the private config on the server. Restrict file permissions where possible, never print credentials in errors, and change the mailbox password if it is ever exposed.
+
+The private config will contain the SMTP hostname, port, encryption setting, sending mailbox address and password, fixed destination inbox, and allowed website origin. These values stay on Bluehost and are never sent to the browser.
+
+#### If we ever need a cPanel API token
+
+Only create one if we later build a separate tool that needs to automate cPanel account-management tasks:
+
+1. Sign in to Bluehost and open cPanel.
+2. Look under **Security → Manage API Tokens**.
+3. Create a descriptively named token, using the shortest practical lifetime or scope offered.
+4. Copy it when displayed and store it like a password in the private server-side configuration or deployment secret store used by that separate tool.
+5. Revoke it from the same cPanel area when it is no longer needed or may have been exposed.
+
+We should **not create this token for the current form POC**. It is not an email credential and the PHP form does not need it.
+
+References:
+- [Bluehost: Access cPanel through the Bluehost Portal](https://www.bluehost.com/help/article/cpanel-access)
+- [Bluehost: cPanel interface, including Manage API Tokens](https://www.bluehost.com/help/article/bh-style-for-cpanel)
+- [cPanel glossary: API token definition](https://docs.cpanel.net/knowledge-base/cpanel-product/cpanel-glossary/)
+
+#### Setup checklist before implementation
+
+- [ ] Confirm the domain's actual document root in cPanel.
+- [ ] Confirm whether the account uses cPanel Email, Professional Email/Titan, or another email provider.
+- [ ] Choose the dedicated sending mailbox and the fixed inbox that receives submissions.
+- [ ] Record the mailbox's SMTP hostname, port, and encryption setting if SMTP is required.
+- [ ] Confirm the PHP version selected for the domain.
+
+First, test whether Bluehost's PHP `mail()` function delivers reliably. If it does not, keep the endpoint names and form fields and replace only the sending portion with PHPMailer and the private SMTP settings. The production endpoints must still include the server-side protections documented above; do not upload the simplified POC files unchanged.
+
 ## 13. Alternative architecture research — Cloudflare Worker setup and zero-cost feasibility (2026-12-16)
 
 > **Status update (2026-12-16):** This section records the Cloudflare option researched before the Bluehost hosting capability was considered. It is no longer the preferred implementation. The current preferred route is documented in Section 12: GitHub Pages + Bluehost PHP + authenticated SMTP. Keep this Cloudflare walkthrough as an alternative if the Bluehost account cannot run the required PHP/SMTP workflow or if a managed endpoint becomes preferable.
