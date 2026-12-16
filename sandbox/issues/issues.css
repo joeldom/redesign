@@ -95,8 +95,8 @@
 .taxonomy span { color:var(--muted); font-size:var(--text-min,1rem); }
 .reference-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
 .reference-card { display:flex; flex-direction:column; gap:.35rem; min-width:0; padding:18px; border:1px solid var(--line); border-radius:8px; background:rgba(224,233,254,.035); text-decoration:none !important; }
-.reference-card strong { color:#e0e9fe; font-size:var(--text-large,1.5rem); font-weight:500; }
-.reference-card span { color:var(--muted); font-size:var(--text-body,1.25rem); }
+.reference-card strong { color:#8299ff; font-size:var(--text-large,1.5rem); font-weight:500; }
+.reference-card span { color:var(--muted); font-size:var(--text-body,1.25rem); font-weight:400; }
 .reference-card:hover { border-color:rgba(130,153,255,.6); background:rgba(26,58,204,.1); }
 .issues-footer { position:relative; z-index:1; min-height:230px; display:flex; align-items:center; background:radial-gradient(ellipse at 80% 10%,rgba(0,38,212,.55),transparent 55%),linear-gradient(135deg,#000634,#080b12 72%); }
 .issues-footer-inner { width:100%; padding:38px var(--page-gutter,4vw); display:grid; grid-template-columns:1fr auto; gap:1.5rem; align-items:center; }
