@@ -36,7 +36,7 @@
         const tags = (item.tags || []).map(tag => '<span class="work-tag">' + escapeHTML(tag) + '</span>').join("");
         const searchable = [item.title,item.description,item.type,item.stage,...(item.tags || [])].join(" ").toLowerCase();
         const hasDetail = Boolean(item.context || item.preview);
-        const detailButton = hasDetail ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">Open detail &amp; preview <span aria-hidden="true">↓</span></button>' : "";
+        const detailButton = hasDetail ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">View Issue</button>' : "";
         const detailPanel = hasDetail ? '<div class="work-item-detail" id="detail-' + escapeHTML(item.id) + '" hidden>' +
             (item.context ? '<h5>Context</h5><p>' + escapeHTML(item.context.summary) + '</p><h5>Why it matters</h5><p>' + escapeHTML(item.context.rationale) + '</p><h5>Desired outcome</h5><p>' + escapeHTML(item.context.desiredOutcome) + '</p>' : '') +
             (item.preview ? '<h5>Live experience preview</h5><p>The preview is supporting context. The issue record remains the source of its purpose, decisions, and history.</p><iframe class="issue-preview-frame" src="' + escapeHTML(item.preview.url) + '" title="' + escapeHTML(item.preview.title || item.title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '') +
@@ -87,7 +87,7 @@
         const expanded = button.getAttribute("aria-expanded") === "true";
         button.setAttribute("aria-expanded", String(!expanded));
         panel.hidden = expanded;
-        button.innerHTML = expanded ? 'Open detail &amp; preview <span aria-hidden="true">↓</span>' : 'Close detail &amp; preview <span aria-hidden="true">↑</span>';
+        button.textContent = expanded ? "View Issue" : "Hide Issue";
     });
 
     // Prototype-only contact selection: require the field matching the selected channel.
