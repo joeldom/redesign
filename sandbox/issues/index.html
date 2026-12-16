@@ -57,6 +57,7 @@
             <div class="issues-intro-links">
                 <a href="#priorities">Current priorities ↓</a>
                 <a href="#references">Project references ↓</a>
+                <a href="#submit-issue">Submit an issue ↓</a>
                 <a href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/issues/issues.txt">Original brief ↗</a>
             </div>
         </section>
@@ -153,6 +154,83 @@
                 <a class="reference-card" href="https://joeldom.github.io/redesign/sandbox/"><strong>Sandbox directory</strong><span>Experiments, utilities, systems, and versions.</span></a>
                 <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"><strong>Sandbox README</strong><span>Lifecycle, viewer direction, and future-state concepts.</span></a>
             </div>
+        </section>
+
+        <section class="catalog-section issue-intake-section" id="submit-issue" aria-labelledby="intake-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">04 / Contribute</p><h2 id="intake-title">Submit an issue</h2></div>
+                <span class="count">Intake prototype</span>
+            </div>
+            <p class="intake-intro">Found something that needs attention, have an idea, or want to suggest an improvement? Send the context and choose how you'd prefer to be contacted. This is separate from the general Contact page.</p>
+
+            <!--
+                ISSUE INTAKE ARCHITECTURE (planned; this static form does not submit yet)
+                1. Browser form collects issue context, preferred contact channel, and optional profile/contact details.
+                2. Client validation checks required fields and basic URL/email/phone syntax. This is convenience validation only.
+                3. A future serverless endpoint repeats validation server-side, normalizes provider URLs, enforces request-size
+                   limits, rate-limits requests, and applies bot protection. API keys, OAuth secrets, and signing credentials
+                   must remain server-side; never place them in this static page or issues.js.
+                4. Optional identity verification can be added per provider later. A pasted profile URL is a reply reference,
+                   not proof of account ownership. Never request provider passwords or access tokens.
+                5. The endpoint sends submissions to a private review queue and may notify the maintainer. Public submissions
+                   must NOT write directly into issues.json. Triage, deduplicate, and approve before adding work to the register.
+                6. The Contact page remains a separate general-purpose conversation path; do not silently reuse its endpoint.
+
+                Planned flow:
+                [Issue form] -> [Serverless validation + bot/rate checks] -> [Private review queue]
+                    -> [Maintainer triage] -> [Approved issues.json / work register]
+                OAuth pop-ups are a later optional verification layer, not part of this visual prototype.
+            -->
+            <div class="intake-architecture" aria-label="Planned issue submission architecture">
+                <div class="architecture-node"><span>01</span><strong>Issue form</strong><small>Context + preferred contact</small></div>
+                <div class="architecture-arrow" aria-hidden="true">→</div>
+                <div class="architecture-node"><span>02</span><strong>Serverless endpoint</strong><small>Validate · normalize · rate-limit · bot check</small></div>
+                <div class="architecture-arrow" aria-hidden="true">→</div>
+                <div class="architecture-node"><span>03</span><strong>Private review queue</strong><small>Store safely + notify maintainer</small></div>
+                <div class="architecture-arrow" aria-hidden="true">→</div>
+                <div class="architecture-node architecture-node-final"><span>04</span><strong>Triage &amp; approval</strong><small>Accepted work enters issues.json</small></div>
+            </div>
+            <p class="architecture-footnote">Profile links help establish a reply path; they do not authenticate ownership. OAuth / provider pop-ups are a later, optional layer—not a requirement for this first intake.</p>
+
+            <form class="issue-intake-form" id="issue-intake-form" novalidate>
+                <div class="intake-form-heading">
+                    <div><p class="eyebrow">Submission details</p><h3>What should we look at?</h3></div>
+                    <p>Fields marked required are needed to review the submission.</p>
+                </div>
+                <div class="intake-grid">
+                    <label class="intake-field intake-span-2"><span>Issue or idea title <b>*</b></span><input name="title" type="text" maxlength="120" placeholder="A short, descriptive title" required></label>
+                    <label class="intake-field"><span>What kind of item is this?</span><select name="type"><option value="issue">Issue / something isn't working</option><option value="enhancement">Enhancement / improvement</option><option value="feature">Feature / new capability</option><option value="concept">Concept / idea</option><option value="experiment">Experiment / something to test</option></select></label>
+                    <label class="intake-field"><span>Where does it relate?</span><input name="location" type="url" placeholder="Page or project URL (optional)"></label>
+                    <label class="intake-field intake-span-2"><span>Describe the issue, idea, or opportunity <b>*</b></span><textarea name="description" rows="5" maxlength="5000" placeholder="What happened? What would you like to see? Include steps, context, or examples." required></textarea></label>
+                    <label class="intake-field intake-span-2"><span>What would a good outcome look like?</span><textarea name="outcome" rows="3" maxlength="2000" placeholder="Expected result, desired behavior, or why this matters."></textarea></label>
+                </div>
+
+                <fieldset class="contact-choice">
+                    <legend>How would you prefer to be contacted? <b>*</b></legend>
+                    <p>Choose one primary channel. Add the matching profile or contact detail below. You can include other profiles too, if useful.</p>
+                    <div class="contact-choice-grid">
+                        <label><input type="radio" name="contactMethod" value="x" required><span><strong>X / Twitter</strong><small>Public profile</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Username or profile</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Public profile</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="email"><span><strong>Email</strong><small>Email address</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>Phone number</small></span></label>
+                    </div>
+                    <div class="intake-grid profile-grid">
+                        <label class="intake-field"><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
+                        <label class="intake-field"><span>GitHub profile</span><input name="githubProfile" data-contact-field="github" type="url" placeholder="https://github.com/username"></label>
+                        <label class="intake-field"><span>LinkedIn profile</span><input name="linkedinProfile" data-contact-field="linkedin" type="url" placeholder="https://linkedin.com/in/username"></label>
+                        <label class="intake-field"><span>Email address</span><input name="email" data-contact-field="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+                        <label class="intake-field"><span>Phone number</span><input name="phone" data-contact-field="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
+                        <label class="intake-field"><span>YouTube / other profile (optional)</span><input name="otherProfile" type="url" placeholder="https://…"></label>
+                    </div>
+                    <p class="contact-selection-note" id="contact-selection-note" aria-live="polite">Select a preferred channel above. No account sign-in or verification is connected yet.</p>
+                </fieldset>
+                <label class="intake-consent"><input type="checkbox" name="replyConsent" required><span>I agree that the contact details I provide may be used to respond to this submission. <b>*</b></span></label>
+                <div class="intake-submit-row">
+                    <button type="submit" class="intake-submit" disabled>Submit issue <span>↗</span></button>
+                    <p id="intake-status" role="status">Submission is not connected yet. This form is a layout and interaction prototype; nothing is sent or stored.</p>
+                </div>
+            </form>
         </section>
     </main>
 
