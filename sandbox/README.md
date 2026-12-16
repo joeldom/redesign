@@ -55,8 +55,8 @@ The active sandbox lives at [`redesign/sandbox`](https://github.com/joeldom/rede
 | writing | Experiment | [writing](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/writing/) | [writing](https://joeldom.github.io/redesign/sandbox/writing/) |
 | resume-v4 | External experiment / smoke test | [v4](https://github.com/joeldom/resume/tree/master/v4/) | [Scale Diagnostics](https://joeldom.github.io/resume/v4/) |
 | Index | Template | [index](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/index/) | [Index](https://joeldom.github.io/redesign/sandbox/index/) |
-| Nav | Experiment | [Nav](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/Nav/) | [Nav](https://joeldom.github.io/redesign/sandbox/Nav/) |
-| Nav / v1 | Experiment (version) | [Nav/v1](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/Nav/v1/) | [Nav V1](https://joeldom.github.io/redesign/sandbox/Nav/v1/) |
+| Nav | Experiment | [Nav](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/nav/) | [Nav](https://joeldom.github.io/redesign/sandbox/nav/) |
+| Nav / v1 | Experiment (version) | [Nav/v1](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/nav/v1/) | [Nav v1](https://joeldom.github.io/redesign/sandbox/nav/v1/) |
 
 ## How to use it
 
@@ -207,11 +207,11 @@ feature or project
 
 There is no requirement that an experiment graduate. Keeping something in the sandbox is a valid outcome.
 
-## Navbar Deep Dive
+## Nav investigation
 
-A dedicated navigation investigation lives in [`Nav/`](./Nav/). It forks the navbar-bearing [sandbox landing page](./index.html) as a baseline and is intentionally separate from the Site Index experiment. Its purpose is to understand the legacy navbar as a system before extracting or rewriting it: markup, parent/child navigation behavior, CSS contributions, jQuery and plugin dependencies, responsive/touch behavior, and the boundaries between navbar code and unrelated page features.
+The Nav project lives in [`nav/`](./nav/). It investigates the shared Nav component—the site-wide top navigation and its compact mobile presentation—and forks the navbar-bearing [sandbox landing page](./index.html) as a baseline and is intentionally separate from the Site Index experiment. Its purpose is to understand the legacy Nav implementation as a system before extracting or rewriting it: markup, parent/child navigation behavior, CSS contributions, jQuery and plugin dependencies, responsive/touch behavior, and the boundaries between navbar code and unrelated page features.
 
-The initial source audit found Bootstrap 3-era navbar/dropdown/collapse styling in `greybox/css/coma.css`, navbar-specific visual overrides in `css/sandbox.css`, and custom desktop menuAim plus compact-menu handling inside the large `greybox/js/main.js` bundle. The legacy `main.js` bundle also embeds jQuery 1.10.2, replacing the earlier global jQuery instance; a later CDN jQuery 1.11.3 include replaces it again for subsequent scripts. See [`Nav/README.md`](./Nav/README.md) for the corrected dependency map, and [`Nav/v1/`](./Nav/v1/) for the first standalone vanilla-JavaScript extraction.
+The initial source audit found Bootstrap 3-era Nav dropdown/collapse styling in `greybox/css/coma.css`, Nav-specific visual overrides in `css/sandbox.css`, and custom desktop menuAim plus compact-menu handling inside the large `greybox/js/main.js` bundle. The legacy `main.js` bundle also embeds jQuery 1.10.2, replacing the earlier global jQuery instance; a later CDN jQuery 1.11.3 include replaces it again for subsequent scripts. See [`Nav/README.md`](./nav/README.md) for the corrected dependency map, and [`nav/v1/`](./nav/v1/) for the first standalone vanilla-JavaScript extraction.
 
 The commented JOELDOMBEK brand link is an intentional parent-page pattern. Child pages may instead present a visible **← Go Back** link to their parent. For nested sandbox projects, use a simple parent chain: the sandbox landing page returns to the redesign root, a project page returns to the sandbox landing page, and a version page returns to its project page. Use a relative parent link where practical (for example, `../` for a direct child version page). This makes it easy to move between the index, project baseline, and versioned implementation without relying on browser history.
 
@@ -220,7 +220,7 @@ When adding a nested project, add its primary tile to the sandbox index and its 
 ### Sandbox maintenance TODOs
 
 - [ ] **Versioned experiment tiles:** design a half-width / quarter-width tile treatment for version folders (for example, Nav V1 and future V2/V3 pages) so each iteration does not become a full-size entry that overwhelms the sandbox index. Keep the primary experiment tile as the parent entry and make versions visually subordinate. Until that tile treatment exists, add a clearly labeled V# child tile beside/near its parent tile, and record the version as a child entry in this README rather than duplicating it as a separate primary project.
-- [ ] **Mobile navbar dark mode:** complete the dark-mode audit of the compact navbar, including the closed state, expanded panel, dropdown submenu, active/current links, keyboard focus, and text/background contrast. Track implementation and verification in [Nav](./Nav/README.md).
+- [ ] **Mobile Nav dark mode:** complete the dark-mode audit of the compact Nav, including the closed state, expanded panel, dropdown submenu, active/current links, keyboard focus, and text/background contrast. Track implementation and verification in [Nav](./nav/README.md).
 
 ## Site Index / Site Map (POC)
 
