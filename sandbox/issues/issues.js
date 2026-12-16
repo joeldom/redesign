@@ -1,3 +1,4 @@
+
 (function () {
     "use strict";
     const DATA_URL = "issues.json";
@@ -29,16 +30,21 @@
     function itemMarkup(item) {
         const versions = item.versions?.length ? '<div class="version-row" aria-label="Available versions">' +
             item.versions.map((version,index) => '<span class="version-tag' + (index === item.versions.length - 1 ? ' version-latest' : '') + '">' +
-                escapeHTML(version) + (index === item.versions.length - 1 ? ' · latest listed' : '') + '</span>').join("") + '</div>' : "";
+                escapeHTML(version) + '</span>').join("") + '</div>' : "";
         const severity = item.severity ? '<span class="severity-tag">' + escapeHTML(item.severity) + '</span>' : "";
         const links = linkMarkup(item.links);
         const tags = (item.tags || []).map(tag => '<span class="work-tag">' + escapeHTML(tag) + '</span>').join("");
         const searchable = [item.title,item.description,item.type,item.stage,...(item.tags || [])].join(" ").toLowerCase();
+        const detail = item.context || item.preview ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">Open detail &amp; preview <span aria-hidden="true">↓</span></button>' +
+            '<div class="work-item-detail" id="detail-' + escapeHTML(item.id) + '" hidden>' +
+            (item.context ? '<h5>Context</h5><p>' + escapeHTML(item.context.summary) + '</p><h5>Why it matters</h5><p>' + escapeHTML(item.context.rationale) + '</p><h5>Desired outcome</h5><p>' + escapeHTML(item.context.desiredOutcome) + '</p>' : '') +
+            (item.preview ? '<h5>Live experience preview</h5><p>The preview is supporting context. The issue record remains the source of its purpose, decisions, and history.</p><iframe class="issue-preview-frame" src="' + escapeHTML(item.preview.url) + '" title="' + escapeHTML(item.preview.title || item.title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '') +
+            '</div>' : "";
         return '<article class="work-item" data-type="' + escapeHTML(item.type) + '" data-stage="' + escapeHTML(item.stage) +
             '" data-search="' + escapeHTML(searchable) + '"><div class="work-item-main"><div class="work-item-title-row"><h4>' +
             escapeHTML(item.title) + '</h4><span class="work-tag">' + escapeHTML(item.type) + '</span></div><p>' +
-            escapeHTML(item.description) + '</p>' + versions + (links ? '<div class="work-item-links">' + links + '</div>' : '') +
-            '</div><div class="work-item-meta"><span class="priority-tag priority-p' + item.priority + '">' +
+            escapeHTML(item.description) + '</p>' + versions + (links ? '<div class="work-item-links">' + links + '</div>' : "") +
+            detail + '</div><div class="work-item-meta"><span class="priority-tag priority-p' + item.priority + '">' +
             priorityLabel(item.priority) + '</span><span class="stage-tag stage-' + escapeHTML(item.stage) + '">' +
             stageLabel(item.stage) + '</span>' + severity + tags + '</div></article>';
     }
@@ -71,6 +77,41 @@
         });
         $("#filter-count").textContent = visible + " items shown";
     }
+
+    // Expand/collapse a work item's context and optional live preview.
+    $("#workstreams").addEventListener("click", event => {
+        const button = event.target.closest("[data-detail-toggle]");
+        if (!button) return;
+        const panel = $("#" + button.getAttribute("aria-controls"));
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+        button.innerHTML = expanded ? 'Open detail &amp; preview <span aria-hidden="true">↓</span>' : 'Close detail &amp; preview <span aria-hidden="true">↑</span>';
+    });
+
+    // Prototype-only contact selection: require the field matching the selected channel.
+    // This is not account authentication. A future serverless endpoint must repeat validation,
+    // normalize/allowlist provider URLs, rate-limit, and keep OAuth credentials server-side.
+    const contactForm = $("#issue-intake-form");
+    if (contactForm) {
+        const contactNote = $("#contact-selection-note");
+        const contactFields = [...contactForm.querySelectorAll("[data-contact-field]")];
+        const contactLabels = {x:"X / Twitter profile",github:"GitHub profile",linkedin:"LinkedIn profile",email:"email address",phone:"phone number"};
+        contactForm.querySelectorAll('input[name="contactMethod"]').forEach(radio => {
+            radio.addEventListener("change", () => {
+                contactFields.forEach(field => {
+                    field.required = field.dataset.contactField === radio.value;
+                    field.setAttribute("aria-required", String(field.required));
+                });
+                contactNote.textContent = "Preferred reply channel: " + contactLabels[radio.value] + ". A profile URL is a contact reference, not proof of account ownership; provider sign-in can be added later if needed.";
+            });
+        });
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+            $("#intake-status").textContent = "Prototype only — no submission was sent or stored. A serverless intake endpoint and private review queue must be connected before enabling submission.";
+        });
+    }
+
     $("#issue-search").addEventListener("input", applyFilters);
     $("#type-filter").addEventListener("change", applyFilters);
     $("#status-filter").addEventListener("change", applyFilters);
