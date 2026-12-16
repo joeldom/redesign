@@ -385,7 +385,7 @@ The first two are a realistic future enhancement. The third is provider-specific
 ### Suggested account-picker experience
 
 - Initial choice: **Continue without connecting an account** or choose a provider.
-- Provider choices: X, LinkedIn, GitHub, Google (Gmail / YouTube identity), and phone/SMS verification.
+- Provider choices: X, LinkedIn, GitHub, Google (Gmail / YouTube identity), Discord, and phone/SMS verification.
 - Explain exactly what will be shared before redirecting: for example, "Share your public profile name, profile URL, and provider account ID."
 - Request the smallest possible permission set. Do not request permission to read inboxes or send messages just to retrieve a basic profile.
 - Return to the form with the verified profile preview and let the visitor confirm whether to attach it.
@@ -488,6 +488,15 @@ References:
 - [YouTube channels.list and authenticated channel lookup](https://developers.google.com/youtube/v3/docs/channels/list)
 - [Gmail API scopes and verification requirements](https://developers.google.com/workspace/gmail/api/auth/scopes)
 - [Gmail API — send a message](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send)
+
+### Discord
+
+- Discord can be offered as an optional identity provider using Discord OAuth2 authorization-code flow.
+- Request only the identity scopes needed for this form (typically `identify`); do not request guild membership, message history, or bot permissions as part of visitor sign-in.
+- After the callback, retrieve the stable Discord user ID and permitted profile fields (such as username and avatar). Treat the ID as the durable identifier; usernames can change.
+- Store the verified identity as contact metadata attached to the submission. Do not imply that signing in grants permission to DM the visitor or post on their behalf.
+- Keep visitor sign-in separate from the maintainer Discord bot/agent integration described in Section 14. They are different OAuth/application concerns and should not share tokens or permission scopes.
+- Official reference: [Discord OAuth2 documentation](https://discord.com/developers/docs/topics/oauth2).
 
 ### Phone / SMS
 
@@ -1659,3 +1668,93 @@ References:
 **Before implementation, confirm whether we have a custom domain we own and whether its DNS can be managed by Cloudflare.** If yes, the all-Cloudflare verified-inbox approach is the preferred zero-cost route. If not, compare the Apps Script fallback before committing to the Worker/email architecture.
 
 *Pricing and quotas are based on Cloudflare and Google documentation reviewed on 2026-12-16. Recheck before deployment because free-plan restrictions, quotas, and product availability can change.*
+
+## 14. Discord agent relay — repository activity and multi-agent coordination
+
+**Status: planned enhancement; not part of the Issues form v1.**
+
+Add a dedicated Discord application/bot as a shared notification and coordination point for repository-aware agents. The goal is to make repository activity visible in a place that multiple authorized agents can observe, rather than making GPT the only place where changes are summarized, reviewed, or fed back. Discord becomes a shared relay and notification surface—not the source of truth for the repository.
+
+### Intended behavior
+
+When an authorized agent or maintainer pushes changes to a connected repository, the relay posts a concise, structured update to a designated Discord channel. Other authorized agents with access to that channel can read the event, inspect linked commits or pull requests, and contribute follow-up observations through the agreed agent workflow.
+
+The relay should support event types such as:
+
+- **Push / commit:** repository, branch, actor, commit message(s), short SHA, changed-file summary, and compare/commit links.
+- **Pull request:** opened, updated, review requested, approved, merged, or closed.
+- **Deployment / release:** started, succeeded, failed, or published, with the relevant workflow or release link.
+- **Issue / project updates:** issue created, status changed, labels changed, or an approved item published.
+- **Agent activity:** a clearly identified agent reports a completed task, proposed change, blocker, test result, or request for review.
+
+Each message should identify the repository, branch, actor/agent, event type, timestamp, and source URL. Prefer compact summaries with links to GitHub as the canonical record; avoid dumping full diffs or sensitive file contents into Discord.
+
+### Proposed flow
+
+```text
+GitHub repository events (push / PR / release / workflow)
+             |
+             v
+GitHub Actions or signed GitHub webhook
+             |
+             v
+Small relay endpoint / notification adapter
+             |
+             v
+Discord bot or channel webhook
+             |
+             +--> #repo-activity (readable event log)
+             +--> #agent-coordination (agent reports / handoffs)
+             +--> #alerts (failures and actionable notifications)
+                         |
+                         v
+          Other authorized agents observe / respond
+                         |
+                         v
+          GitHub remains the source of truth
+```
+
+### Build it in stages
+
+**Stage 1 — outbound repository echo (smallest useful version)**
+
+- Create a dedicated Discord application and bot identity for the project.
+- Create a private, purpose-specific channel (or channels) for repository activity.
+- Configure GitHub Actions or a signed GitHub webhook to send push, pull-request, release, and workflow notifications to a Discord webhook/bot endpoint.
+- Store the Discord webhook URL or bot token only in GitHub Actions secrets or server-side environment configuration. Never commit it or place it in browser JavaScript, public JSON, or issue-form markup.
+- Format messages consistently and include direct GitHub links. Filter noisy events and avoid posting every individual file diff.
+- Add delivery-failure logging and a way to detect duplicate webhook deliveries.
+
+**Stage 2 — agent-readable relay**
+
+- Give approved agents access to the relevant Discord channel through their own authorized Discord integration. Do not share one human user's Discord login or bot token among agents.
+- Define a small, documented message contract so agents can recognize events and report status consistently (for example: `event_type`, `repository`, `ref`, `actor`, `summary`, `url`, `timestamp`, and `correlation_id`).
+- Separate machine-readable event metadata from the human-readable message. Keep the message useful to people while making the event easy for an agent adapter to parse.
+- Let agents post completion reports, review notes, blockers, and requested follow-ups into a designated coordination channel.
+- Maintain source attribution: every message must say which human, agent, workflow, or system generated it.
+
+**Stage 3 — controlled two-way agent interaction**
+
+- Add a Discord bot interaction endpoint for slash commands or explicitly addressed requests, if agent workflows require it.
+- Verify Discord interaction signatures and enforce an allowlist of users, roles, channels, and permitted commands.
+- Route requests through a separate agent adapter/orchestrator. Discord is the transport and shared context surface; it should not silently grant every connected agent repository write access.
+- Start with read-only capabilities (status, recent changes, compare links, deployment state). Require explicit approval for consequential actions such as pushing commits, merging pull requests, changing settings, or publishing content.
+- Log requests, agent responses, approvals, failures, and resulting GitHub URLs so the coordination trail is auditable.
+
+### Security and operating boundaries
+
+- Use a dedicated bot identity with only the Discord permissions it needs. Do not use a personal account as an automated bot.
+- Keep Discord OAuth for visitor identity (Section 8) separate from bot authentication and agent-to-agent access.
+- Never expose bot tokens, webhook URLs, GitHub credentials, or agent secrets in the public site or repository.
+- Validate GitHub webhook signatures, reject unexpected event types, and handle retries idempotently.
+- Treat Discord messages as untrusted input. An agent must not execute arbitrary instructions, shell commands, or repository changes merely because a message appears in a channel.
+- Use channel and role allowlists, rate limits, message-size limits, and clear command boundaries.
+- Do not post private issue submissions, contact messages, personal data, credentials, or unpublished sensitive diffs into public or broadly accessible channels.
+- Keep GitHub as the canonical record for code and review history; Discord is the notification, handoff, and collaboration layer.
+
+### Hosting fit and implementation note
+
+The selected Bluehost shared-hosting PHP setup is for the contact and issue email pipeline. It should not be assumed to host a continuously running Discord gateway bot. The first outbound-only relay can be implemented with GitHub Actions and a Discord webhook, which avoids needing a persistent process. If we later need slash commands, live message listening, or an always-on agent coordinator, choose a suitable runtime for the bot/adapter; a signed HTTPS interaction endpoint may be possible on ordinary PHP hosting, but a full gateway-connected bot generally needs a persistent runtime.
+
+**Relationship to the Issues feature:** Discord sign-in is an optional way for a visitor to attach a verified Discord identity to an issue. The Discord agent relay is a separate maintainer/agent feature for repository events and coordination. Neither is required for the initial PHP form submission flow.
+
