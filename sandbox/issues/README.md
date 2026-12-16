@@ -984,6 +984,281 @@ try {
 
 The snippet is intentionally a proof of concept, not ready to publish unchanged. Before deployment we must confirm the actual Bluehost account type, PHP version, document root, SMTP product/hostname, PHPMailer installation path, and whether the hosting account permits outbound SMTP from PHP. The example's rate-limit policy and token replay handling also need a deliberate production review.
 
+### Simplified overview — what happens when someone submits a form?
+
+The technical section above is the detailed plan. In plain language, the setup is much simpler:
+
+1. The form stays on the GitHub Pages website, exactly where it is now.
+2. When someone clicks Submit, the page sends the information to a PHP file on Bluehost.
+3. That PHP file checks that the required information is present and looks reasonable.
+4. PHP asks the Bluehost server to send an email to the fixed private inbox.
+5. PHP tells the website whether the request was accepted. The page then shows its own success or error message.
+6. The message is emailed; we do not need to save it in a database.
+
+Think of the PHP file as a small mailroom: it receives a form, checks the envelope, and forwards it to the one inbox we configure. The visitor never sees the mail server settings and cannot choose the destination address.
+
+**Two separate endpoints are proposed:**
+
+- `send-contact-message.php` — for the existing general Contact page.
+- `submit-issue-report.php` — specifically for the issue form on this page.
+
+They are deliberately named differently so they cannot be confused with an existing `contact.php` elsewhere on the website. They can share a private mail-delivery helper later, but they remain separate entry points with different fields and email formatting.
+
+### Simplified proof of concept A — general contact form
+
+**Suggested Bluehost location:**
+
+```text
+/home/CPANEL_USERNAME/
+  public_html/
+    api/
+      send-contact-message.php
+```
+
+The public endpoint URL would look like:
+
+```text
+https://YOUR-DOMAIN.example/api/send-contact-message.php
+```
+
+This first example expects a form with these fields: `name`, `email`, `subject`, and `message`. It uses PHP's basic `mail()` function so the main idea is easy to follow. The destination inbox and sender address are fixed in the PHP file—not supplied by the visitor.
+
+```php
+<?php
+// send-contact-message.php
+// SIMPLE PROOF OF CONCEPT — review only; not ready for production.
+
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: https://joeldom.github.io');
+header('Cache-Control: no-store');
+
+function reply(int $status, array $result): never {
+    http_response_code($status);
+    echo json_encode($result);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    reply(405, ['ok' => false, 'message' => 'POST requests only.']);
+}
+
+$name = trim($_POST['name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$subject = trim($_POST['subject'] ?? '');
+$message = trim($_POST['message'] ?? '');
+
+if (
+    $name === '' ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    $subject === '' ||
+    $message === ''
+) {
+    reply(422, ['ok' => false, 'message' => 'Please complete all fields.']);
+}
+
+// These are controlled by the site owner.
+// Visitors cannot choose the destination or sender.
+$to = 'YOUR_PRIVATE_INBOX@example.com';
+$from = 'website@YOUR-DOMAIN.example';
+
+$mailSubject = 'Website contact: ' . str_replace(["\\r", "\\n"], '', $subject);
+
+$mailBody =
+    "A new website contact message was submitted.\\n\\n" .
+    "Name: {$name}\\n" .
+    "Email: {$email}\\n" .
+    "Subject: {$subject}\\n\\n" .
+    "Message:\\n{$message}\\n";
+
+$headers = [
+    'From' => $from,
+    'Reply-To' => $email,
+    'Content-Type' => 'text/plain; charset=UTF-8'
+];
+
+$sent = mail($to, $mailSubject, $mailBody, $headers);
+
+if (!$sent) {
+    reply(500, ['ok' => false, 'message' => 'The message could not be sent. Please try again later.']);
+}
+
+reply(200, ['ok' => true, 'message' => 'Your message was submitted.']);
+```
+
+**What to notice:** the visitor fills in four fields; PHP receives them; the email always goes to the same private inbox. Clicking Reply in the inbox replies to the visitor because their address is placed in `Reply-To`.
+
+### Simplified proof of concept B — issue submission
+
+**Suggested Bluehost location:**
+
+```text
+/home/CPANEL_USERNAME/
+  public_html/
+    api/
+      submit-issue-report.php
+```
+
+The public endpoint URL would look like:
+
+```text
+https://YOUR-DOMAIN.example/api/submit-issue-report.php
+```
+
+This example follows the actual field names in the current `#issue-intake-form` in `sandbox/issues/index.html`. It does not introduce account sign-in, OAuth, a database, or a public write to `issues.json`. It simply emails the issue details to the private review inbox.
+
+Fields represented below:
+
+- Required: `title`, `description`, `contactMethod`, the matching contact detail, and `replyConsent`.
+- Optional: `type`, `location`, `outcome`, other profile links, and non-selected contact details.
+- The selected contact channel is one of `x`, `github`, `linkedin`, `email`, or `phone`.
+
+```php
+<?php
+// submit-issue-report.php
+// SIMPLE PROOF OF CONCEPT — review only; not ready for production.
+
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: https://joeldom.github.io');
+header('Cache-Control: no-store');
+
+function reply(int $status, array $result): never {
+    http_response_code($status);
+    echo json_encode($result);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    reply(405, ['ok' => false, 'message' => 'POST requests only.']);
+}
+
+$title = trim($_POST['title'] ?? '');
+$type = trim($_POST['type'] ?? 'issue');
+$location = trim($_POST['location'] ?? '');
+$description = trim($_POST['description'] ?? '');
+$outcome = trim($_POST['outcome'] ?? '');
+$contactMethod = trim($_POST['contactMethod'] ?? '');
+
+$contactFields = [
+    'x' => trim($_POST['xProfile'] ?? ''),
+    'github' => trim($_POST['githubProfile'] ?? ''),
+    'linkedin' => trim($_POST['linkedinProfile'] ?? ''),
+    'email' => trim($_POST['email'] ?? ''),
+    'phone' => trim($_POST['phone'] ?? '')
+];
+
+$otherProfile = trim($_POST['otherProfile'] ?? '');
+$replyConsent = isset($_POST['replyConsent']);
+
+$allowedTypes = ['issue', 'enhancement', 'feature', 'concept', 'experiment'];
+$allowedContactMethods = ['x', 'github', 'linkedin', 'email', 'phone'];
+
+if (
+    $title === '' || mb_strlen($title) > 120 ||
+    $description === '' || mb_strlen($description) > 5000 ||
+    !in_array($type, $allowedTypes, true) ||
+    !in_array($contactMethod, $allowedContactMethods, true) ||
+    !$replyConsent
+) {
+    reply(422, ['ok' => false, 'message' => 'Please check the required issue fields.']);
+}
+
+$selectedContact = $contactFields[$contactMethod];
+
+if ($selectedContact === '') {
+    reply(422, ['ok' => false, 'message' => 'Please provide the contact detail for your selected channel.']);
+}
+
+if ($contactMethod === 'email' && !filter_var($selectedContact, FILTER_VALIDATE_EMAIL)) {
+    reply(422, ['ok' => false, 'message' => 'Please enter a valid reply email address.']);
+}
+
+if (
+    $contactMethod !== 'email' &&
+    in_array($contactMethod, ['x', 'github', 'linkedin'], true) &&
+    !filter_var($selectedContact, FILTER_VALIDATE_URL)
+) {
+    reply(422, ['ok' => false, 'message' => 'Please enter a valid profile URL.']);
+}
+
+if ($contactMethod === 'phone' && mb_strlen($selectedContact) > 40) {
+    reply(422, ['ok' => false, 'message' => 'Please check the phone number.']);
+}
+
+// Keep the destination and sender fixed on the server.
+$to = 'YOUR_PRIVATE_INBOX@example.com';
+$from = 'website@YOUR-DOMAIN.example';
+
+$mailSubject = 'New issue submission: ' . str_replace(["\\r", "\\n"], '', $title);
+
+$mailBody =
+    "A new issue / idea was submitted for review.\\n\\n" .
+    "Title: {$title}\\n" .
+    "Type: {$type}\\n" .
+    "Related page / project: {$location}\\n\\n" .
+    "Description:\\n{$description}\\n\\n" .
+    "Desired outcome:\\n{$outcome}\\n\\n" .
+    "Preferred contact method: {$contactMethod}\\n" .
+    "Selected contact detail: {$selectedContact}\\n" .
+    "X / Twitter: {$contactFields['x']}\\n" .
+    "GitHub: {$contactFields['github']}\\n" .
+    "LinkedIn: {$contactFields['linkedin']}\\n" .
+    "Email: {$contactFields['email']}\\n" .
+    "Phone: {$contactFields['phone']}\\n" .
+    "Other profile: {$otherProfile}\\n\\n" .
+    "Reply consent: yes\\n";
+
+$headers = [
+    'From' => $from,
+    'Content-Type' => 'text/plain; charset=UTF-8'
+];
+
+// If the visitor selected email, make replying from the inbox convenient.
+// For other channels, their preferred contact detail is included in the message.
+if ($contactMethod === 'email') {
+    $headers['Reply-To'] = $selectedContact;
+}
+
+$sent = mail($to, $mailSubject, $mailBody, $headers);
+
+if (!$sent) {
+    reply(500, ['ok' => false, 'message' => 'The issue could not be submitted. Please try again later.']);
+}
+
+reply(200, ['ok' => true, 'message' => 'Your issue was submitted for review.']);
+```
+
+**What to notice:** the issue endpoint has its own field validation and email layout. It does not write into the public issue register. The email arrives for private review; a maintainer can decide whether to add an approved item to `issues.json` later.
+
+### Important note about these simplified examples
+
+These two examples use PHP's basic `mail()` function because it makes the first proof of concept easier to understand. It asks the hosting server to send the message. We still need to test whether Bluehost's shared-hosting account allows it and whether messages reliably arrive.
+
+If that basic method is unavailable or unreliable, we can change only the email-sending part to use the authenticated mailbox connection described in the technical section above. The form fields and endpoint names do not need to change. That more reliable mail connection is what the earlier section calls **SMTP**; in plain terms, it means PHP signs in to the mailbox's outgoing mail service before sending.
+
+These simplified examples are intentionally missing production protections such as the signed form token, honeypot, rate limit, strict request-size handling, and complete origin/preflight handling. Do not upload them as live endpoints yet. They are for understanding the flow and reviewing which information each email should contain. The production version will add those protections while keeping the same two clear endpoint names.
+
+### How the GitHub Pages form would call these files
+
+Because the form page and PHP endpoint are on different hosts, the existing JavaScript will send the form fields in the background. For these simplified examples, the request can be sent as URL-encoded form data:
+
+```js
+const body = new URLSearchParams(new FormData(form));
+
+const response = await fetch(
+    "https://YOUR-DOMAIN.example/api/submit-issue-report.php",
+    {
+        method: "POST",
+        body
+    }
+);
+
+const result = await response.json();
+```
+
+Use `send-contact-message.php` for the separate general Contact page and `submit-issue-report.php` for this issue form. The live issue form is still a prototype and currently does not send anything; these examples document the intended future connection only.
+
 ### Minimal frontend request example
 
 The browser first obtains a token, then submits JSON to the PHP endpoint. This illustrates the contract only; it must be integrated into the existing `issues.js` rather than pasted as a second competing submit handler.
