@@ -64,7 +64,7 @@
 .work-item-title-row { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
 .work-item h4 { margin:0; font-size:var(--text-large,1.5rem); font-weight:500; }
 .work-item p { margin:.45rem 0 0; color:var(--muted); font-size:var(--text-body,1.25rem); }
-.work-item-meta { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; justify-content:flex-end; align-content:start; }
+.work-item-meta { display:grid; grid-template-columns:repeat(2,max-content); gap:.45rem; align-content:start; justify-content:end; justify-items:end; }
 .work-tag,.priority-tag,.stage-tag,.severity-tag,.version-tag {
     display:inline-flex; align-items:center; min-height:27px; padding:.16rem .55rem;
     border:1px solid var(--line); border-radius:4px; color:#c4cde0;
@@ -196,9 +196,11 @@
 }
 
 
-/* Keep the detail action aligned beneath the status and classification labels. */
+/* Keep the issue action at its intrinsic width, right-aligned below the metadata grid. */
 .work-item-meta .work-item-detail-toggle {
-    flex: 0 0 100%;
-    width: max-content;
-    margin: .35rem 0 0 auto;
+    grid-column:1/-1;
+    justify-self:end;
+    width:max-content;
+    min-width:0;
+    margin:.35rem 0 0;
 }
