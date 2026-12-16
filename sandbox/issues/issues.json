@@ -210,24 +210,24 @@
     },
     {
       "id": "navigation-index",
-      "title": "Navigation, Index & Sandbox",
+      "title": "Nav, Index & Sandbox",
       "area": "Site infrastructure",
       "priority": 2,
-      "description": "Reconcile navigation behavior and maintain the directories that make the site and its experiments navigable.",
+      "description": "Maintain the shared Nav component and its navigation behavior, alongside the directories that make the site and its experiments navigable.",
       "items": [
         {
           "id": "nav-reconcile",
-          "title": "Nav stable / discreet reconciliation",
+          "title": "Nav — Stable / Discreet reconciliation",
           "type": "feature",
           "priority": 2,
           "stage": "active",
-          "description": "Reconcile the Stable and Discreet navigation implementations without losing the working collapse behavior or useful content outside the collapsed area. Compare their behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline.",
+          "description": "Reconcile the Stable and Discreet versions of the shared Nav component—the top-of-site navigation and its compact mobile presentation—without losing working collapse behavior or useful content outside the collapsed area. Compare their navigation behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline.",
           "versions": [
             "Stable v1",
             "Discreet v1"
           ],
           "tags": [
-            "navigation",
+            "Nav",
             "responsive",
             "integration"
           ],
