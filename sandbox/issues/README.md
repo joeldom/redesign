@@ -20,7 +20,7 @@ The issue form can double as the site's contact form without making every messag
 - `submissionType: "issue"` — issue, enhancement, feature idea, concept, or experiment. Collect the relevant page, description, desired outcome, and optional reply details.
 - `submissionType: "contact"` — general message or inquiry. Collect a subject/message and the minimum reply details needed.
 
-The UI can present the two entry points separately (for example, **Submit an issue** and **Contact**) while sharing the same form components, validation utilities, serverless endpoint, bot checks, and delivery infrastructure. The selected intent determines which fields are shown and how the submission is routed.
+The UI can present the two entry points separately (for example, **Submit an issue** and **Contact**) while sharing form components, validation utilities, bot checks, and delivery infrastructure. The general contact form is reusable site-wide: it can appear on multiple pages, in a footer, or in a modal, and each instance can submit to the same contact endpoint. The issue form can also be embedded wherever it is useful while retaining its separate issue-specific fields and endpoint. Each form automatically includes a `sourcePage` value so the notification identifies the page path where the visitor submitted it. The selected intent determines which fields are shown and how the submission is routed.
 
 A successful submission should go to a **private inbox or review queue**, not directly into the public work register or `issues.json`. Review, filter, deduplicate, and approve issue submissions before publishing them. Contact messages should remain private correspondence.
 
@@ -1037,7 +1037,9 @@ The public endpoint URL would look like:
 https://YOUR-DOMAIN.example/api/send-contact-message.php
 ```
 
-This first example expects a form with these fields: `name`, `email`, `subject`, and `message`. It uses PHP's basic `mail()` function so the main idea is easy to follow. The destination inbox and sender address are fixed in the PHP file—not supplied by the visitor.
+This first example expects a form with these fields: `name`, `email`, `subject`, and `message`, plus an automatically added `sourcePage` value. It uses PHP's basic `mail()` function so the main idea is easy to follow. The destination inbox and sender address are fixed in the PHP file—not supplied by the visitor.
+
+**Reusable across the site:** every contact form instance can POST to this same endpoint. The page supplies its own URL automatically; a form inside a modal records the page containing the modal, not a separate modal URL.
 
 ```php
 <?php
@@ -1064,6 +1066,20 @@ $email = trim($_POST['email'] ?? '');
 $subject = trim($_POST['subject'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
+// Record the page path that hosted the form. Accept only our GitHub Pages host;
+// discard query strings and fragments so visitor-specific URL parameters are not emailed.
+$sourcePage = 'Not supplied / invalid';
+$sourceParts = parse_url(trim($_POST['sourcePage'] ?? ''));
+if (
+    is_array($sourceParts) &&
+    ($sourceParts['scheme'] ?? '') === 'https' &&
+    strtolower($sourceParts['host'] ?? '') === 'joeldom.github.io' &&
+    !isset($sourceParts['user']) &&
+    !isset($sourceParts['pass'])
+) {
+    $sourcePage = 'https://joeldom.github.io' . ($sourceParts['path'] ?? '/');
+}
+
 if (
     $name === '' ||
     !filter_var($email, FILTER_VALIDATE_EMAIL) ||
@@ -1084,6 +1100,7 @@ $mailBody =
     "A new website contact message was submitted.\n\n" .
     "Name: {$name}\n" .
     "Email: {$email}\n" .
+    "Submitted from: {$sourcePage}\n" .
     "Subject: {$subject}\n\n" .
     "Message:\n{$message}\n";
 
@@ -1102,7 +1119,7 @@ if (!$sent) {
 reply(200, ['ok' => true, 'message' => 'Your message was submitted.']);
 ```
 
-**What to notice:** the visitor fills in four fields; PHP receives them; the email always goes to the same private inbox. Clicking Reply in the inbox replies to the visitor because their address is placed in `Reply-To`.
+**What to notice:** the visitor fills in four fields; the page automatically adds its own page path; PHP receives them; the email always goes to the same private inbox. The same contact form and endpoint can be reused on any page or inside a modal. Clicking Reply in the inbox replies to the visitor because their address is placed in `Reply-To`.
 
 ### Simplified proof of concept B — issue submission
 
@@ -1128,6 +1145,7 @@ Fields represented below:
 - Required: `title`, `description`, `contactMethod`, the matching contact detail, and `replyConsent`.
 - Optional: `type`, `location`, `outcome`, other profile links, and non-selected contact details.
 - The selected contact channel is one of `x`, `github`, `linkedin`, `email`, or `phone`.
+- `sourcePage` is added automatically by the page's JavaScript. It records the page path where the form was submitted; it is not a visitor-entered field.
 
 ```php
 <?php
@@ -1166,6 +1184,20 @@ $contactFields = [
 
 $otherProfile = trim($_POST['otherProfile'] ?? '');
 $replyConsent = isset($_POST['replyConsent']);
+
+// Record the page path that hosted the form. Accept only our GitHub Pages host;
+// discard query strings and fragments so visitor-specific URL parameters are not emailed.
+$sourcePage = 'Not supplied / invalid';
+$sourceParts = parse_url(trim($_POST['sourcePage'] ?? ''));
+if (
+    is_array($sourceParts) &&
+    ($sourceParts['scheme'] ?? '') === 'https' &&
+    strtolower($sourceParts['host'] ?? '') === 'joeldom.github.io' &&
+    !isset($sourceParts['user']) &&
+    !isset($sourceParts['pass'])
+) {
+    $sourcePage = 'https://joeldom.github.io' . ($sourceParts['path'] ?? '/');
+}
 
 $allowedTypes = ['issue', 'enhancement', 'feature', 'concept', 'experiment'];
 $allowedContactMethods = ['x', 'github', 'linkedin', 'email', 'phone'];
@@ -1212,7 +1244,8 @@ $mailBody =
     "A new issue / idea was submitted for review.\n\n" .
     "Title: {$title}\n" .
     "Type: {$type}\n" .
-    "Related page / project: {$location}\n\n" .
+    "Related page / project: {$location}\n" .
+    "Submitted from page: {$sourcePage}\n\n" .
     "Description:\n{$description}\n\n" .
     "Desired outcome:\n{$outcome}\n\n" .
     "Preferred contact method: {$contactMethod}\n" .
@@ -1245,7 +1278,7 @@ if (!$sent) {
 reply(200, ['ok' => true, 'message' => 'Your issue was submitted for review.']);
 ```
 
-**What to notice:** the issue endpoint has its own field validation and email layout. It does not write into the public issue register. The email arrives for private review; a maintainer can decide whether to add an approved item to `issues.json` later.
+**What to notice:** the issue endpoint has its own field validation and email layout. It also includes the page path from which the form was submitted, independently of the issue's optional `location` field (which describes the project/page the issue is about). It does not write into the public issue register. The email arrives for private review; a maintainer can decide whether to add an approved item to `issues.json` later.
 
 ### Important note about these simplified examples
 
@@ -1261,6 +1294,7 @@ Because the form page and PHP endpoint are on different hosts, the existing Java
 
 ```js
 const body = new URLSearchParams(new FormData(form));
+body.set("sourcePage", window.location.origin + window.location.pathname);
 
 const response = await fetch(
     "https://YOUR-DOMAIN.example/api/submit-issue-report.php",
@@ -1273,7 +1307,7 @@ const response = await fetch(
 const result = await response.json();
 ```
 
-Use `send-contact-message.php` for the separate general Contact page and `submit-issue-report.php` for this issue form. The live issue form is still a prototype and currently does not send anything; these examples document the intended future connection only.
+Use `send-contact-message.php` for any general contact form instance across the site and `submit-issue-report.php` for issue submissions. Add `sourcePage` to the POST body in either case using `window.location.origin + window.location.pathname`; the endpoint validates the host and strips query strings/fragments before including the path in the email. The live issue form is still a prototype and currently does not send anything; these examples document the intended future connection only.
 
 ### Minimal frontend request example
 
@@ -1301,6 +1335,7 @@ async function submitContactForm(form) {
 
   const payload = {
     token,
+    sourcePage: window.location.origin + window.location.pathname,
     elapsedMs: Date.now() - startedAt,
     submissionType: form.dataset.submissionType || "contact",
     name: form.elements.name.value,
