@@ -41,6 +41,7 @@ h6,
     background: var(--paper, #0a0c0e);
     color: #cfcfcf;
     font-family: Inter, Arial, sans-serif;
+    font-weight: 400;
     line-height: 1.6;
 }
 
@@ -180,7 +181,7 @@ h6,
 
 .workstream-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 1.5rem;
     align-items: start;
     padding: 24px 26px 20px;
@@ -224,7 +225,7 @@ h6,
 
 .work-item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
     gap: 1rem;
     padding: 19px 26px;
     border-bottom: 1px solid rgba(222, 232, 255, .09);
@@ -722,7 +723,7 @@ h6,
 .issue-intake-form {
     padding: clamp(18px, 3vw, 30px);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     background: linear-gradient(145deg, rgba(224, 233, 254, .055), rgba(224, 233, 254, .015));
 }
 
