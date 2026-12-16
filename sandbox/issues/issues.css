@@ -194,3 +194,11 @@
     .intake-grid,.contact-choice-grid { grid-template-columns:1fr; }
     .intake-span-2 { grid-column:auto; }
 }
+
+
+/* Keep the detail action aligned beneath the status and classification labels. */
+.work-item-meta .work-item-detail-toggle {
+    flex: 0 0 100%;
+    width: max-content;
+    margin: .35rem 0 0 auto;
+}
