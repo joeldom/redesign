@@ -578,172 +578,495 @@ The account-selection and provider-messaging roadmap is deferred. The current co
 
 ---
 
-## 12. Decision log — branded, self-owned email intake (2026-12-16)
+## 12. Decision log — self-hosted PHP intake on Bluehost (2026-12-16)
 
-### User feedback and product requirement
+### User feedback and requirements
 
-**Formspree is not an acceptable final implementation for this page.** The concern is not simply the service's capabilities or cost: the hosted submission experience redirects the visitor to an external page that we cannot brand and control to the standard expected by the site.
+The original Cloudflare Worker recommendation assumed GitHub Pages was the only available hosting environment. That assumption was incomplete: the site owner also has a Bluehost hosting account and can host server-side PHP.
 
-The form should remain visually and behaviorally part of the existing site. Submitting must happen in the background; the visitor should remain on the page and receive a locally rendered success or error state. No hosted confirmation page, third-party form branding, or forced navigation should be part of the normal flow.
+The architecture should preserve the existing GitHub Pages frontend while using the owner's Bluehost server for the request handler and email delivery. The goal is to keep the application code, validation rules, configuration, and delivery workflow under the owner's control rather than depending on a hosted form product or serverless platform.
 
-The scope is now intentionally narrower than the earlier account-identity exploration:
+Requirements:
 
-- The immediate requirement is **send a message to an email inbox**.
-- No account picker, OAuth, provider profile lookup, social messaging, phone verification, or user account is needed for this first version.
-- A single shared endpoint can later support both issue reports and general contact messages, but the first delivery milestone should not require a database or public repository write access.
-- Keep the page's existing HTML/CSS/JavaScript approach. No framework migration is required.
+- Keep the existing static GitHub Pages page and its branded in-page form experience.
+- Send submissions to a fixed private inbox; use the visitor's validated email only as `Reply-To`.
+- Host the request handler as PHP on Bluehost.
+- Prefer authenticated SMTP through the Bluehost mail account/server, subject to confirming the actual email product and account settings.
+- Do not introduce a database for v1.
+- Do not persist message contents. Small file-based rate-limit state outside the public webroot is acceptable if needed.
+- Keep all secrets and private configuration outside the public document root.
+- Use server-side validation and abuse controls; browser checks and CORS are not security boundaries.
+- Keep the implementation small enough to understand, maintain, back up, and deploy directly.
 
-### Preferred architecture
+### Revised preferred architecture
 
-**GitHub Pages frontend + purpose-built Cloudflare Worker endpoint + email delivery.**
-
-```text
-Existing GitHub Pages contact / issue form
-        |
-        | background HTTPS POST (fetch)
-        v
-Purpose-built Cloudflare Worker
-        |
-        +-- validate request method, origin, content type and body size
-        +-- validate/normalize fields and enforce required lengths
-        +-- honeypot + conservative timing check
-        +-- rate limit / duplicate protection
-        +-- build a fixed-destination email
-        |
-        v
-Email delivery (Cloudflare Email Service or an external transactional API)
-        |
-        v
-Private inbox
-        |
-        v
-In-page success / retry message (Worker response)
-```
-
-The visitor never leaves the site. The frontend owns the form layout, labels, loading state, confirmation copy, and error presentation. The Worker owns all trusted validation, abuse controls, destination routing, and secrets.
-
-This is self-owned application code on managed serverless infrastructure, not self-hosted hardware. It avoids operating a full server while still letting us define exactly what the endpoint accepts and does.
-
-### Why GitHub Actions should deploy the endpoint, not receive public submissions
-
-GitHub Pages is static hosting: it serves files but does not execute backend code when a visitor submits a form. GitHub Actions is a CI/CD and automation runner, not a persistent public HTTP application server.
-
-Using an Action as the live form handler would require a visitor-facing trigger and an authenticated route into GitHub. The workflow-dispatch API requires authorization; placing a repository or workflow token in public browser code would expose credentials and potentially grant write access. Building a proxy around that flow would add another service and more complexity, while still using Actions for a job it was not designed to handle.
-
-**Use GitHub Actions for deployment and maintenance automation instead.** It can run tests and deploy the Worker after a commit. Keep the Cloudflare API token and account configuration in GitHub Actions secrets if deploying from CI. Alternatively, connect the repository to Cloudflare's Git integration / Workers Builds so Cloudflare deploys from Git changes. Neither approach makes Actions the runtime endpoint.
-
-References:
-- [GitHub Pages: what Pages can publish](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) — static site hosting.
-- [GitHub REST API: create a workflow dispatch event](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event) — authenticated workflow trigger.
-- [Cloudflare Workers: deploy with GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) — use Actions as CI/CD for Worker deployment.
-- [Cloudflare Workers Builds / Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/) — connect source control to Worker builds and deployments.
-
-### Why a Worker is the best fit for this specific scope
-
-- A Worker is an actual HTTPS request handler, so the browser can POST to it directly.
-- It is small: one route can validate a contact payload, send an email, and return JSON.
-- It keeps the static GitHub Pages site intact; the frontend does not need to move to Cloudflare Pages.
-- It keeps server-side secrets and the fixed recipient address out of public JavaScript.
-- It can later add a second route or submission type for issue intake without changing the basic model.
-- It can integrate with Turnstile later, but no CAPTCHA or account system is required at launch.
-- GitHub remains the source of truth for the code; deployment can be automated from the repository.
-
-A separate VPS or self-managed server would offer more infrastructure control, but it introduces patching, uptime, runtime management, firewalling, monitoring, and mail-deliverability responsibilities. That is not justified for a small contact endpoint. Netlify/Vercel functions are technically viable but introduce another platform and do not provide a compelling advantage over a Worker for this requirement.
-
-### Email delivery findings
-
-There are two reasonable implementations behind the Worker:
-
-**Option A — Cloudflare Email Service**
-
-Cloudflare supports outbound transactional email from Workers through a native binding, as well as REST API and SMTP options. Current documentation says the sending domain must be onboarded using Cloudflare DNS. On the Workers Free plan, outbound email is limited to verified destination addresses in the account; sending to arbitrary recipients requires the Workers Paid plan. Verified destination sends are free. This makes it useful for development and testing to a verified inbox, and potentially a simple production route if the plan and recipient requirements fit.
-
-This is a recent change: Email Sending became available on the Workers Free plan for verified destination addresses on November 24, 2026. Confirm current plan limits, daily/monthly quotas, sender-domain setup, and deliverability requirements when implementing; these details can change.
-
-References:
-- [Cloudflare Email Service overview and plan availability](https://developers.cloudflare.com/email-service/)
-- [Send email from a Worker](https://developers.cloudflare.com/email-service/get-started/send-emails/)
-- [Cloudflare Email Service changelog — November 24, 2026](https://developers.cloudflare.com/email-service/platform/changelog/)
-- [Destination addresses and verified-recipient restrictions](https://developers.cloudflare.com/email-service/configuration/destination-addresses/)
-
-**Option B — Worker + external transactional email API**
-
-The Worker calls an email provider's API using a server-side secret. The provider handles the mail transport and delivery infrastructure; our Worker still owns the endpoint, validation, content, routing, and response.
-
-This may be preferable if the domain's DNS is not managed by Cloudflare, if Cloudflare Email Service plan restrictions do not fit, or if we want a provider with the delivery features and reporting we prefer. It is one external dependency, but it does not impose an externally branded form experience. The provider is only used behind the scenes for email transport.
-
-Do not build or operate a custom SMTP server for this project. Mail deliverability depends on sender reputation, SPF/DKIM/DMARC configuration, bounce handling, abuse monitoring, and ongoing operations. A transactional delivery service is a sensible boundary: own the application workflow, outsource the specialized mail transport.
-
-### Initial endpoint contract
-
-Keep the request intentionally small and provider-neutral. A first contact submission can contain:
-
-- `submissionType`: `contact` or `issue` (if both entry points use the endpoint).
-- `name`: optional or required according to the final form design.
-- `email`: reply address.
-- `subject`: short subject/category.
-- `message`: message body.
-- `website`: honeypot field, expected to remain empty.
-- A server-issued challenge token or form timestamp only if implemented; do not treat a browser-generated random value as a security check.
-
-The server must enforce:
-- POST only; expected content type; strict request-body size limit.
-- Allowed origin/host policy for the production site (as a useful cross-site abuse control, not as authentication).
-- Field types, required fields, maximum lengths, and email normalization/validation.
-- A fixed server-side recipient; never let the visitor choose an arbitrary `to` address.
-- A controlled sender address on the configured domain; use the visitor's validated email as `Reply-To`, not as the message's `From`.
-- Honeypot rejection or quiet discard, conservative minimum-time/risk signals, and rate limits.
-- Safe plain-text email composition initially; escape any HTML if an HTML alternative is later added.
-- Generic client-facing error messages; detailed provider errors and secrets must not be returned to the browser.
-- No unnecessary message-body logging or persistent storage.
-
-The endpoint should return a small JSON response such as `{ "ok": true }` or a generic error with an appropriate HTTP status. The frontend should display the success message only after the endpoint confirms the email was accepted for sending. A provider acceptance response is not a guarantee of final inbox delivery, so the UI should say the message was submitted for delivery rather than promise inbox arrival.
-
-### Lightweight implementation footprint
-
-Keep the Worker project isolated beside the existing page:
+**GitHub Pages frontend → Bluehost PHP endpoint → authenticated SMTP → private inbox.**
 
 ```text
-sandbox/
-  issues/
-    index.html
-    issues.css
-    issues.js
-    README.md
-    worker/
-      src/
-        index.js
-      wrangler.toml
-      README.md
+GitHub Pages
+  /redesign/sandbox/issues/
+  index.html + issues.js + issues.css
+          |
+          | HTTPS fetch() POST (JSON)
+          v
+Bluehost public endpoint
+  https://YOUR-DOMAIN.example/api/contact.php
+          |
+          +-- exact allowed Origin + POST / OPTIONS handling
+          +-- request size and content-type checks
+          +-- field validation and normalization
+          +-- signed, short-lived form token
+          +-- honeypot + conservative timing signal
+          +-- file-based rate limit (outside public webroot)
+          |
+          v
+Bluehost PHP mail handler
+  PHPMailer over authenticated SMTP
+          |
+          v
+Fixed private inbox
+  visitor email is Reply-To, never From or To
+          |
+          v
+GitHub Pages displays its own success / error state
 ```
 
-This is a proposed layout, not a claim that these files have been created. The Worker can remain a single small handler with a configuration file and a short deployment workflow. Use environment bindings/secrets for the recipient, email provider credentials, and any Turnstile secret. Public site keys may appear in the frontend; private keys may not.
+The PHP endpoint is an ordinary server-side HTTP handler. It does not need WordPress, a plugin, a framework, or a database. The browser sends a request to the endpoint; PHP validates it and sends the email, then returns JSON. The visitor remains on the GitHub Pages page.
 
-### Revised implementation sequence
+This is self-hosted application logic on the existing Bluehost account. Bluehost still operates the underlying hosting and mail infrastructure, but the endpoint code and its behavior are ours to maintain.
 
-1. **Confirm email delivery route:** check whether the domain's DNS is already on Cloudflare and whether the Free-plan verified-recipient restriction is suitable for initial testing. Otherwise select an external transactional email API.
-2. **Build the Worker:** one POST endpoint, strict server-side validation, fixed recipient, plain-text email, and safe generic responses.
-3. **Connect the existing form:** use `fetch()` to POST in the background; add loading, success, and failure states in the existing page styling. Do not redirect or reload on success.
-4. **Add baseline abuse controls:** honeypot, conservative timing signal, origin checks, payload limits, and rate limiting. Do not make mouse movement mandatory.
-5. **Deploy from GitHub:** use GitHub Actions with a narrowly scoped Cloudflare API token stored as a repository secret, or Cloudflare's Git-connected Worker deployment. Actions deploy the code; the Worker receives live form submissions.
-6. **Test before enabling:** valid contact, invalid email, empty message, overlong payload, honeypot-filled request, repeated requests, provider failure, mobile, keyboard-only, and screen-reader behavior.
-7. **Observe before escalating:** add Turnstile only if actual spam levels warrant it. Keep OAuth and identity features out of scope unless a real requirement emerges.
+### Why Bluehost changes the recommendation
 
-### Decision summary
+Bluehost's current documentation for shared hosting says PHP 8.5 is available and recommends moving away from deprecated PHP versions; the account's actual available version must be checked before deployment. Bluehost documents authenticated SMTP and encrypted SMTP settings, including port 465 with SSL/TLS and port 587 as an alternate submission port. Its cPanel email setup pages provide the account-specific mail server and connection details.
 
-- **Selected direction:** GitHub Pages + custom Cloudflare Worker + email delivery.
-- **Not selected:** Formspree as the final contact form because the external redirect/hosted confirmation experience is not sufficiently brandable or controllable.
-- **Not selected:** GitHub Actions as the live form endpoint because it is a workflow runner, not a public request-serving backend; use it for deployment instead.
-- **Not needed for v1:** Firebase, database, OAuth, social account selection, provider DMs, phone OTP, custom SMTP server, or CAPTCHA.
-- **Open implementation choice:** Cloudflare Email Service versus an external transactional email API. Decide based on DNS ownership, recipient restrictions, plan limits, cost, and delivery requirements.
-- **UX requirement:** submission stays on the current page and uses the site's own success/error states; no external redirect.
+Bluehost also documents a shared-hosting outbound mail limit that starts at 200 messages per hour per domain (with plan-dependent options). A low-volume contact form should be comfortably below that limit, but it is still a hosting limit—not a delivery guarantee.
 
-*This section records the current decision and research findings. It supersedes earlier recommendations in this document that named Formspree as the preferred first implementation. Revisit provider limits and pricing at implementation time, since platform terms and capabilities can change.*
+Relevant current documentation:
+- [Bluehost: supported PHP versions and changing PHP](https://www.bluehost.com/help/article/php-config)
+- [Bluehost: cPanel email setup and server settings](https://www.bluehost.com/help/article/email-application-setup)
+- [Bluehost: SMTP sending troubleshooting and host/port settings](https://www.bluehost.com/help/article/bh-able-to-receive-but-not-send)
+- [Bluehost: shared account mail limits](https://www.bluehost.com/help/article/bluehost-account-limits-summary)
+- [cPanel: File Manager and home-directory layout](https://docs.cpanel.net/cpanel/files/file-manager/)
 
+These docs are more current than older generic PHP mail tutorials. We should use the actual SMTP configuration displayed for the specific mailbox in Bluehost/cPanel rather than assuming every Bluehost email product uses the same hostname. In particular, Bluehost cPanel email and Bluehost Professional Email/Titan can have different SMTP hosts and settings.
 
----
+### Proposed Bluehost file placement
 
-## 13. Cloudflare Worker setup walkthrough and zero-cost feasibility (2026-12-16)
+The PHP endpoint must live under the document root of a domain or subdomain that points to the Bluehost account. The following is an example only; the actual document root and cPanel username must be confirmed in the account.
+
+```text
+/home/CPANEL_USERNAME/
+  private/
+    contact-config.php
+    vendor/
+      autoload.php
+      phpmailer/...
+    contact-rate-limits/
+  public_html/
+    api/
+      contact.php
+      .htaccess
+```
+
+- `public_html/api/contact.php` is the public HTTPS endpoint. The PHP source is executable by the server, not served as source when configured normally.
+- `/home/CPANEL_USERNAME/private/contact-config.php` stores SMTP credentials, the fixed recipient, allowed origin, HMAC secret, and paths. It is outside `public_html`, so it cannot be fetched directly over HTTP.
+- `private/vendor/` contains PHPMailer and its autoloader. It is also outside the public webroot.
+- `private/contact-rate-limits/` contains small rate-limit state files only. It must not contain message bodies or personal submission archives.
+- `.htaccess` can add defense-in-depth rules, but it does not replace PHP validation or correct file permissions.
+
+If the domain uses a different document root (for example, an addon domain or subdomain), put `api/contact.php` under that domain's actual document root. Do not assume `public_html` is correct until checking Bluehost's domain settings.
+
+**Important deployment rule:** never put the config file, SMTP password, HMAC secret, or rate-limit files inside the GitHub Pages repository or any publicly accessible directory. Use restrictive permissions appropriate to the hosting account (commonly 600 for the config file and 700 for private directories, where supported).
+
+### Email delivery: use authenticated SMTP, not an exposed browser mail service
+
+Use PHPMailer as a maintained PHP SMTP client rather than hand-building SMTP protocol commands or relying on a browser-side email service. PHPMailer is a library, not a hosted form provider: it runs on our Bluehost account and connects to the configured SMTP server over TLS.
+
+- Install PHPMailer with Composer where SSH/Composer is available (`composer require phpmailer/phpmailer`), or upload a verified release and its required files if Composer is not available.
+- Keep its `vendor` directory outside the public webroot if the hosting layout permits.
+- Use the SMTP host shown by the actual mailbox's Bluehost **Connect Devices / Set Up Mail Client** screen.
+- Use the full mailbox address as the SMTP username.
+- Use the mailbox password or the specific app password required by that email product.
+- Prefer SSL/TLS on port 465, or STARTTLS on port 587 when that is the configuration supplied for the account.
+- Set `From` to a mailbox/domain address authenticated for sending. Set the visitor's validated email as `Reply-To`.
+- Do not use the visitor's email address as `From`; that creates spoofing and DMARC/deliverability problems.
+
+PHPMailer project and documentation: [github.com/PHPMailer/PHPMailer](https://github.com/PHPMailer/PHPMailer).
+
+### No database for v1
+
+A database is not required. PHP can validate a submission, send it through SMTP, and return a response without storing the message.
+
+For basic rate limiting, use a small file under the private directory, keyed by an HMAC of the remote address rather than storing raw IP addresses. Lock the file while updating it to avoid concurrent-request races. Expire old entries. This stores only short-lived abuse-control metadata, not message contents.
+
+If the account's filesystem permissions or concurrent traffic make file-based limits unreliable, we can begin with conservative endpoint limits and revisit a storage mechanism later. Do not add MySQL just to support the contact form.
+
+### Server-side security responsibilities
+
+The PHP endpoint—not the JavaScript—must:
+
+- Handle `OPTIONS` preflight and accept `POST` only for submissions.
+- Return CORS headers only for the exact production origin, currently `https://joeldom.github.io` (verify the actual page origin before release). CORS is a browser policy, not authentication.
+- Require JSON content type and enforce a small request-body limit before decoding.
+- Validate allowed submission types, field types, required values, email syntax, and maximum lengths.
+- Reject a filled honeypot and evaluate minimum elapsed time as a soft signal.
+- Issue and verify a short-lived HMAC-signed form token using a secret stored outside the webroot. The token limits stale or fabricated form timestamps; by itself it does not prove a human is present or prevent every replay.
+- Apply a conservative rate limit and return generic errors.
+- Use a fixed recipient and controlled sender address from private configuration.
+- Escape or safely encode submitted values when composing the email; plain text is the simplest initial format.
+- Never expose SMTP credentials, stack traces, filesystem paths, or detailed mail-server errors in JSON responses.
+- Avoid logging message contents. Log only minimal operational events if needed.
+- Send only after all checks pass, then return JSON confirming the message was accepted for sending. Do not promise final inbox delivery.
+
+A valid CORS origin does not stop scripts or bots from calling the endpoint directly. Server-side validation, token verification, honeypot, timing, and rate limits remain necessary.
+
+### Frontend contract
+
+The existing page stays on GitHub Pages. Its JavaScript requests a short-lived form token from the PHP endpoint, then submits the message with `fetch()`:
+
+1. Fetch a challenge/token from the PHP endpoint.
+2. Record when the form is displayed and collect optional coarse interaction signals.
+3. On submit, send the form fields, honeypot, elapsed-time value, and token in a JSON POST.
+4. Disable the submit button while waiting.
+5. Show the branded success state only when PHP returns an affirmative JSON response.
+6. Preserve the visitor's entered message and show a retry state on failure.
+7. Do not navigate away, reload, or expose a mailto fallback as the primary route.
+
+The pointer/touch/keyboard observations remain optional hints. No visitor must move a mouse to submit.
+
+### Updated implementation sequence
+
+1. **Confirm the Bluehost account type:** shared hosting/cPanel versus VPS/dedicated, and identify the actual document root for the domain/subdomain to host the endpoint.
+2. **Confirm PHP runtime:** check the selected domain's PHP version in Bluehost Portal or cPanel; target a currently supported PHP 8.x release compatible with the rest of the account.
+3. **Confirm the email product:** cPanel email versus Professional Email/Titan or another provider. Retrieve the exact SMTP hostname, port, encryption, username, and authentication requirements from the mailbox setup screen.
+4. **Create private configuration:** make a private directory outside the document root and store the fixed destination, authenticated sender, SMTP credentials, HMAC secret, and private rate-limit path there.
+5. **Install PHPMailer:** use Composer if available, otherwise deploy a verified library release outside the public webroot.
+6. **Deploy the PHP endpoint:** place `contact.php` under the chosen domain's public `api/` directory and configure exact-origin CORS.
+7. **Connect the GitHub Pages frontend:** use a background fetch flow with loading, success, and failure states.
+8. **Test before enabling:** valid submission, invalid email, empty/overlong message, wrong origin, invalid/expired token, honeypot, fast submission, repeated submissions, SMTP failure, mobile, keyboard-only, and screen-reader operation.
+9. **Monitor delivery and limits:** verify inbox arrival, spam-folder behavior, Reply-To, SMTP authentication, and Bluehost's outbound limits. Add more controls only if real abuse warrants them.
+
+### Proof of concept: `public_html/api/contact.php`
+
+The following is a reviewable starting example, not a production-ready drop-in. It demonstrates the shape of the PHP endpoint: JSON responses, exact-origin CORS, a signed short-lived token, field validation, a honeypot, a simple file-based rate limit, and PHPMailer SMTP delivery. It assumes a private config file and PHPMailer have already been installed as described above.
+
+The example deliberately does not store messages. It does write short-lived rate-limit metadata under the private directory. It uses a signed timestamp/nonce token; because this first stateless token is not one-time-use, the rate limiter is still important. A later hardening pass can add a small file-backed nonce-consumption store if replay resistance needs to be stronger.
+
+**Private configuration example — `/home/CPANEL_USERNAME/private/contact-config.php`**
+
+Replace every placeholder with values from the actual Bluehost account. Do not commit this file to GitHub.
+
+```php
+<?php
+return [
+    'allowed_origin' => 'https://joeldom.github.io',
+
+    'recipient' => 'YOUR_PRIVATE_INBOX@example.com',
+    'from_email' => 'website@example.com',
+    'from_name' => 'Website Contact Form',
+
+    // Use the exact hostname shown in Bluehost's mailbox setup screen.
+    'smtp_host' => 'mail.YOUR-DOMAIN.example',
+    'smtp_port' => 465,
+    'smtp_encryption' => 'ssl', // 'ssl' for 465; 'tls' for STARTTLS/587
+    'smtp_username' => 'website@example.com',
+    'smtp_password' => 'REPLACE_WITH_MAILBOX_PASSWORD',
+
+    // Generate a long random secret; never put it in frontend JavaScript.
+    'token_secret' => 'REPLACE_WITH_A_LONG_RANDOM_SECRET',
+
+    // These paths must remain outside the public document root.
+    'rate_limit_dir' => '/home/CPANEL_USERNAME/private/contact-rate-limits',
+    'phpmailer_autoload' => '/home/CPANEL_USERNAME/private/vendor/autoload.php',
+];
+```
+
+**Endpoint — `public_html/api/contact.php`**
+
+```php
+<?php
+declare(strict_types=1);
+
+$config = require '/home/CPANEL_USERNAME/private/contact-config.php';
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$allowedOrigin = $config['allowed_origin'];
+
+if ($origin === $allowedOrigin) {
+    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+    header('Vary: Origin');
+    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+}
+
+function respond(int $status, array $data): never {
+    http_response_code($status);
+    echo json_encode($data, JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+if ($origin !== $allowedOrigin) {
+    respond(403, ['ok' => false, 'error' => 'Request not allowed.']);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+
+if ($method === 'GET') {
+    // Short-lived server-signed challenge. No database is involved.
+    $issued = time();
+    $nonce = bin2hex(random_bytes(16));
+    $message = $issued . '.' . $nonce;
+    $signature = hash_hmac('sha256', $message, $config['token_secret']);
+
+    respond(200, [
+        'ok' => true,
+        'token' => $message . '.' . $signature,
+        'issuedAt' => $issued,
+    ]);
+}
+
+if ($method !== 'POST') {
+    header('Allow: GET, POST, OPTIONS');
+    respond(405, ['ok' => false, 'error' => 'Method not allowed.']);
+}
+
+$contentType = strtolower($_SERVER['CONTENT_TYPE'] ?? '');
+if (!str_starts_with($contentType, 'application/json')) {
+    respond(415, ['ok' => false, 'error' => 'Unsupported request format.']);
+}
+
+$contentLength = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
+if ($contentLength < 1 || $contentLength > 20000) {
+    respond(413, ['ok' => false, 'error' => 'Request too large.']);
+}
+
+$raw = file_get_contents('php://input');
+$data = json_decode($raw ?: '', true);
+
+if (!is_array($data)) {
+    respond(400, ['ok' => false, 'error' => 'Invalid request.']);
+}
+
+// Verify the signed token and its short expiry.
+$token = (string) ($data['token'] ?? '');
+$parts = explode('.', $token);
+
+if (count($parts) !== 3) {
+    respond(400, ['ok' => false, 'error' => 'Please refresh the form and try again.']);
+}
+
+[$issuedText, $nonce, $signature] = $parts;
+$issued = ctype_digit($issuedText) ? (int) $issuedText : 0;
+$message = $issuedText . '.' . $nonce;
+$expected = hash_hmac('sha256', $message, $config['token_secret']);
+
+if (
+    $issued < 1 ||
+    abs(time() - $issued) > 900 ||
+    !hash_equals($expected, $signature)
+) {
+    respond(400, ['ok' => false, 'error' => 'Please refresh the form and try again.']);
+}
+
+// Honeypot: normal visitors leave this blank.
+if (trim((string) ($data['website'] ?? '')) !== '') {
+    respond(200, ['ok' => true]); // Quietly discard likely bot submissions.
+}
+
+// Timing is a signal, not proof. Do not make it a hard human test.
+$elapsed = filter_var($data['elapsedMs'] ?? null, FILTER_VALIDATE_INT);
+if ($elapsed === false || $elapsed < 1500) {
+    respond(400, ['ok' => false, 'error' => 'Please review the form and try again.']);
+}
+
+$type = (string) ($data['submissionType'] ?? 'contact');
+$name = trim((string) ($data['name'] ?? ''));
+$email = trim((string) ($data['email'] ?? ''));
+$subject = trim((string) ($data['subject'] ?? ''));
+$messageText = trim((string) ($data['message'] ?? ''));
+
+if (!in_array($type, ['contact', 'issue'], true)) {
+    respond(422, ['ok' => false, 'error' => 'Invalid submission type.']);
+}
+
+if (
+    $name === '' || mb_strlen($name) > 100 ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    mb_strlen($email) > 254 ||
+    $subject === '' || mb_strlen($subject) > 160 ||
+    $messageText === '' || mb_strlen($messageText) > 10000
+) {
+    respond(422, ['ok' => false, 'error' => 'Please check the form fields.']);
+}
+
+// Simple file-based limit: at most 5 submissions per hashed IP per hour.
+// Stores timestamps only, not the message or raw IP address.
+$rateDir = $config['rate_limit_dir'];
+if (!is_dir($rateDir) && !mkdir($rateDir, 0700, true) && !is_dir($rateDir)) {
+    respond(503, ['ok' => false, 'error' => 'Submission is temporarily unavailable.']);
+}
+
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$key = hash_hmac('sha256', $ip, $config['token_secret']);
+$rateFile = rtrim($rateDir, '/') . '/' . $key . '.json';
+$handle = fopen($rateFile, 'c+');
+
+if ($handle === false || !flock($handle, LOCK_EX)) {
+    respond(503, ['ok' => false, 'error' => 'Submission is temporarily unavailable.']);
+}
+
+$stored = stream_get_contents($handle);
+$times = json_decode($stored ?: '[]', true);
+$times = is_array($times) ? $times : [];
+$times = array_values(array_filter(
+    $times,
+    static fn($time) => is_int($time) && $time > time() - 3600
+));
+
+if (count($times) >= 5) {
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    respond(429, ['ok' => false, 'error' => 'Please wait before sending another message.']);
+}
+
+$times[] = time();
+rewind($handle);
+ftruncate($handle, 0);
+fwrite($handle, json_encode($times));
+fflush($handle);
+flock($handle, LOCK_UN);
+fclose($handle);
+
+// Send through authenticated SMTP using PHPMailer.
+require $config['phpmailer_autoload'];
+
+$mail = new PHPMailer\PHPMailer\PHPMailer(true);
+
+try {
+    $mail->isSMTP();
+    $mail->Host = $config['smtp_host'];
+    $mail->SMTPAuth = true;
+    $mail->Username = $config['smtp_username'];
+    $mail->Password = $config['smtp_password'];
+    $mail->Port = (int) $config['smtp_port'];
+    $mail->SMTPSecure = $config['smtp_encryption'];
+    $mail->CharSet = 'UTF-8';
+
+    $mail->setFrom($config['from_email'], $config['from_name']);
+    $mail->addAddress($config['recipient']);
+    $mail->addReplyTo($email, $name);
+
+    $mail->Subject = '[Website ' . strtoupper($type) . '] ' . $subject;
+    $mail->Body =
+        "Submission type: {$type}\n" .
+        "Name: {$name}\n" .
+        "Email: {$email}\n\n" .
+        "Message:\n{$messageText}\n";
+
+    $mail->isHTML(false);
+    $mail->send();
+
+    respond(200, ['ok' => true, 'message' => 'Your message was submitted.']);
+} catch (Throwable $error) {
+    // Log a generic server-side event if needed; never return SMTP details.
+    error_log('Contact form delivery failed.');
+    respond(502, ['ok' => false, 'error' => 'Delivery is temporarily unavailable. Please try again later.']);
+}
+```
+
+The snippet is intentionally a proof of concept, not ready to publish unchanged. Before deployment we must confirm the actual Bluehost account type, PHP version, document root, SMTP product/hostname, PHPMailer installation path, and whether the hosting account permits outbound SMTP from PHP. The example's rate-limit policy and token replay handling also need a deliberate production review.
+
+### Minimal frontend request example
+
+The browser first obtains a token, then submits JSON to the PHP endpoint. This illustrates the contract only; it must be integrated into the existing `issues.js` rather than pasted as a second competing submit handler.
+
+```js
+const CONTACT_ENDPOINT = "https://YOUR-DOMAIN.example/api/contact.php";
+
+async function getContactToken() {
+  const response = await fetch(CONTACT_ENDPOINT, {
+    method: "GET",
+    headers: { Accept: "application/json" }
+  });
+
+  if (!response.ok) throw new Error("Could not prepare the form.");
+  const result = await response.json();
+  if (!result.ok || !result.token) throw new Error("Could not prepare the form.");
+
+  return result.token;
+}
+
+async function submitContactForm(form) {
+  const token = await getContactToken();
+  const startedAt = Number(form.dataset.startedAt || Date.now());
+
+  const payload = {
+    token,
+    elapsedMs: Date.now() - startedAt,
+    submissionType: form.dataset.submissionType || "contact",
+    name: form.elements.name.value,
+    email: form.elements.email.value,
+    subject: form.elements.subject.value,
+    message: form.elements.message.value,
+    website: form.elements.website.value
+  };
+
+  const response = await fetch(CONTACT_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.ok) {
+    throw new Error(result.error || "Your message could not be submitted.");
+  }
+
+  return result;
+}
+```
+
+The form's `data-started-at` value should be set when the form is rendered/opened, not when the visitor clicks Submit. The token should be refreshed when it expires or after a failed attempt. The frontend's field names must match the actual form controls once we integrate it.
+
+### Bluehost setup walkthrough — what to verify
+
+1. Sign in to Bluehost and identify the hosting plan and the domain that will host the endpoint.
+2. Open the domain's settings and confirm its document root. For the primary cPanel domain this is commonly `public_html`; addon domains and subdomains can use another directory.
+3. Check the selected PHP version in Bluehost Portal → Websites → Manage Site → Advanced → PHP Version, or cPanel → Software → MultiPHP Manager. Prefer a currently supported PHP 8.x version. Do not change the version for an existing production site until its compatibility is understood.
+4. Open the mailbox's **Connect Devices / Set Up Mail Client** details. Confirm whether it is cPanel email or Professional Email/Titan. Copy the exact SMTP hostname, port, encryption, username, and authentication method. Do not assume the generic `mail.yourdomain.com` host applies to every email product.
+5. Create the private directory outside the domain's document root. Create the config and rate-limit directories there, and set restrictive permissions.
+6. Install PHPMailer outside the public webroot. If SSH/Composer is unavailable, use a verified PHPMailer release and upload its required library files.
+7. Create `api/` under the endpoint domain's document root and upload `contact.php`.
+8. Test the endpoint with a harmless test message before connecting the public form. Confirm the SMTP sender, inbox arrival, spam placement, and Reply-To.
+9. Connect the GitHub Pages form only after the endpoint passes the tests. Keep the endpoint URL in the frontend; keep all secrets in the private PHP config.
+10. Test failure handling and rate limits. Remove test messages and temporary diagnostic files; never leave a public `phpinfo()` page or credential test script online.
+
+### Current decision
+
+- **Preferred implementation:** GitHub Pages frontend + Bluehost-hosted PHP endpoint + authenticated SMTP.
+- **Database:** not required for v1; do not create one.
+- **Message storage:** none; send and discard the request after successful delivery.
+- **Abuse-control state:** small private file-based rate-limit metadata only, if needed.
+- **Email delivery:** use the actual SMTP service attached to the Bluehost account; verify product-specific settings before coding final configuration.
+- **Cloudflare Worker:** retained as an alternative, not the primary recommendation.
+- **Hosted form services:** not selected because the required experience must remain branded and in-page.
+- **GitHub Actions:** useful for source checks or deployment automation, not as the public request handler.
+
+*This section supersedes the Cloudflare-first recommendation in the earlier decision log. The Cloudflare research remains below as an alternative/fallback reference. No PHP endpoint or SMTP delivery has been deployed by documenting this proof of concept.*
+
+## 13. Alternative architecture research — Cloudflare Worker setup and zero-cost feasibility (2026-12-16)
+
+> **Status update (2026-12-16):** This section records the Cloudflare option researched before the Bluehost hosting capability was considered. It is no longer the preferred implementation. The current preferred route is documented in Section 12: GitHub Pages + Bluehost PHP + authenticated SMTP. Keep this Cloudflare walkthrough as an alternative if the Bluehost account cannot run the required PHP/SMTP workflow or if a managed endpoint becomes preferable.
+
 
 ### Cost requirement
 
