@@ -65,11 +65,17 @@ body#sandbox.light-mode .palette-darkolive {
 body.dark-mode .palette-darkolive .lead-intro {
     color: #818aaf;
     font-weight: 400;
+    background: #0e0616b0;
+    padding: 1em 2em;
+    margin: 0 -2em;
 }
 
 body.dark-mode .palette-darkolive.雲血 .lead-intro {
     color: #a92121;
     font-weight: 400;
+    background: #0e0616b0;
+    padding: 1em 2em;
+    margin: 0 -2em;
 }
 
 

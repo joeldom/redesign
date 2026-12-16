@@ -93,8 +93,8 @@ main {
 .eyebrow {
     /* font-size: var(--nav-link-mobile); */
     font-size: var(--text-body);
-    letter-spacing: .19em;
-    text-transform: uppercase;
+    letter-spacing: .1em;
+    text-transform: capitalize;
     color: #9aa9d0;
     margin: 0 0 .7rem;
 }

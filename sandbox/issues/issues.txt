@@ -1,0 +1,14 @@
+lets take a look at `redesign/sandbox/index/v3` we will use that to model our next page idea I have. refer to this css declaration as in its remote and local index.css as I am modifying it. The idea for the page will be an issue tracker. I think we will need the same data obj we use for the index and possibly add some parts if we havent at least think how to show them such as the version. addign that if not there to the obj based on what is the base /to highest version of said feature. so a number that floats right in the sandbax tile that has all the ver [1] [2] [3] [4]. 
+
+So to be aware also some of these (most) arent top level features. Check the Sandbox README.md see we've kept up with it. then analyze if we havent described which is top priority features {ill help: the UX PLAYER, Viewer for Work, Resume updates, 2027 main page rework and some sort of movement section(s), Nav reconciliation of stable / discreet, Index maintenance : Sandbox maintence/pruning, Adding of work to Work, Contact page working, Writing/About page format + features refined, Style-guide & Coma.css, Toa.css, Theme.css [...] styles reconciled, Asset cycle-count find site files being used: assets (libraries, content, data, functional UX/UI, project images, concept such as writing, future-state = possible content, /r == random mood/vibe content.
+
+This page similair to index but focused on what is being done at its priortiy and stage. I've been trying to think of generl status (input feedback if mine is unsound) growing importance -> [concept][experiment][issue 2 (severity)][enhancment][feature][issue 1 (high)]
+
+examples:
+[concept: quotes on index ex.][experiment: Kronos, cal,][issue 2 (severity)][enhancment][feature][issue 1 (high)]
+[concept: lives in description and abstraction][experiment: something tangable to read or see][issue: mobile -> nav white needs dark-mode (describe problem & use-case][enhancment: Index, Contact, About/Writing (future feature)(not a full-feature yet but borrows from current features to fill in gaps)][feature:  Player, Viewer (major complex additions to the site that were high-level goals that test concepts to implementing them + intergrating + testing) Nav (an exisiting feature yes but one that at its core needs addressed as it contains several issues + enhancments)][issue 1: high-severity issue tha must be addressed ASAP]
+kinda how you have them designated on the index obj
+
+I'd also love to link to to the README AGENT HUMAN Style-guide (future state link to or even show a list of it's component section) Work (exisiting completeness vs. proposed additions breakdown) Resume (current obj driven content easier to maintain) Sandbox list (with all versions contained in sub dir)
+
+I've made an `redesign/sandbox/issues` dir with a file of this prompt I've yet to commit as of this writing (issues.txt) make and use that dir.
