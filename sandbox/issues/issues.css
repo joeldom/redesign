@@ -64,7 +64,7 @@
 .work-item-title-row { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
 .work-item h4 { margin:0; font-size:var(--text-large,1.5rem); font-weight:500; }
 .work-item p { margin:.45rem 0 0; color:var(--muted); font-size:var(--text-body,1.25rem); }
-.work-item-meta { display:grid; grid-template-columns:repeat(2,max-content); gap:.45rem; align-content:start; justify-content:end; justify-items:end; }
+.work-item-meta { display:flex; flex-direction:column; align-items:stretch; gap:.55rem; min-width:0; }
 .work-tag,.priority-tag,.stage-tag,.severity-tag,.version-tag {
     display:inline-flex; align-items:center; min-height:27px; padding:.16rem .55rem;
     border:1px solid var(--line); border-radius:4px; color:#c4cde0;
@@ -116,7 +116,7 @@
     .issues-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .workstream-head { grid-template-columns:1fr; gap:.6rem; padding:20px; }
     .work-item { grid-template-columns:1fr; padding:18px 20px; }
-    .work-item-meta { justify-content:end; }
+    .work-item-meta { align-items:stretch; }
     .model-grid,.reference-grid,.taxonomy { grid-template-columns:1fr; }
     .issues-footer-inner { grid-template-columns:1fr; }
     .issues-footer .back-top { grid-column:1; justify-self:start; }
@@ -196,11 +196,23 @@
 }
 
 
-/* Keep the issue action at its intrinsic width, right-aligned below the metadata grid. */
-.work-item-meta .work-item-detail-toggle {
-    grid-column:1/-1;
-    justify-self:end;
-    width:max-content;
+/* Metadata tags wrap naturally; the action sits in its own row below them. */
+.work-item-meta-tags {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:.45rem;
     min-width:0;
-    margin:.35rem 0 0;
+}
+.work-item-actions {
+    display:flex;
+    justify-content:flex-end;
+    width:100%;
+}
+.work-item-meta .work-item-detail-toggle {
+    display:inline-flex;
+    width:max-content;
+    max-width:100%;
+    min-width:0;
+    margin:0;
 }
