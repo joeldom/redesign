@@ -158,6 +158,7 @@ h6,
 #filter-count {
     color: var(--muted);
     font-size: var(--text-body, 1.25rem);
+    font-weight: 300;
 }
 
 .workstream-list {
@@ -214,6 +215,7 @@ h6,
     color: #9aa9d0;
     font-size: var(--text-body, 1.25rem);
     font-variant-numeric: tabular-nums;
+    font-weight: 300;
 }
 
 .work-items {
