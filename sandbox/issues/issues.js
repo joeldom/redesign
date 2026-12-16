@@ -35,8 +35,9 @@
         const links = linkMarkup(item.links);
         const tags = (item.tags || []).map(tag => '<span class="work-tag">' + escapeHTML(tag) + '</span>').join("");
         const searchable = [item.title,item.description,item.type,item.stage,...(item.tags || [])].join(" ").toLowerCase();
-        const detail = item.context || item.preview ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">Open detail &amp; preview <span aria-hidden="true">↓</span></button>' +
-            '<div class="work-item-detail" id="detail-' + escapeHTML(item.id) + '" hidden>' +
+        const hasDetail = Boolean(item.context || item.preview);
+        const detailButton = hasDetail ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">Open detail &amp; preview <span aria-hidden="true">↓</span></button>' : "";
+        const detailPanel = hasDetail ? '<div class="work-item-detail" id="detail-' + escapeHTML(item.id) + '" hidden>' +
             (item.context ? '<h5>Context</h5><p>' + escapeHTML(item.context.summary) + '</p><h5>Why it matters</h5><p>' + escapeHTML(item.context.rationale) + '</p><h5>Desired outcome</h5><p>' + escapeHTML(item.context.desiredOutcome) + '</p>' : '') +
             (item.preview ? '<h5>Live experience preview</h5><p>The preview is supporting context. The issue record remains the source of its purpose, decisions, and history.</p><iframe class="issue-preview-frame" src="' + escapeHTML(item.preview.url) + '" title="' + escapeHTML(item.preview.title || item.title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '') +
             '</div>' : "";
@@ -44,9 +45,9 @@
             '" data-search="' + escapeHTML(searchable) + '"><div class="work-item-main"><div class="work-item-title-row"><h4>' +
             escapeHTML(item.title) + '</h4><span class="work-tag">' + escapeHTML(item.type) + '</span></div><p>' +
             escapeHTML(item.description) + '</p>' + versions + (links ? '<div class="work-item-links">' + links + '</div>' : "") +
-            detail + '</div><div class="work-item-meta"><span class="priority-tag priority-p' + item.priority + '">' +
+            detailButton + '</div><div class="work-item-meta"><span class="priority-tag priority-p' + item.priority + '">' +
             priorityLabel(item.priority) + '</span><span class="stage-tag stage-' + escapeHTML(item.stage) + '">' +
-            stageLabel(item.stage) + '</span>' + severity + tags + '</div></article>';
+            stageLabel(item.stage) + '</span>' + severity + tags + '</div>' + detailPanel + '</article>';
     }
     function renderWorkstreams(data) {
         $("#workstreams").innerHTML = data.workstreams.map(stream => {
