@@ -15,11 +15,11 @@
       "items": [
         {
           "id": "ux-player",
-          "title": "UX Player",
+          "title": "Player",
           "type": "feature",
           "priority": 1,
           "stage": "active",
-          "description": "Continue the player experience: media selection, idle/active behavior, visibility and lock controls, and the next generative or night-vision direction. Reconcile the current version before promoting a snapshot.",
+          "description": "Develop the Player experience: media selection, idle/active behavior, visibility and lock controls, and the next generative or night-vision direction. Reconcile the current version before promoting a snapshot.",
           "versions": [
             "v8",
             "v9",
@@ -39,15 +39,25 @@
               "url": "https://github.com/joeldom/redesign/tree/gh-pages/sandbox/uxbg/v9",
               "external": true
             }
-          ]
+          ],
+          "context": {
+            "summary": "The Player is the interactive media experience itself: a focused presentation surface with controls for selecting media and managing how it behaves.",
+            "rationale": "The media experience is a distinct capability from the Viewer. Keep its interaction model and version history coherent rather than treating it as the system that opens portfolio work.",
+            "desiredOutcome": "A stable, configurable Player experience with clear idle, active, visibility, and media-selection states."
+          },
+          "preview": {
+            "url": "https://joeldom.github.io/redesign/sandbox/uxbg/",
+            "title": "Player / UXBG experience",
+            "mode": "iframe"
+          }
         },
         {
           "id": "viewer-work",
-          "title": "Viewer for Work",
+          "title": "Viewer",
           "type": "feature",
           "priority": 1,
           "stage": "planned",
-          "description": "Build the viewer into a useful way to inspect work, media, documents, and code. Establish the opening modes and responsive presentation, then connect it to the Work and Sandbox browsing flows.",
+          "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces. It should present the right format—page, media, document, code, or a composed experience—without becoming the Player itself.",
           "tags": [
             "viewer",
             "work",
@@ -62,7 +72,12 @@
               "label": "Sandbox viewer direction",
               "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"
             }
-          ]
+          ],
+          "context": {
+            "summary": "The Viewer is the way into a Work item or a detailed experience around one item or a group it contains.",
+            "rationale": "Work and Sandbox need a consistent way to open content at different levels of depth while allowing each destination to declare its own presentation needs.",
+            "desiredOutcome": "A reusable Viewer that can open a complete Work item or a curated, deeper presentation of one item or a related group."
+          }
         },
         {
           "id": "viewer-integration",
@@ -206,9 +221,10 @@
           "type": "feature",
           "priority": 2,
           "stage": "active",
-          "description": "Bring the stable and discreet navigation approaches together without losing the working collapse behavior or the useful content outside the collapsed area. Verify the lowercase /nav/ paths and shared sandbox links.",
+          "description": "Reconcile the Stable and Discreet navigation implementations without losing the working collapse behavior or useful content outside the collapsed area. Compare their behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline.",
           "versions": [
-            "v1"
+            "Stable v1",
+            "Discreet v1"
           ],
           "tags": [
             "navigation",
@@ -217,11 +233,11 @@
           ],
           "links": [
             {
-              "label": "Nav sandbox",
+              "label": "Stable v1",
               "url": "https://joeldom.github.io/redesign/sandbox/nav/"
             },
             {
-              "label": "Nav v1",
+              "label": "Discreet v1",
               "url": "https://joeldom.github.io/redesign/sandbox/nav/v1/"
             }
           ]
