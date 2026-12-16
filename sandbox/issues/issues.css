@@ -39,7 +39,7 @@ h6,
     margin: 0;
     padding: 76px 0 0;
     background: var(--paper, #0a0c0e);
-    color: var(--ink, #f4f6fb);
+    color: #cfcfcf;
     font-family: Inter, Arial, sans-serif;
     line-height: 1.6;
 }
@@ -169,7 +169,7 @@ h6,
 .workstream {
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 8px;
     background: linear-gradient(145deg, rgba(224, 233, 254, .055), rgba(224, 233, 254, .018));
 }
 
@@ -180,7 +180,7 @@ h6,
 
 .workstream-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
     gap: 1.5rem;
     align-items: start;
     padding: 24px 26px 20px;
@@ -259,6 +259,7 @@ h6,
 
 .work-item-meta {
     display: flex;
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: .55rem;
@@ -408,6 +409,7 @@ h6,
 .taxonomy span {
     color: var(--muted);
     font-size: var(--text-min, 1rem);
+    font-weight: 400;
 }
 
 .reference-grid {
@@ -528,6 +530,7 @@ h6,
         padding: 18px 20px;
     }
     .work-item-meta {
+        width: 100%;
         align-items: stretch;
     }
     .model-grid,
@@ -707,7 +710,7 @@ h6,
     display: grid;
     place-items: center;
     color: #8299ff;
-    font-size: 1.35rem;
+    font-size: 2.35rem;
 }
 
 .architecture-footnote {
@@ -787,6 +790,7 @@ h6,
     color: #f4f6fb;
     font: inherit;
     font-size: 1rem;
+    font-weight: 400;
 }
 
 .intake-field textarea {
