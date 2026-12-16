@@ -46,8 +46,8 @@
             "desiredOutcome": "A stable, configurable Player experience with clear idle, active, visibility, and media-selection states."
           },
           "preview": {
-            "url": "https://joeldom.github.io/redesign/sandbox/uxbg/",
-            "title": "Player / UXBG experience",
+            "url": "https://joeldom.github.io/redesign/sandbox/uxbg/v9/index-v9.4.html",
+            "title": "Player — UXBG v9.4",
             "mode": "iframe"
           }
         },
@@ -77,6 +77,11 @@
             "summary": "The Viewer is the way into a Work item or a detailed experience around one item or a group it contains.",
             "rationale": "Work and Sandbox need a consistent way to open content at different levels of depth while allowing each destination to declare its own presentation needs.",
             "desiredOutcome": "A reusable Viewer that can open a complete Work item or a curated, deeper presentation of one item or a related group."
+          },
+          "preview": {
+            "url": "https://joeldom.github.io/redesign/sandbox/viewer/",
+            "title": "Viewer — Sandbox",
+            "mode": "iframe"
           }
         },
         {
@@ -127,7 +132,17 @@
               "url": "https://github.com/joeldom/resume",
               "external": true
             }
-          ]
+          ],
+          "context": {
+            "summary": "The current object-driven resume is the primary professional presentation and needs to stay accurate as the underlying content and layout evolve.",
+            "rationale": "Resume content, the live HTML experience, and printable/PDF output should tell the same story. The page is also a useful live example of the design and implementation work.",
+            "desiredOutcome": "A coherent, accurate resume experience with reconciled content, responsive presentation, and dependable print/PDF output."
+          },
+          "preview": {
+            "url": "https://joeldom.github.io/resume/",
+            "title": "Current Resume",
+            "mode": "iframe"
+          }
         },
         {
           "id": "main-2027",
@@ -140,7 +155,23 @@
             "2027",
             "landing page",
             "motion"
-          ]
+          ],
+          "links": [
+            {
+              "label": "Current main page",
+              "url": "https://joeldom.github.io/redesign/"
+            }
+          ],
+          "context": {
+            "summary": "The main landing page is the primary entry point to the site and should establish a clear relationship between identity, selected work, and the interactive systems behind it.",
+            "rationale": "A rework should make the next cycle feel intentional without losing the strongest existing content or the paths visitors already use.",
+            "desiredOutcome": "A focused, movement-aware landing page that introduces the work clearly and provides useful routes into Work, Sandbox, and the broader site."
+          },
+          "preview": {
+            "url": "https://joeldom.github.io/redesign/",
+            "title": "Current Main Page",
+            "mode": "iframe"
+          }
         },
         {
           "id": "work-additions",
@@ -248,9 +279,9 @@
           "type": "enhancement",
           "priority": 2,
           "stage": "planned",
-          "description": "Maintain the v3 directory data, descriptions, links, and hierarchy. Identify stale or duplicate destinations and decide what belongs in the public-facing index.",
+          "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy. Keep the v3 snapshot available while identifying stale or duplicate destinations.",
           "versions": [
-            "v3"
+            "v3 → main"
           ],
           "tags": [
             "index",
@@ -259,12 +290,16 @@
           ],
           "links": [
             {
-              "label": "Index v3",
+              "label": "Current Index",
+              "url": "https://joeldom.github.io/redesign/sandbox/index/"
+            },
+            {
+              "label": "v3 snapshot",
               "url": "https://joeldom.github.io/redesign/sandbox/index/v3/"
             },
             {
               "label": "Index data",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/index/v3/index.json",
+              "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/index/index.json",
               "external": true
             }
           ]
