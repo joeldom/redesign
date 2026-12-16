@@ -736,7 +736,7 @@ The pointer/touch/keyboard observations remain optional hints. No visitor must m
 
 ### Updated implementation sequence
 
-1. **Confirm the Bluehost account type:** shared hosting/cPanel versus VPS/dedicated, and identify the actual document root for the domain/subdomain to host the endpoint.
+1. **Hosting type confirmed:** Bluehost shared hosting. Next, identify whether the endpoint domain uses the primary `public_html` folder or a separate addon-domain/subdomain document root in cPanel.
 2. **Confirm PHP runtime:** check the selected domain's PHP version in Bluehost Portal or cPanel; target a currently supported PHP 8.x release compatible with the rest of the account.
 3. **Confirm the email product:** cPanel email versus Professional Email/Titan or another provider. Retrieve the exact SMTP hostname, port, encryption, username, and authentication requirements from the mailbox setup screen.
 4. **Create private configuration:** make a private directory outside the document root and store the fixed destination, authenticated sender, SMTP credentials, HMAC secret, and private rate-limit path there.
@@ -1062,14 +1062,14 @@ if (
 $to = 'YOUR_PRIVATE_INBOX@example.com';
 $from = 'website@YOUR-DOMAIN.example';
 
-$mailSubject = 'Website contact: ' . str_replace(["\\r", "\\n"], '', $subject);
+$mailSubject = 'Website contact: ' . str_replace(["\r", "\n"], '', $subject);
 
 $mailBody =
-    "A new website contact message was submitted.\\n\\n" .
-    "Name: {$name}\\n" .
-    "Email: {$email}\\n" .
-    "Subject: {$subject}\\n\\n" .
-    "Message:\\n{$message}\\n";
+    "A new website contact message was submitted.\n\n" .
+    "Name: {$name}\n" .
+    "Email: {$email}\n" .
+    "Subject: {$subject}\n\n" .
+    "Message:\n{$message}\n";
 
 $headers = [
     'From' => $from,
@@ -1190,24 +1190,24 @@ if ($contactMethod === 'phone' && mb_strlen($selectedContact) > 40) {
 $to = 'YOUR_PRIVATE_INBOX@example.com';
 $from = 'website@YOUR-DOMAIN.example';
 
-$mailSubject = 'New issue submission: ' . str_replace(["\\r", "\\n"], '', $title);
+$mailSubject = 'New issue submission: ' . str_replace(["\r", "\n"], '', $title);
 
 $mailBody =
-    "A new issue / idea was submitted for review.\\n\\n" .
-    "Title: {$title}\\n" .
-    "Type: {$type}\\n" .
-    "Related page / project: {$location}\\n\\n" .
-    "Description:\\n{$description}\\n\\n" .
-    "Desired outcome:\\n{$outcome}\\n\\n" .
-    "Preferred contact method: {$contactMethod}\\n" .
-    "Selected contact detail: {$selectedContact}\\n" .
-    "X / Twitter: {$contactFields['x']}\\n" .
-    "GitHub: {$contactFields['github']}\\n" .
-    "LinkedIn: {$contactFields['linkedin']}\\n" .
-    "Email: {$contactFields['email']}\\n" .
-    "Phone: {$contactFields['phone']}\\n" .
-    "Other profile: {$otherProfile}\\n\\n" .
-    "Reply consent: yes\\n";
+    "A new issue / idea was submitted for review.\n\n" .
+    "Title: {$title}\n" .
+    "Type: {$type}\n" .
+    "Related page / project: {$location}\n\n" .
+    "Description:\n{$description}\n\n" .
+    "Desired outcome:\n{$outcome}\n\n" .
+    "Preferred contact method: {$contactMethod}\n" .
+    "Selected contact detail: {$selectedContact}\n" .
+    "X / Twitter: {$contactFields['x']}\n" .
+    "GitHub: {$contactFields['github']}\n" .
+    "LinkedIn: {$contactFields['linkedin']}\n" .
+    "Email: {$contactFields['email']}\n" .
+    "Phone: {$contactFields['phone']}\n" .
+    "Other profile: {$otherProfile}\n\n" .
+    "Reply consent: yes\n";
 
 $headers = [
     'From' => $from,
