@@ -236,6 +236,8 @@ h6,
 }
 
 .work-item-main {
+    grid-column: 1;
+    grid-row: 1;
     min-width: 0;
 }
 
@@ -259,6 +261,8 @@ h6,
 }
 
 .work-item-meta {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
     width: 100%;
     flex-direction: column;
@@ -530,7 +534,13 @@ h6,
         grid-template-columns: 1fr;
         padding: 18px 20px;
     }
+    .work-item-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
     .work-item-meta {
+        grid-column: 1;
+        grid-row: 2;
         width: 100%;
         align-items: stretch;
     }
