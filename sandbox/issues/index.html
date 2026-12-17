@@ -240,6 +240,48 @@
                     <div class="agent-links"><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">Open DeepSeek ↗</a><a href="https://api-docs.deepseek.com/" target="_blank" rel="noopener noreferrer">API documentation ↗</a><a href="https://api-docs.deepseek.com/#integrate-with-agent-tools" target="_blank" rel="noopener noreferrer">Agent / repo integration ↗</a></div>
                 </article>
             </div>
+
+            <section class="agent-workflow" aria-labelledby="agent-workflow-title">
+                <div class="agent-workflow-heading">
+                    <p class="eyebrow">Working agreement / Attribution &amp; sign-off</p>
+                    <h3 id="agent-workflow-title">How agent work is recorded</h3>
+                </div>
+                <p>Agents can work directly in the shared <code>gh-pages</code> branch while the project is moving quickly. Separate branches and individual agent authorizations are not required for this lightweight workflow. Instead, each agent identifies its work in the commit message and records a session signature on its card above.</p>
+                <div class="agent-workflow-grid">
+                    <article>
+                        <span>01 / Identify</span>
+                        <h4>Attribute the change</h4>
+                        <p>Use a consistent commit subject prefix, such as <code>[GPT]</code>, <code>[Claude]</code>, <code>[Grok]</code>, or <code>[DeepSeek]</code>. When useful, include the model/version and the related issue or workstream ID in the commit body.</p>
+                    </article>
+                    <article>
+                        <span>02 / Explain</span>
+                        <h4>Leave a useful sign-off</h4>
+                        <p>Summarize what changed, list the files or areas affected, and note any checks performed. If something was not tested or remains incomplete, say so explicitly rather than implying it is finished.</p>
+                    </article>
+                    <article>
+                        <span>03 / Review</span>
+                        <h4>Keep approval separate</h4>
+                        <p>Agent completion is not human approval. Work can be marked <code>Agent complete · Human review pending</code> until Joel has reviewed it. Record human approval separately when it happens; do not claim approval on someone else's behalf.</p>
+                    </article>
+                    <article>
+                        <span>04 / Log</span>
+                        <h4>Update the session record</h4>
+                        <p>After a meaningful session, the agent updates its own <strong>Latest session</strong> timestamp above. This is a session activity marker, not a substitute for commit history or proof that every listed change was authored by that agent.</p>
+                    </article>
+                </div>
+                <div class="agent-signoff-example">
+                    <p class="eyebrow">Suggested commit format</p>
+                    <pre><code>[GPT] Improve issue intake profile fields
+
+Agent: GPT
+Model: GPT-6
+Task: Issues &amp; Work / #123
+Changes: Updated conditional profile fields and retained entered values.
+Checks: Reviewed markup and tested selection behavior.
+Status: Agent complete · Human review pending</code></pre>
+                    <p class="agent-workflow-note">Because all agents currently share the same GitHub authorization, GitHub may display the same account as the commit author. The agent prefix and sign-off provide practical attribution in the commit history; they do not create separate GitHub identities or cryptographic proof of authorship. Keep edits sequential when possible, especially when multiple agents may touch the same file.</p>
+                </div>
+            </section>
         </section>
 
         <section class="catalog-section" id="references" aria-labelledby="references-title">
