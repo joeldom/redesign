@@ -411,7 +411,7 @@ label {
 }
 
 .taxonomy strong {
-    color: #dce4ff;
+    color: #5370f2;
     margin-bottom: .35rem;
 }
 
@@ -597,7 +597,7 @@ label {
 
 .agent-workflow-note {
     margin-bottom: 0;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
 }
 
 @media(max-width:1000px) {
@@ -995,7 +995,7 @@ label {
 .contact-selection-note {
     margin: .9rem 0 0 !important;
     color: #9eadd0 !important;
-    font-size: .85rem !important;
+    font-size: 11px !important;
 }
 
 .intake-consent {
@@ -1004,7 +1004,7 @@ label {
     align-items: flex-start;
     margin: 1rem 0;
     color: #c4cde0;
-    font-size: .9rem;
+    font-size: 12px;
 }
 
 .intake-consent input {
@@ -1227,11 +1227,11 @@ label {
         grid-template-columns: 1fr;
     }
 }
+
 @media(max-width:680px) {
     .agent-workflow {
         padding: 18px;
     }
-
     .agent-workflow-grid {
         grid-template-columns: 1fr;
     }
