@@ -93,7 +93,7 @@
     });
 
     // Prototype-only contact selection: require the field matching the selected channel.
-    // This is not account authentication. A future serverless endpoint must repeat validation,
+    // This is not account authentication. The Bluehost PHP endpoint must repeat validation,
     // normalize/allowlist provider URLs, rate-limit, and keep OAuth credentials server-side.
     const contactForm = $("#issue-intake-form");
     if (contactForm) {
@@ -111,7 +111,7 @@
         });
         contactForm.addEventListener("submit", event => {
             event.preventDefault();
-            $("#intake-status").textContent = "Prototype only — no submission was sent or stored. A serverless intake endpoint and private review queue must be connected before enabling submission.";
+            $("#intake-status").textContent = "Prototype only — no submission was sent or stored. The Bluehost PHP endpoint and private review queue must be connected before enabling submission.";
         });
     }
 
