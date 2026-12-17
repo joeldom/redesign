@@ -1092,6 +1092,16 @@ label {
     font-weight: 500;
 }
 
+.agent-card .agent-session {
+    margin: -.45rem 0 0;
+    color: #8491aa;
+    font-size: 1.05rem;
+}
+
+.agent-session time {
+    color: #b9c5dc;
+}
+
 .agent-links {
     display: flex;
     flex-wrap: wrap;
