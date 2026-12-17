@@ -518,6 +518,87 @@ label {
     color: var(--muted);
 }
 
+.agent-workflow {
+    margin-top: 18px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(224, 233, 254, .025);
+}
+
+.agent-workflow-heading .eyebrow,
+.agent-workflow-grid article>span {
+    color: #9eadd0;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.agent-workflow-heading h3 {
+    margin: .25rem 0 .7rem;
+    color: #e0e9fe;
+    font-size: 1.65rem;
+    font-weight: 500;
+}
+
+.agent-workflow>p,
+.agent-workflow-grid p,
+.agent-workflow-note {
+    color: var(--muted);
+    font-size: var(--text-body, 1.15rem);
+}
+
+.agent-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.agent-workflow-grid article {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.agent-workflow-grid h4 {
+    margin: .35rem 0;
+    color: #e0e9fe;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.agent-workflow code,
+.agent-signoff-example code {
+    color: #d5def4;
+}
+
+.agent-signoff-example {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.agent-signoff-example pre {
+    overflow-x: auto;
+    margin: 8px 0 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #080a0d;
+    white-space: pre-wrap;
+}
+
+.agent-signoff-example pre code {
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.agent-workflow-note {
+    margin-bottom: 0;
+    font-size: 1.05rem;
+}
+
 @media(max-width:1000px) {
     .model-grid,
     .reference-grid {
