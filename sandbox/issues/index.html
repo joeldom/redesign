@@ -215,14 +215,14 @@
                 6. The Contact page remains a separate general-purpose conversation path; do not silently reuse its endpoint.
 
                 Planned flow:
-                [Issue form] -> [Serverless validation + bot/rate checks] -> [Private review queue]
+                [Issue form] -> [Bluehost PHP validation + bot/rate checks] -> [Private review queue]
                     -> [Maintainer triage] -> [Approved issues.json / work register]
                 OAuth pop-ups are a later optional verification layer, not part of this visual prototype.
             -->
             <div class="intake-architecture" aria-label="Planned issue submission architecture">
                 <div class="architecture-node"><span>01</span><strong>Issue form</strong><small>Context + preferred contact</small></div>
                 <div class="architecture-arrow" aria-hidden="true">→</div>
-                <div class="architecture-node"><span>02</span><strong>Serverless endpoint</strong><small>Validate · normalize · rate-limit · bot check</small></div>
+                <div class="architecture-node"><span>02</span><strong>Bluehost PHP endpoint</strong><small>Validate · normalize · rate-limit · bot check</small></div>
                 <div class="architecture-arrow" aria-hidden="true">→</div>
                 <div class="architecture-node"><span>03</span><strong>Private review queue</strong><small>Store safely + notify maintainer</small></div>
                 <div class="architecture-arrow" aria-hidden="true">→</div>
