@@ -797,8 +797,12 @@ label {
 
 .intake-field b,
 .contact-choice legend b,
+.contact-choice span b,
 .intake-consent b {
     color: #ff9b7d;
+    font-size: 2.175rem;
+    line-height: 1pt;
+    font-weight: 300;
 }
 
 .intake-field input,
@@ -832,9 +836,9 @@ label {
 
 .contact-choice {
     margin: 1.7rem 0 1.2rem;
-    padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: 7px;
+    /
+    /* border: 1px solid var(--line); */
+    /* border-radius: 7px; */
 }
 
 .contact-choice legend {
@@ -1059,7 +1063,7 @@ label {
 .agent-provider {
     margin: 0 0 .15rem;
     color: var(--muted);
-    font-size: .8rem;
+    font-size: 10px;
     letter-spacing: .08em;
     text-transform: uppercase;
 }
