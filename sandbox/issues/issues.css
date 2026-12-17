@@ -463,7 +463,8 @@ label {
     min-height: 230px;
     display: flex;
     align-items: center;
-    background: radial-gradient(ellipse at 80% 10%, rgba(0, 38, 212, .55), transparent 55%), linear-gradient(135deg, #000634, #080b12 72%);
+    /* background: radial-gradient(ellipse at 80% 10%, rgba(0, 38, 212, .55), transparent 55%), linear-gradient(135deg, #000634, #080b12 72%); */
+    background: radial-gradient(ellipse at 10% 10%, rgba(26, 61, 13, 0.55), transparent 55%), linear-gradient(135deg, #000634, #080b12 72%);
 }
 
 .issues-footer-inner {
