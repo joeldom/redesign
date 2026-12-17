@@ -92,25 +92,56 @@
         button.textContent = expanded ? "View Issue" : "Hide Issue";
     });
 
-    // Prototype-only contact selection: require the field matching the selected channel.
+    // Prototype-only contact selection: allow multiple channels and reveal each matching field.
+    // Hidden fields retain their values when a channel is deselected, but are not required or focusable.
     // This is not account authentication. The Bluehost PHP endpoint must repeat validation,
     // normalize/allowlist provider URLs, rate-limit, and keep OAuth credentials server-side.
     const contactForm = $("#issue-intake-form");
     if (contactForm) {
         const contactNote = $("#contact-selection-note");
+        const contactChoices = [...contactForm.querySelectorAll('input[name="contactMethod"]')];
         const contactFields = [...contactForm.querySelectorAll("[data-contact-field]")];
-        const contactLabels = {x:"X / Twitter profile",github:"GitHub profile",linkedin:"LinkedIn profile",email:"email address",phone:"phone number",discord:"Discord username"};
-        contactForm.querySelectorAll('input[name="contactMethod"]').forEach(radio => {
-            radio.addEventListener("change", () => {
-                contactFields.forEach(field => {
-                    field.required = field.dataset.contactField === radio.value;
-                    field.setAttribute("aria-required", String(field.required));
-                });
-                contactNote.textContent = "Preferred reply channel: " + contactLabels[radio.value] + ". A profile URL is a contact reference, not proof of account ownership; provider sign-in can be added later if needed.";
+        const contactLabels = {
+            x: "X / Twitter profile",
+            github: "GitHub profile",
+            discord: "Discord username",
+            linkedin: "LinkedIn profile",
+            email: "email address",
+            phone: "phone number"
+        };
+        const updateContactSelection = () => {
+            const selected = contactChoices.filter(choice => choice.checked);
+            const selectedValues = selected.map(choice => choice.value);
+
+            contactFields.forEach(field => {
+                const active = selectedValues.includes(field.dataset.contactField);
+                const panel = field.closest("[data-contact-panel]");
+                if (panel) panel.hidden = !active;
+                field.required = active;
+                field.setAttribute("aria-required", String(active));
             });
-        });
+
+            // Require at least one contact method without requiring every checkbox.
+            if (contactChoices.length) {
+                contactChoices[0].setCustomValidity(selected.length ? "" : "Select at least one preferred contact method.");
+            }
+
+            if (!selected.length) {
+                contactNote.textContent = "Select one or more contact methods. The matching detail fields will appear below.";
+            } else {
+                contactNote.textContent = "Selected contact methods: " +
+                    selected.map(choice => contactLabels[choice.value]).join(", ") +
+                    ". You can select multiple. Deselecting a method hides its field but keeps anything entered.";
+            }
+        };
+
+        contactChoices.forEach(choice => choice.addEventListener("change", updateContactSelection));
+        updateContactSelection();
+
         contactForm.addEventListener("submit", event => {
             event.preventDefault();
+            updateContactSelection();
+            if (!contactForm.reportValidity()) return;
             $("#intake-status").textContent = "Prototype only — no submission was sent or stored. The Bluehost PHP endpoint and private review queue must be connected before enabling submission.";
         });
     }
