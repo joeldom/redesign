@@ -906,6 +906,10 @@ label {
     margin-top: .4rem;
 }
 
+.profile-grid>[data-contact-panel][hidden] {
+    display: none !important;
+}
+
 .contact-selection-note {
     margin: .9rem 0 0 !important;
     color: #9eadd0 !important;
