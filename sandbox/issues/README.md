@@ -3,7 +3,7 @@
 **Status:** Planning document  
 **Current page:** [Issues & Work](https://joeldom.github.io/redesign/sandbox/issues/)  
 **Frontend:** Static HTML/CSS/JavaScript on GitHub Pages  
-**Purpose:** Plan a lightweight, serverless submission flow that can accept both issue reports and general contact messages.
+**Purpose:** Plan a lightweight form-submission flow that can accept both issue reports and general contact messages.
 
 ---
 
