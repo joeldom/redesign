@@ -321,21 +321,22 @@
                     <span>How would you prefer to be contacted? <b>*</b></span>
                     <p>Choose platform and profile or DM contact. You can pick multiple.</p>
                     <div class="contact-choice-grid">
-                        <label><input type="radio" name="contactMethod" value="x" required><span><strong>X / Twitter</strong><small>Profile</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Profile</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="discord"><span><strong>Discord</strong><small>Username</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Profile</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="email"><span><strong>Email</strong><small>Platform</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>+1 (412) 555-1234</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="x"><span><strong>X / Twitter</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="discord"><span><strong>Discord</strong><small>Username</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="email"><span><strong>Email</strong><small>Address</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>Number</small></span></label>
                     </div>
                     <div class="intake-grid profile-grid">
-                        <label class="intake-field"><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
-                        <label class="intake-field"><span>GitHub profile</span><input name="githubProfile" data-contact-field="github" type="url" placeholder="https://github.com/username"></label>
-                        <label class="intake-field"><span>LinkedIn profile</span><input name="linkedinProfile" data-contact-field="linkedin" type="url" placeholder="https://linkedin.com/in/username"></label>
-                        <label class="intake-field"><span>Email address</span><input name="email" data-contact-field="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-                        <label class="intake-field"><span>Phone number</span><input name="phone" data-contact-field="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
-                        <label class="intake-field"><span>Discord username</span><input name="discordUsername" data-contact-field="discord" type="text" maxlength="64" autocomplete="off" placeholder="#user_name01"></label>
-                        <label class="intake-field"><span>YouTube / other profile (optional)</span><input name="otherProfile" type="url" placeholder="https://…"></label>
+                        <label class="intake-field" data-contact-panel="x" hidden><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
+                        <label class="intake-field" data-contact-panel="github" hidden><span>GitHub profile</span><input name="githubProfile" data-contact-field="github" type="url" placeholder="https://github.com/username"></label>
+                        <label class="intake-field" data-contact-panel="linkedin" hidden><span>LinkedIn profile</span><input name="linkedinProfile" data-contact-field="linkedin" type="url" placeholder="https://linkedin.com/in/username"></label>
+                        <label class="intake-field" data-contact-panel="email" hidden><span>Email address</span><input name="email" data-contact-field="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+                        <label class="intake-field" data-contact-panel="phone" hidden><span>Phone number</span><input name="phone" data-contact-field="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
+                        <label class="intake-field" data-contact-panel="discord" hidden><span>Discord username</span><input name="discordUsername" data-contact-field="discord" type="text" maxlength="64" autocomplete="off" placeholder="#user_name01"></label>
+                        <!-- YouTube / other profile is intentionally commented out until an additional contact option is needed. -->
+                        <!-- <label class="intake-field"><span>YouTube / other profile (optional)</span><input name="otherProfile" type="url" placeholder="https://…"></label> -->
                     </div>
                     <p class="contact-selection-note" id="contact-selection-note" aria-live="polite">Select a preferred channel above. No account sign-in or verification is connected yet.</p>
                 </fieldset>
