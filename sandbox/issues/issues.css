@@ -972,12 +972,14 @@ label {
     .issue-preview-frame {
         min-height: 960px;
     }
-    .intake-grid,
+    .intake-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
     .contact-choice-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .intake-span-2 {
-        grid-column: auto;
+        grid-column: 1;
     }
 }
 
