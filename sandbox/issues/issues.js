@@ -99,7 +99,7 @@
     if (contactForm) {
         const contactNote = $("#contact-selection-note");
         const contactFields = [...contactForm.querySelectorAll("[data-contact-field]")];
-        const contactLabels = {x:"X / Twitter profile",github:"GitHub profile",linkedin:"LinkedIn profile",email:"email address",phone:"phone number"};
+        const contactLabels = {x:"X / Twitter profile",github:"GitHub profile",linkedin:"LinkedIn profile",email:"email address",phone:"phone number",discord:"Discord username"};
         contactForm.querySelectorAll('input[name="contactMethod"]').forEach(radio => {
             radio.addEventListener("change", () => {
                 contactFields.forEach(field => {
