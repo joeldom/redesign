@@ -1226,3 +1226,12 @@ label {
         grid-template-columns: 1fr;
     }
 }
+@media(max-width:680px) {
+    .agent-workflow {
+        padding: 18px;
+    }
+
+    .agent-workflow-grid {
+        grid-template-columns: 1fr;
+    }
+}
