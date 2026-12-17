@@ -369,7 +369,7 @@
                 },
                 {
                     "id": "asset-cycle-count",
-                    "title": "Asset cycle-count and usage audit",
+                    "title": "Asset usage audit",
                     "type": "feature",
                     "priority": 3,
                     "stage": "planned",
@@ -430,7 +430,7 @@
                 },
                 {
                     "id": "kumo-chi-theme",
-                    "title": "KUMO-CHI theme propagation",
+                    "title": "KUMO-CHI theme usage",
                     "type": "enhancement",
                     "priority": 3,
                     "stage": "planned",
