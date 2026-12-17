@@ -151,12 +151,46 @@
             </div>
         </section>
 
+        <section class="catalog-section agents-section" id="agents" aria-labelledby="agents-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">03 / Working team</p><h2 id="agents-title">Agents</h2></div>
+                <span class="count">Core collaborators</span>
+            </div>
+            <p class="agents-intro">AI agents help maintain and evolve the growing codebase through implementation, coding, technical writing, research, and project coordination. Creative direction, concept, production decisions, and final-stage approval remain human-led.</p>
+            <div class="agent-grid">
+                <article class="agent-card">
+                    <div class="agent-card-head">
+                        <img class="agent-logo agent-logo-openai" src="https://www.google.com/s2/favicons?domain=chatgpt.com&amp;sz=128" alt="OpenAI logo" width="48" height="48" loading="lazy">
+                        <div><p class="agent-provider">OpenAI</p><h3>GPT</h3></div>
+                    </div>
+                    <p>General-purpose collaborator for coding, analysis, technical writing, planning, and implementation support.</p>
+                    <p class="agent-model">Current model reference: <strong>GPT-6.3 Astra</strong></p>
+                    <div class="agent-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">Model lineup ↗</a></div>
+                </article>
+                <article class="agent-card">
+                    <div class="agent-card-head">
+                        <img class="agent-logo agent-logo-anthropic" src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=128" alt="Anthropic logo" width="48" height="48" loading="lazy">
+                        <div><p class="agent-provider">Anthropic</p><h3>Claude</h3></div>
+                    </div>
+                    <p>Collaborator for codebase work, structured reasoning, documentation, and long-running implementation tasks.</p>
+                    <p class="agent-model">Current model reference: <strong>Opus 5.5 / Fable 5.2</strong></p>
+                    <div class="agent-links"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude ↗</a><a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer">Model lineup ↗</a></div>
+                </article>
+                <article class="agent-card">
+                    <div class="agent-card-head">
+                        <img class="agent-logo agent-logo-xai" src="https://www.google.com/s2/favicons?domain=grok.com&amp;sz=128" alt="xAI logo" width="48" height="48" loading="lazy">
+                        <div><p class="agent-provider">xAI</p><h3>Grok</h3></div>
+                    </div>
+                    <p>Additional perspective for coding, research, technical exploration, and review across the project.</p>
+                    <p class="agent-model">Current model reference: <strong>Grok 4.7</strong></p>
+                    <div class="agent-links"><a href="https://grok.com/" target="_blank" rel="noopener noreferrer">Open Grok ↗</a><a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener noreferrer">Model updates ↗</a></div>
+                </article>
+            </div>
+        </section>
+
         <section class="catalog-section" id="references" aria-labelledby="references-title">
             <div class="section-heading">
-                <div>
-                    <p class="eyebrow">03 / Source material</p>
-                    <h2 id="references-title">Project references</h2>
-                </div>
+                <div><p class="eyebrow">04 / Source material</p><h2 id="references-title">Project references</h2></div>
                 <span class="count">Working links</span>
             </div>
             <div class="reference-grid">
@@ -173,10 +207,7 @@
 
         <section class="catalog-section issue-intake-section" id="submit-issue" aria-labelledby="intake-title">
             <div class="section-heading">
-                <div>
-                    <p class="eyebrow">04 / Contribute</p>
-                    <h2 id="intake-title">Submit an issue</h2>
-                </div>
+                <div><p class="eyebrow">04 / Contribute</p><h2 id="intake-title">Submit an issue</h2></div>
                 <span class="count">Intake prototype</span>
             </div>
             <p class="intake-intro">Found something that needs attention, have an idea, or want to suggest an improvement? Send the context and choose how you'd prefer to be contacted. This is separate from the general Contact page.</p>
@@ -185,7 +216,7 @@
                 ISSUE INTAKE ARCHITECTURE (planned; this static form does not submit yet)
                 1. Browser form collects issue context, preferred contact channel, and optional profile/contact details.
                 2. Client validation checks required fields and basic URL/email/phone syntax. This is convenience validation only.
-                3. A future serverless endpoint repeats validation server-side, normalizes provider URLs, enforces request-size
+                3. The Bluehost PHP endpoint repeats validation server-side, normalizes provider URLs, enforces request-size
                    limits, rate-limits requests, and applies bot protection. API keys, OAuth secrets, and signing credentials
                    must remain server-side; never place them in this static page or issues.js.
                 4. Optional identity verification can be added per provider later. A pasted profile URL is a reply reference,
@@ -195,14 +226,14 @@
                 6. The Contact page remains a separate general-purpose conversation path; do not silently reuse its endpoint.
 
                 Planned flow:
-                [Issue form] -> [Serverless validation + bot/rate checks] -> [Private review queue]
+                [Issue form] -> [Bluehost PHP validation + bot/rate checks] -> [Private review queue]
                     -> [Maintainer triage] -> [Approved issues.json / work register]
                 OAuth pop-ups are a later optional verification layer, not part of this visual prototype.
             -->
             <div class="intake-architecture" aria-label="Planned issue submission architecture">
                 <div class="architecture-node"><span>01</span><strong>Issue form</strong><small>Context + preferred contact</small></div>
                 <div class="architecture-arrow" aria-hidden="true">→</div>
-                <div class="architecture-node"><span>02</span><strong>Serverless endpoint</strong><small>Validate · normalize · rate-limit · bot check</small></div>
+                <div class="architecture-node"><span>02</span><strong>Bluehost PHP endpoint</strong><small>Validate · normalize · rate-limit · bot check</small></div>
                 <div class="architecture-arrow" aria-hidden="true">→</div>
                 <div class="architecture-node"><span>03</span><strong>Private review queue</strong><small>Store safely + notify maintainer</small></div>
                 <div class="architecture-arrow" aria-hidden="true">→</div>
@@ -235,6 +266,7 @@
                         <label><input type="radio" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Profile</small></span></label>
                         <label><input type="radio" name="contactMethod" value="email"><span><strong>Email</strong><small>Platform</small></span></label>
                         <label><input type="radio" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>+1 (412) 555-1234</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="discord"><span><strong>Discord</strong><small>Username</small></span></label>
                     </div>
                     <div class="intake-grid profile-grid">
                         <label class="intake-field"><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
@@ -242,6 +274,7 @@
                         <label class="intake-field"><span>LinkedIn profile</span><input name="linkedinProfile" data-contact-field="linkedin" type="url" placeholder="https://linkedin.com/in/username"></label>
                         <label class="intake-field"><span>Email address</span><input name="email" data-contact-field="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
                         <label class="intake-field"><span>Phone number</span><input name="phone" data-contact-field="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
+                        <label class="intake-field"><span>Discord username</span><input name="discordUsername" data-contact-field="discord" type="text" maxlength="64" autocomplete="off" placeholder="#user_name01"></label>
                         <label class="intake-field"><span>YouTube / other profile (optional)</span><input name="otherProfile" type="url" placeholder="https://…"></label>
                     </div>
                     <p class="contact-selection-note" id="contact-selection-note" aria-live="polite">Select a preferred channel above. No account sign-in or verification is connected yet.</p>

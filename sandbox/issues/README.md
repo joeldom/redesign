@@ -3,7 +3,7 @@
 **Status:** Planning document  
 **Current page:** [Issues & Work](https://joeldom.github.io/redesign/sandbox/issues/)  
 **Frontend:** Static HTML/CSS/JavaScript on GitHub Pages  
-**Purpose:** Plan a lightweight, serverless submission flow that can accept both issue reports and general contact messages.
+**Purpose:** Plan a lightweight form-submission flow that can accept both issue reports and general contact messages.
 
 ---
 
@@ -1153,7 +1153,7 @@ Fields represented below:
 
 - Required: `title`, `description`, `contactMethod`, the matching contact detail, and `replyConsent`.
 - Optional: `type`, `location`, `outcome`, other profile links, and non-selected contact details.
-- The selected contact channel is one of `x`, `github`, `linkedin`, `email`, or `phone`.
+- The selected contact channel is one of `x`, `github`, `linkedin`, `email`, `phone`, or `discord`.
 - `sourcePage` is added automatically by the page's JavaScript. It records the page path where the form was submitted; it is not a visitor-entered field.
 
 ```php
@@ -1188,7 +1188,8 @@ $contactFields = [
     'github' => trim($_POST['githubProfile'] ?? ''),
     'linkedin' => trim($_POST['linkedinProfile'] ?? ''),
     'email' => trim($_POST['email'] ?? ''),
-    'phone' => trim($_POST['phone'] ?? '')
+    'phone' => trim($_POST['phone'] ?? ''),
+    'discord' => trim($_POST['discordUsername'] ?? '')
 ];
 
 $otherProfile = trim($_POST['otherProfile'] ?? '');
@@ -1209,7 +1210,7 @@ if (
 }
 
 $allowedTypes = ['issue', 'enhancement', 'feature', 'concept', 'experiment'];
-$allowedContactMethods = ['x', 'github', 'linkedin', 'email', 'phone'];
+$allowedContactMethods = ['x', 'github', 'linkedin', 'email', 'phone', 'discord'];
 
 if (
     $title === '' || mb_strlen($title) > 120 ||
@@ -1243,6 +1244,10 @@ if ($contactMethod === 'phone' && mb_strlen($selectedContact) > 40) {
     reply(422, ['ok' => false, 'message' => 'Please check the phone number.']);
 }
 
+if ($contactMethod === 'discord' && mb_strlen($selectedContact) > 64) {
+    reply(422, ['ok' => false, 'message' => 'Please check the Discord username.']);
+}
+
 // Keep the destination and sender fixed on the server.
 $to = 'YOUR_PRIVATE_INBOX@example.com';
 $from = 'website@YOUR-DOMAIN.example';
@@ -1264,6 +1269,7 @@ $mailBody =
     "LinkedIn: {$contactFields['linkedin']}\n" .
     "Email: {$contactFields['email']}\n" .
     "Phone: {$contactFields['phone']}\n" .
+    "Discord: {$contactFields['discord']}\n" .
     "Other profile: {$otherProfile}\n\n" .
     "Reply consent: yes\n";
 
