@@ -88,6 +88,8 @@ A demo in the sandbox is not automatically a site feature. Keep it available as 
 
 KUMO / 雲血 is the current example. Since KUMO has been integrated into the top of the site, pause further KUMO development by default. Reopen it only when a specific refinement is needed; make that refinement in a clearly versioned iteration, and keep the existing sandbox implementation as the demo/reference until a deliberate snapshot is made for promotion. Apply the same lifecycle to Viewer and the player/UXBG work: the existing sandbox versions remain useful demos until a snapshot is chosen for promotion to a proper feature.
 
+**KUMO CHI** is the emerging visual language being carried into shared site interfaces. It extends the KUMO identity beyond the original splash treatment through a recognizable balance of deep blue, dark olive, and white surfaces—especially panels, navigation, and supporting interface elements. The intent is to create a coherent visual signature that can propagate across pages without replacing the shared light/dark theme system or introducing a separate theme engine. The current [Nav sandbox](https://joeldom.github.io/redesign/sandbox/nav/) is an early working example; a dedicated showcase page can be created later once the treatment has spread to more components.
+
 Promotion is a deliberate decision, not an automatic consequence of a prototype becoming useful. Before promotion, compare the candidate snapshot with the current main and portable implementations, document the intended behavior, and verify the integration paths.
 
 ## Future-state concepts
