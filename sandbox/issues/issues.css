@@ -1026,9 +1026,16 @@ label {
     height: 48px;
     padding: 8px;
     object-fit: contain;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 8px;
-    background: #fff;
+    background: #050505;
+}
+.agent-logo-openai,
+.agent-logo-anthropic {
+    filter: none;
+}
+.agent-logo-xai {
+    filter: grayscale(1) brightness(0) invert(1);
 }
 .agent-provider {
     margin: 0 0 .15rem;
