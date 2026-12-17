@@ -2,8 +2,8 @@
     "meta": {
         "schemaVersion": "1.0.0",
         "title": "Issues & Work",
-        "label": "Initial working register · Dec 2026",
-        "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion."
+        "label": "Working register · Dec 2026 · second-pass additions",
+        "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion. Concepts & future states are retained ideas, not release commitments."
     },
     "workstreams": [
         {
@@ -57,7 +57,7 @@
                     "type": "feature",
                     "priority": 1,
                     "stage": "planned",
-                    "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces. It should present the right format—page, media, document, code, or a composed experience—without becoming the Player itself.",
+                    "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces. Support page, media, document/Markdown, code inspection, and composed experiences without conflating the Viewer with the Player. Consider responsive presentation modes, including a large-screen context / central-viewer / context composition (approximately 20% / 60% / 20%), plus full-viewport, mobile, and padded modes. Keep experiment code isolated where appropriate through iframe previews and restrictive permissions.",
                     "tags": [
                         "viewer",
                         "work",
@@ -90,7 +90,7 @@
                     "type": "enhancement",
                     "priority": 2,
                     "stage": "planned",
-                    "description": "Define how a work item or sandbox entry declares its viewer type and presentation mode. Keep the current Work gallery hand-authored until a deliberate data migration is justified.",
+                    "description": "Define how a Work item or Sandbox entry declares its viewer type and presentation mode through metadata. Support iframe, document/Markdown, code, media, page, and custom presentation types; keep iframe permissions restrictive by default. Keep the current Work gallery hand-authored until a deliberate data migration is justified.",
                     "tags": [
                         "metadata",
                         "integration"
@@ -202,7 +202,7 @@
                     "type": "enhancement",
                     "priority": 2,
                     "stage": "planned",
-                    "description": "Make the Contact page reliably usable and verify the actual submission or contact path, including responsive and failure states.",
+                    "description": "Make the Contact page reliably usable and verify the actual submission path, including responsive and failure states. Treat the form as one consumer of shared submission infrastructure: retain a distinct contact endpoint and private handling path, capture the originating page, validate on both client and server, protect against spam/rate abuse, and provide clear success/failure feedback.",
                     "tags": [
                         "contact",
                         "functionality"
@@ -279,7 +279,7 @@
                     "type": "enhancement",
                     "priority": 2,
                     "stage": "planned",
-                    "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy. Keep the v3 snapshot available while identifying stale or duplicate destinations.",
+                    "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy. Preserve the distinction between directory hierarchy and intended visitor journeys. Keep the catalog portable across the GitHub Pages root and /redesign/, with shared JSON data as the eventual source of truth; maintain page-specific canonical/social metadata, structured data, no-JavaScript fallbacks, and verified external profile links. Consider sitemap.xml and robots.txt once the canonical taxonomy is settled. Keep the v3 snapshot available while identifying stale or duplicate destinations.",
                     "versions": [
                         "v3 → main"
                     ],
@@ -310,7 +310,7 @@
                     "type": "enhancement",
                     "priority": 2,
                     "stage": "planned",
-                    "description": "Review the sandbox inventory, preserve useful version history, clarify support directories versus experiments, and prune or archive items only after their purpose is understood.",
+                    "description": "Review the Sandbox inventory, preserve useful version history, clarify support directories versus experiments, and prune or archive items only after their purpose is understood. Keep primary experiments as parent entries and represent version folders as subordinate entries; develop half-width / quarter-width version tiles so iterations do not overwhelm the directory. Maintain clear parent navigation and the distinction between Sandbox experiments and recognized Work.",
                     "tags": [
                         "sandbox",
                         "inventory",
@@ -442,7 +442,7 @@
                     "type": "feature",
                     "priority": 3,
                     "stage": "planned",
-                    "description": "Identify which site assets are actually in use, then classify them so maintenance and future migration decisions are grounded in the live site.",
+                    "description": "Identify which site assets are actually in use, then classify them so maintenance, ownership, and future migration decisions are grounded in the live site. Distinguish libraries/dependencies, content and data, functional UX/UI assets, project imagery, conceptual/writing material, future-state or possible-content material, and the /r/ random mood/vibe collection. Record source, usage, dependency, and whether each asset is active, shared, archival, or exploratory where that information is available.",
                     "tags": [
                         "assets",
                         "audit",
@@ -500,6 +500,188 @@
                         "summary": "The Nav page is the current working example of the KUMO-CHI visual language in use.",
                         "rationale": "Keeping the example embedded in the issue makes it easy to inspect alongside the intended theme work without leaving the Issues & Work register.",
                         "desiredOutcome": "A reusable KUMO-CHI theme treatment that remains consistent with the shared theme system."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "concepts-future-states",
+            "title": "Concepts & future states",
+            "area": "Exploration and future direction",
+            "priority": 4,
+            "description": "Retain ideas that are worth developing later without treating them as committed builds or release promises. These concepts represent distinct experiences and should remain independently understandable even if they eventually share components or visual language.",
+            "items": [
+                {
+                    "id": "door-index",
+                    "title": "Door Index — randomized link portal",
+                    "type": "concept",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Explore a playful link portal centered on a recognizable Resident Evil 1–inspired door interaction. Activating the door selects a destination at random from a curated link collection. Keep a conventional browse/inspect path so randomness never becomes the only way to navigate; make the interaction keyboard- and assistive-technology-accessible. Confirm appropriate sprite assets and usage before implementation.",
+                    "tags": [
+                        "navigation",
+                        "discovery",
+                        "randomized",
+                        "future state"
+                    ],
+                    "links": [
+                        {
+                            "label": "Concept notes — Sandbox README",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "A memorable alternative entry point for discovering useful destinations across the site.",
+                        "rationale": "The interaction should add delight to navigation without obscuring destination choices or reducing accessibility.",
+                        "desiredOutcome": "A curated, accessible link portal with a door-led random destination interaction and a conventional directory fallback."
+                    }
+                },
+                {
+                    "id": "influence-library",
+                    "title": "Influence Library — visual reference archive",
+                    "type": "concept",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Explore a dense, Steam-library-inspired collection of design influences, references, and inspirations. Use compact, recognizable tiles, defined categories, and filters that update the visible collection. Consider restrained white/black reveal transitions on initial load and filter changes; keep motion fast, accessible, and disabled or reduced when requested by the user's motion preferences.",
+                    "tags": [
+                        "references",
+                        "influences",
+                        "filtering",
+                        "future state"
+                    ],
+                    "links": [
+                        {
+                            "label": "Concept notes — Sandbox README",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "A browsable visual archive for the references and influences informing the work.",
+                        "rationale": "A unified, filterable library makes the source material easier to explore than scattered links or isolated moodboards.",
+                        "desiredOutcome": "A compact, categorized reference library with useful visual recognition, responsive filtering, and restrained accessible transitions."
+                    }
+                },
+                {
+                    "id": "masks-ethos-grid",
+                    "title": "Masks — 20-part design ethos collection",
+                    "type": "concept",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Explore a collection of 20 masks arranged as a 5 × 4 desktop grid. Each mask should represent a distinct design ethos, visual mode, or sensibility—not simply a color palette. Selecting a mask may reveal its explanation and examples of where that ethos appears in the work. Define the 20 identities and decide whether they function as archetypes, selectable modes, or descriptive labels before prototyping.",
+                    "tags": [
+                        "design ethos",
+                        "identity",
+                        "visual language",
+                        "future state"
+                    ],
+                    "links": [
+                        {
+                            "label": "Concept notes — Sandbox README",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "A visual self-portrait of the design approaches and sensibilities behind the work.",
+                        "rationale": "The collection gives recurring design instincts a recognizable form and connects abstract ethos to tangible examples.",
+                        "desiredOutcome": "Twenty distinct, cohesive identities with concise explanations and relevant examples, presented in a responsive grid."
+                    }
+                }
+            ]
+        },
+        {
+            "id": "ops-infrastructure",
+            "title": "Ops infrastructure & integrations",
+            "area": "Operational systems",
+            "priority": 3,
+            "description": "Develop the operational services that support repository activity, agent collaboration, notifications, external publishing, and shared form handling. Keep private/internal notifications distinct from public-facing announcements.",
+            "items": [
+                {
+                    "id": "discord-change-agent",
+                    "title": "Discord repository & agent notifications",
+                    "type": "feature",
+                    "priority": 3,
+                    "stage": "planned",
+                    "description": "Develop a Discord bot or agent that echoes relevant repository and agent activity into a private Discord space. Use it for maintainer notifications and agent-to-agent visibility: commits, pushes, issue changes, deployment status, meaningful updates, alerts, and failures. Define event selection, channel routing, message format, permissions, deduplication, and safeguards against noisy notifications. This is an internal notification channel, not the public release-announcement channel.",
+                    "tags": [
+                        "ops",
+                        "discord",
+                        "agents",
+                        "notifications",
+                        "github"
+                    ],
+                    "links": [
+                        {
+                            "label": "Agent workflow documentation",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/AGENTS.md",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "A private operational notification layer that makes repository and agent activity visible without requiring constant manual monitoring.",
+                        "rationale": "Agents and maintainers need a shared, low-friction way to see meaningful changes and operational events.",
+                        "desiredOutcome": "A permissioned Discord integration that reliably reports selected repository/agent events with useful context and minimal noise."
+                    }
+                },
+                {
+                    "id": "exo-x-publishing",
+                    "title": "EXO — X / Twitter publishing integration",
+                    "type": "feature",
+                    "priority": 3,
+                    "stage": "planned",
+                    "description": "Develop the EXO integration for outward-facing X / Twitter publishing. Treat this as a public communications workflow for major releases and noteworthy updates, distinct from Discord's private operational notifications. Define what qualifies for publication, how release content is prepared and approved, what repository/release metadata can be reused, and how publishing results or failures are reported. Keep credentials and API access server-side and require an explicit approval step before public posting unless a narrower automation policy is later agreed.",
+                    "tags": [
+                        "ops",
+                        "EXO",
+                        "X",
+                        "Twitter",
+                        "publishing",
+                        "automation"
+                    ],
+                    "links": [
+                        {
+                            "label": "Repository",
+                            "url": "https://github.com/joeldom/redesign",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "A controlled path for turning approved repository milestones into public release announcements.",
+                        "rationale": "Public announcements should be deliberate and accurate, not a mirror of every private commit or agent action.",
+                        "desiredOutcome": "An EXO publishing workflow that prepares, approves, publishes, and records major updates to X / Twitter."
+                    }
+                },
+                {
+                    "id": "shared-form-backend",
+                    "title": "Shared form submission infrastructure",
+                    "type": "feature",
+                    "priority": 3,
+                    "stage": "planned",
+                    "description": "Build the reusable backend foundation for page-level Contact and Issue forms on shared hosting. Keep their endpoints and review paths distinct while sharing appropriate validation and protection: capture the originating page, validate and normalize input server-side, enforce request-size limits, rate-limit and apply bot protection, store submissions in a private review queue, and provide clear notification and failure handling. Public submissions must not write directly into the approved issues register. Keep secrets and any future OAuth credentials server-side; provider verification is optional future scope, not a first-release requirement.",
+                    "tags": [
+                        "ops",
+                        "forms",
+                        "Bluehost",
+                        "PHP",
+                        "validation",
+                        "intake"
+                    ],
+                    "links": [
+                        {
+                            "label": "Issue intake prototype",
+                            "url": "https://joeldom.github.io/redesign/sandbox/issues/"
+                        },
+                        {
+                            "label": "Contact page",
+                            "url": "https://joeldom.github.io/redesign/contact/"
+                        }
+                    ],
+                    "context": {
+                        "summary": "A shared backend foundation for receiving page-specific submissions safely across the site.",
+                        "rationale": "Contact and issue intake need consistent security and operational handling without collapsing into one generic endpoint or bypassing human triage.",
+                        "desiredOutcome": "Distinct, reliable form endpoints backed by reusable server-side validation, private storage, spam controls, originating-page capture, and maintainer notification."
                     }
                 }
             ]
