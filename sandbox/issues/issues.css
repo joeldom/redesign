@@ -1018,7 +1018,7 @@ label {
 
 .agent-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -1049,6 +1049,15 @@ label {
     border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 8px;
     background: #050505;
+}
+
+.agent-logo-deepseek {
+    display: grid;
+    place-items: center;
+    color: #cfcfcf;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .04em;
 }
 
 .agent-logo-openai,
