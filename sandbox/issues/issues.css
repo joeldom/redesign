@@ -70,8 +70,8 @@ label {
     margin: 0 0 1.4rem;
     font-size: clamp(3.5rem, 10vw, 8rem);
     line-height: .92;
-    letter-spacing: -.075em;
-    font-weight: 500;
+    letter-spacing: -.05em;
+    font-weight: 200;
 }
 
 #issues .issues-intro h1 em {
@@ -419,7 +419,7 @@ label {
     color: var(--muted);
     font-size: var(--text-min, 1rem);
     font-weight: 400;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .reference-grid {
@@ -702,19 +702,19 @@ label {
 
 .architecture-node>span {
     color: #8299ff;
-    font-size: .75rem;
+    font-size: 1.35rem;
     letter-spacing: .12em;
 }
 
 .architecture-node strong {
     color: #e0e9fe;
-    font-size: 1rem;
+    font-size: 1.35rem;
     font-weight: 500;
 }
 
 .architecture-node small {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -732,7 +732,7 @@ label {
 .architecture-footnote {
     margin: .6rem 0 2rem;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .issue-intake-form {
@@ -765,7 +765,7 @@ label {
 .intake-form-heading>p {
     margin: 0;
     color: var(--muted);
-    font-size: .9rem;
+    font-size: 12px;
 }
 
 .intake-grid {
@@ -784,7 +784,7 @@ label {
     gap: .4rem;
     min-width: 0;
     color: #dce4ff;
-    font-size: .95rem;
+    font-size: 1rem;
 }
 
 .intake-field b,
@@ -836,7 +836,7 @@ label {
 .contact-choice>p {
     margin: .2rem 0 1rem;
     color: var(--muted);
-    font-size: .9rem;
+    font-size: 1.1rem;
 }
 
 .contact-choice-grid {

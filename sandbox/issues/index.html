@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +25,7 @@
     <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.2.1"></script>
     <script src="issues.js" defer></script>
 </head>
+
 <body id="issues" class="dark-mode">
     <span id="top" class="top-anchor" aria-hidden="true"></span>
     <div class="wrapper">
@@ -65,7 +67,10 @@
 
         <section class="catalog-section" aria-labelledby="overview-title">
             <div class="section-heading">
-                <div><p class="eyebrow">00 / Overview</p><h2 id="overview-title">The work at a glance</h2></div>
+                <div>
+                    <p class="eyebrow">00 / Overview</p>
+                    <h2 id="overview-title">The work at a glance</h2>
+                </div>
                 <span class="count" id="updated-label">Working draft</span>
             </div>
             <div class="issues-stats" id="stats" aria-live="polite">
@@ -79,7 +84,10 @@
 
         <section class="catalog-section" id="priorities" aria-labelledby="priorities-title">
             <div class="section-heading">
-                <div><p class="eyebrow">01 / Ordered by attention</p><h2 id="priorities-title">Current priorities</h2></div>
+                <div>
+                    <p class="eyebrow">01 / Ordered by attention</p>
+                    <h2 id="priorities-title">Current priorities</h2>
+                </div>
                 <span class="count" id="item-count">Loading</span>
             </div>
             <div class="issues-toolbar">
@@ -111,7 +119,10 @@
 
         <section class="catalog-section" id="model" aria-labelledby="model-title">
             <div class="section-heading">
-                <div><p class="eyebrow">02 / How to read the register</p><h2 id="model-title">A few separate dimensions</h2></div>
+                <div>
+                    <p class="eyebrow">02 / How to read the register</p>
+                    <h2 id="model-title">A few separate dimensions</h2>
+                </div>
             </div>
             <div class="model-grid">
                 <article class="directory-card">
@@ -142,7 +153,10 @@
 
         <section class="catalog-section" id="references" aria-labelledby="references-title">
             <div class="section-heading">
-                <div><p class="eyebrow">03 / Source material</p><h2 id="references-title">Project references</h2></div>
+                <div>
+                    <p class="eyebrow">03 / Source material</p>
+                    <h2 id="references-title">Project references</h2>
+                </div>
                 <span class="count">Working links</span>
             </div>
             <div class="reference-grid">
@@ -159,7 +173,10 @@
 
         <section class="catalog-section issue-intake-section" id="submit-issue" aria-labelledby="intake-title">
             <div class="section-heading">
-                <div><p class="eyebrow">04 / Contribute</p><h2 id="intake-title">Submit an issue</h2></div>
+                <div>
+                    <p class="eyebrow">04 / Contribute</p>
+                    <h2 id="intake-title">Submit an issue</h2>
+                </div>
                 <span class="count">Intake prototype</span>
             </div>
             <p class="intake-intro">Found something that needs attention, have an idea, or want to suggest an improvement? Send the context and choose how you'd prefer to be contacted. This is separate from the general Contact page.</p>
@@ -195,7 +212,10 @@
 
             <form class="issue-intake-form" id="issue-intake-form" novalidate>
                 <div class="intake-form-heading">
-                    <div><p class="eyebrow">Submission details</p><h3>What should we look at?</h3></div>
+                    <div>
+                        <p class="eyebrow">Submission details</p>
+                        <h3>What should we look at?</h3>
+                    </div>
                     <p>Fields marked required are needed to review the submission.</p>
                 </div>
                 <div class="intake-grid">
@@ -208,13 +228,13 @@
 
                 <fieldset class="contact-choice">
                     <legend>How would you prefer to be contacted? <b>*</b></legend>
-                    <p>Choose one primary channel. Add the matching profile or contact detail below. You can include other profiles too, if useful.</p>
+                    <p>Choose platform and profile or DM contact. You can pick multiple.</p>
                     <div class="contact-choice-grid">
-                        <label><input type="radio" name="contactMethod" value="x" required><span><strong>X / Twitter</strong><small>Public profile</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Username or profile</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Public profile</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="email"><span><strong>Email</strong><small>Email address</small></span></label>
-                        <label><input type="radio" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>Phone number</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="x" required><span><strong>X / Twitter</strong><small>Profile</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Profile</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Profile</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="email"><span><strong>Email</strong><small>Platform</small></span></label>
+                        <label><input type="radio" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>+1 (412) 555-1234</small></span></label>
                     </div>
                     <div class="intake-grid profile-grid">
                         <label class="intake-field"><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
@@ -237,7 +257,10 @@
 
     <footer class="issues-footer">
         <div class="issues-footer-inner">
-            <div><p class="eyebrow">Keep building</p><a class="footer-mark" href="https://joeldom.github.io/redesign/">JOEL<strong>DOMBEK</strong></a><p class="footer-note">Design · Experience · Systems · Code</p></div>
+            <div>
+                <p class="eyebrow">Keep building</p><a class="footer-mark" href="https://joeldom.github.io/redesign/">JOEL<strong>DOMBEK</strong></a>
+                <p class="footer-note">Design · Experience · Systems · Code</p>
+            </div>
             <nav class="footer-nav" aria-label="Footer navigation">
                 <a href="https://joeldom.github.io/redesign/">Home</a>
                 <a href="https://joeldom.github.io/redesign/all/">Work</a>
@@ -252,4 +275,5 @@
     <script src="https://joeldom.github.io/redesign/greybox/js/void__quotes.js"></script>
     <script src="https://joeldom.github.io/style-guide/js/theme.js"></script>
 </body>
+
 </html>
