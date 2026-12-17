@@ -452,6 +452,26 @@
               "url": "https://joeldom.github.io/redesign/sandbox/cal/"
             }
           ]
+        },
+        {
+          "id": "kumo-chi-theme",
+          "title": "KUMO CHI theme propagation",
+          "type": "enhancement",
+          "priority": 3,
+          "stage": "planned",
+          "description": "Develop the KUMO CHI visual language into a reusable theme treatment as it begins appearing across site interfaces. Preserve the established deep-blue, dark-olive, and white-panel/nav character; make the treatment consistent with the shared theme system rather than creating a disconnected second theme engine. The Nav page is the current working example. A dedicated showcase page can follow once the style has propagated further.",
+          "tags": [
+            "KUMO CHI",
+            "theme",
+            "design system",
+            "visual language"
+          ],
+          "links": [
+            {
+              "label": "Current Nav example",
+              "url": "https://joeldom.github.io/redesign/sandbox/nav/"
+            }
+          ]
         }
       ]
     }
