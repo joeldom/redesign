@@ -841,7 +841,7 @@ label {
 
 .contact-choice-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 1.2rem;
 }
@@ -959,7 +959,7 @@ label {
     }
     .intake-grid,
     .contact-choice-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .intake-span-2 {
         grid-column: auto;
@@ -989,4 +989,90 @@ label {
     max-width: 100%;
     min-width: 0;
     margin: 0;
+}
+
+/* Agent directory — shared project collaborators. */
+.agents-intro {
+    max-width: 900px;
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+.agent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.agent-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(224, 233, 254, .07), rgba(224, 233, 254, .02));
+}
+.agent-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: .9rem;
+}
+.agent-logo {
+    display: block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 8px;
+    object-fit: contain;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+.agent-provider {
+    margin: 0 0 .15rem;
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.agent-card h3 {
+    margin: 0;
+    color: #e0e9fe;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+.agent-card > p {
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+.agent-card .agent-model {
+    margin-top: auto;
+    padding-top: .65rem;
+    color: #9eadd0;
+    font-size: .85rem;
+}
+.agent-model strong {
+    color: #e0e9fe;
+    font-weight: 500;
+}
+.agent-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem 1rem;
+    padding-top: .7rem;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+}
+.agent-links a {
+    color: #aabaff !important;
+}
+.agent-links a:hover {
+    color: #fff !important;
+}
+@media(max-width:1000px) {
+    .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width:680px) {
+    .agent-grid { grid-template-columns: 1fr; }
 }
