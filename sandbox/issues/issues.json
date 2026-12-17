@@ -683,6 +683,54 @@
                         "rationale": "Contact and issue intake need consistent security and operational handling without collapsing into one generic endpoint or bypassing human triage.",
                         "desiredOutcome": "Distinct, reliable form endpoints backed by reusable server-side validation, private storage, spam controls, originating-page capture, and maintainer notification."
                     }
+                },
+                {
+                    "id": "github-pages-domain-source",
+                    "title": "GitHub Pages as the primary domain and deployment source",
+                    "type": "enhancement",
+                    "priority": 1,
+                    "stage": "planned",
+                    "description": "Move the public joeldombek.com website from Bluehost's FTP-published web root to GitHub Pages, using the joeldom/joeldom.github.io user-site repository as the top-level domain entry point and joeldom/redesign as the maintained development/site system. The intended public result is a clean joeldombek.com profile URL served directly by GitHub Pages; the current /redesign/ site remains a project path unless the site architecture is deliberately changed. Keep Bluehost as the domain registrar/DNS provider and retain its shared hosting for PHP services where needed, but remove the routine manual FTP publishing step and the requirement to mirror homepage changes into index_portable.html. Before cutover, audit the existing root repository, current Bluehost DNS and hosting assignments, email-related DNS records, asset paths, redirects, and the existing PHP form POCs. Configure and verify the GitHub Pages custom domain and HTTPS first, then update apex/www DNS while preserving unrelated MX/TXT and service records. If the Contact and Issue PHP endpoints remain on Bluehost, give them a dedicated Bluehost-hosted subdomain (for example api.joeldombek.com) with its own DNS record and update the frontend endpoint URLs and CORS allowlist; do not assume the apex domain can simultaneously serve GitHub Pages and the Bluehost PHP document root. Stage the change with a recoverable DNS snapshot and rollback plan, verify root/www redirects, HTTPS, canonical/social metadata, all critical routes and assets, form submissions, and the existing /redesign/ and /resume/ project URLs. Retire the portable FTP copy only after the GitHub-hosted root is verified in production.",
+                    "tags": [
+                        "github-pages",
+                        "custom-domain",
+                        "bluehost",
+                        "dns",
+                        "deployment",
+                        "infrastructure"
+                    ],
+                    "links": [
+                        {
+                            "label": "Redesign README — Landing page portable / FTP workflow",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/README.md#landing-page-portable--ftp-workflow",
+                            "external": true
+                        },
+                        {
+                            "label": "Redesign AGENTS — integration and verification rules",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/AGENTS.md",
+                            "external": true
+                        },
+                        {
+                            "label": "GitHub user-site repository",
+                            "url": "https://github.com/joeldom/joeldom.github.io",
+                            "external": true
+                        },
+                        {
+                            "label": "GitHub Pages custom-domain guide",
+                            "url": "https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site",
+                            "external": true
+                        },
+                        {
+                            "label": "Bluehost subdomain hosting guide",
+                            "url": "https://www.bluehost.com/help/article/subdomains",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "Make GitHub the source of truth for the public static site and remove the duplicate FTP publishing workflow while preserving Bluehost services that still have a job.",
+                        "rationale": "The current workflow requires changes to the main index to be copied into an absolute-path portable file and manually uploaded to Bluehost. That creates two public homepage artifacts and a recurring synchronization risk. GitHub Pages can serve the apex domain directly while Bluehost remains responsible for DNS and separately routed shared-hosting services.",
+                        "desiredOutcome": "joeldombek.com and its www variant resolve to the verified GitHub Pages user site over HTTPS; normal site updates are committed and published through GitHub, with no routine portable-file FTP upload. Bluehost PHP form services, if retained, remain reachable through a dedicated subdomain and existing email/DNS services are not disrupted."
+                    }
                 }
             ]
         }
