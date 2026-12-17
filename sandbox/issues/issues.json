@@ -5,13 +5,15 @@
         "label": "Initial working register · Dec 2026",
         "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion."
     },
-    "workstreams": [{
+    "workstreams": [
+        {
             "id": "player-viewer",
             "title": "Player & Viewer",
             "area": "Core experience",
             "priority": 1,
             "description": "Develop the media experience and the system for presenting work and experiments. Treat Player and Viewer as substantial parent workstreams; keep implementation tasks beneath them.",
-            "items": [{
+            "items": [
+                {
                     "id": "ux-player",
                     "title": "Player",
                     "type": "feature",
@@ -27,7 +29,8 @@
                         "media",
                         "interaction"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "UXBG sandbox",
                             "url": "https://joeldom.github.io/redesign/sandbox/uxbg/"
                         },
@@ -60,7 +63,8 @@
                         "work",
                         "integration"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Viewer sandbox",
                             "url": "https://joeldom.github.io/redesign/sandbox/viewer/"
                         },
@@ -91,10 +95,12 @@
                         "metadata",
                         "integration"
                     ],
-                    "links": [{
-                        "label": "ALL_WORK guidance",
-                        "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
-                    }]
+                    "links": [
+                        {
+                            "label": "ALL_WORK guidance",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
+                        }
+                    ]
                 }
             ]
         },
@@ -104,7 +110,8 @@
             "area": "Public-facing site",
             "priority": 2,
             "description": "Bring the main portfolio and its content destinations into a more complete, maintainable state.",
-            "items": [{
+            "items": [
+                {
                     "id": "resume-updates",
                     "title": "Resume updates",
                     "type": "enhancement",
@@ -115,7 +122,8 @@
                         "resume",
                         "content"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Resume",
                             "url": "https://joeldom.github.io/resume/"
                         },
@@ -148,10 +156,12 @@
                         "landing page",
                         "motion"
                     ],
-                    "links": [{
-                        "label": "Current main page",
-                        "url": "https://joeldom.github.io/redesign/"
-                    }],
+                    "links": [
+                        {
+                            "label": "Current main page",
+                            "url": "https://joeldom.github.io/redesign/"
+                        }
+                    ],
                     "context": {
                         "summary": "The main landing page is the primary entry point to the site and should establish a clear relationship between identity, selected work, and the interactive systems behind it.",
                         "rationale": "A rework should make the next cycle feel intentional without losing the strongest existing content or the paths visitors already use.",
@@ -175,7 +185,8 @@
                         "portfolio",
                         "catalog"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Work catalog",
                             "url": "https://joeldom.github.io/redesign/all/"
                         },
@@ -196,10 +207,12 @@
                         "contact",
                         "functionality"
                     ],
-                    "links": [{
-                        "label": "Contact page",
-                        "url": "https://joeldom.github.io/redesign/contact/"
-                    }]
+                    "links": [
+                        {
+                            "label": "Contact page",
+                            "url": "https://joeldom.github.io/redesign/contact/"
+                        }
+                    ]
                 },
                 {
                     "id": "writing-about",
@@ -213,7 +226,8 @@
                         "about",
                         "content"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Writing sandbox",
                             "url": "https://joeldom.github.io/redesign/sandbox/writing/"
                         },
@@ -231,7 +245,8 @@
             "area": "Site infrastructure",
             "priority": 2,
             "description": "Maintain the shared Nav component and its navigation behavior, alongside the directories that make the site and its experiments navigable.",
-            "items": [{
+            "items": [
+                {
                     "id": "nav-reconcile",
                     "title": "Nav — Stable / Discreet reconciliation",
                     "type": "feature",
@@ -247,7 +262,8 @@
                         "responsive",
                         "integration"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Stable v1",
                             "url": "https://joeldom.github.io/redesign/sandbox/nav/"
                         },
@@ -272,7 +288,8 @@
                         "data",
                         "maintenance"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Current Index",
                             "url": "https://joeldom.github.io/redesign/sandbox/index/"
                         },
@@ -299,7 +316,8 @@
                         "inventory",
                         "versions"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Sandbox",
                             "url": "https://joeldom.github.io/redesign/sandbox/"
                         },
@@ -323,10 +341,59 @@
                         "navigation",
                         "visual defect"
                     ],
-                    "links": [{
-                        "label": "Nav sandbox",
-                        "url": "https://joeldom.github.io/redesign/sandbox/nav/"
-                    }]
+                    "links": [
+                        {
+                            "label": "Nav sandbox",
+                            "url": "https://joeldom.github.io/redesign/sandbox/nav/"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "sandbox-experiments",
+            "title": "Sandbox experiments & POCs",
+            "area": "Exploration and proof of concept",
+            "priority": 3,
+            "description": "Keep standalone sandbox experiments and proof-of-concept examples discoverable without treating them as shared site infrastructure or design-system work.",
+            "items": [
+                {
+                    "id": "kronos",
+                    "title": "Kronos experiment",
+                    "type": "experiment",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Keep the Kronos experiment available as a tangible sandbox exploration and proof-of-concept example. Revisit it only when there is a specific interaction or utility to develop.",
+                    "tags": [
+                        "kronos",
+                        "prototype",
+                        "sandbox"
+                    ],
+                    "links": [
+                        {
+                            "label": "Kronos",
+                            "url": "https://joeldom.github.io/redesign/sandbox/kronos/"
+                        }
+                    ]
+                },
+                {
+                    "id": "calendar",
+                    "title": "Calendar experiment",
+                    "type": "experiment",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Keep the Calendar experiment available as a tangible sandbox exploration and proof-of-concept example. Revisit it only when there is a specific interaction or utility to develop.",
+                    "tags": [
+                        "calendar",
+                        "prototype",
+                        "sandbox"
+                    ],
+                    "links": [
+                        {
+                            "label": "Calendar",
+                            "url": "https://joeldom.github.io/redesign/sandbox/cal/"
+                        }
+                    ]
                 }
             ]
         },
@@ -336,7 +403,8 @@
             "area": "Shared foundations",
             "priority": 3,
             "description": "Reduce drift across shared styling and understand the assets that the live site actually depends on.",
-            "items": [{
+            "items": [
+                {
                     "id": "style-reconciliation",
                     "title": "Reconcile Style-guide, Coma, Tao and Theme styles",
                     "type": "enhancement",
@@ -348,7 +416,8 @@
                         "design system",
                         "tokens"
                     ],
-                    "links": [{
+                    "links": [
+                        {
                             "label": "Beyond Style-guide",
                             "url": "https://joeldom.github.io/style-guide/"
                         },
@@ -401,30 +470,10 @@
                         "index",
                         "content"
                     ],
-                    "links": [{
-                        "label": "Quotes page",
-                        "url": "https://joeldom.github.io/redesign/quotes/"
-                    }]
-                },
-                {
-                    "id": "kronos-calendar",
-                    "title": "Kronos / calendar direction",
-                    "type": "experiment",
-                    "priority": 4,
-                    "stage": "backlog",
-                    "description": "Keep the existing Kronos and calendar experiments available as tangible explorations. Revisit only when there is a specific interaction or utility to develop.",
-                    "tags": [
-                        "kronos",
-                        "calendar",
-                        "prototype"
-                    ],
-                    "links": [{
-                            "label": "Kronos",
-                            "url": "https://joeldom.github.io/redesign/sandbox/kronos/"
-                        },
+                    "links": [
                         {
-                            "label": "Calendar",
-                            "url": "https://joeldom.github.io/redesign/sandbox/cal/"
+                            "label": "Quotes page",
+                            "url": "https://joeldom.github.io/redesign/quotes/"
                         }
                     ]
                 },
@@ -441,10 +490,12 @@
                         "design system",
                         "visual language"
                     ],
-                    "links": [{
-                        "label": "Current Nav example",
-                        "url": "https://joeldom.github.io/redesign/sandbox/nav/"
-                    }]
+                    "links": [
+                        {
+                            "label": "Current Nav example",
+                            "url": "https://joeldom.github.io/redesign/sandbox/nav/"
+                        }
+                    ]
                 }
             ]
         }
