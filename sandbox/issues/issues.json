@@ -490,12 +490,17 @@
                         "design system",
                         "visual language"
                     ],
-                    "links": [
-                        {
-                            "label": "Current Nav example",
-                            "url": "https://joeldom.github.io/redesign/sandbox/nav/"
-                        }
-                    ]
+                    "links": [],
+                    "preview": {
+                        "url": "https://joeldom.github.io/redesign/sandbox/nav/",
+                        "title": "KUMO-CHI — Nav example",
+                        "mode": "iframe"
+                    },
+                    "context": {
+                        "summary": "The Nav page is the current working example of the KUMO-CHI visual language in use.",
+                        "rationale": "Keeping the example embedded in the issue makes it easy to inspect alongside the intended theme work without leaving the Issues & Work register.",
+                        "desiredOutcome": "A reusable KUMO-CHI theme treatment that remains consistent with the shared theme system."
+                    }
                 }
             ]
         }
