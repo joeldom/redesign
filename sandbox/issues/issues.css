@@ -481,6 +481,11 @@ label {
     text-decoration: none;
 }
 
+.issues-footer .footer-mark strong {
+    font-weight: 900;
+    letter-spacing: .152rem;
+}
+
 .issues-footer .footer-note {
     margin: .3rem 0 0;
     color: var(--muted);
@@ -524,7 +529,9 @@ label {
 }
 
 @media(max-width:680px) {
-    .contact-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     #issues .issues-intro {
         padding: 65px 0 65px;
     }
@@ -785,7 +792,7 @@ label {
     gap: .4rem;
     min-width: 0;
     color: #dce4ff;
-    font-size: 1rem;
+    font-size: 1.4rem;
 }
 
 .intake-field b,
@@ -808,6 +815,8 @@ label {
     font: inherit;
     font-size: 1rem;
     font-weight: 400;
+    font-size: 1.25rem;
+    ;
 }
 
 .intake-field textarea {
@@ -880,6 +889,7 @@ label {
     color: #e0e9fe;
     font-size: 10px;
     font-weight: 500;
+    font-size: 1.25rem;
 }
 
 .contact-choice-grid small {
@@ -992,18 +1002,22 @@ label {
     margin: 0;
 }
 
+
 /* Agent directory — shared project collaborators. */
+
 .agents-intro {
     max-width: 900px;
     margin: 0 0 1.5rem;
     color: var(--muted);
     font-size: var(--text-body, 1.25rem);
 }
+
 .agent-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
+
 .agent-card {
     display: flex;
     flex-direction: column;
@@ -1013,12 +1027,14 @@ label {
     border-radius: 8px;
     background: linear-gradient(145deg, rgba(224, 233, 254, .07), rgba(224, 233, 254, .02));
 }
+
 .agent-card-head {
     display: flex;
     align-items: center;
     gap: 14px;
     margin-bottom: .9rem;
 }
+
 .agent-logo {
     display: block;
     flex: 0 0 48px;
@@ -1030,13 +1046,16 @@ label {
     border-radius: 8px;
     background: #050505;
 }
+
 .agent-logo-openai,
 .agent-logo-anthropic {
     filter: none;
 }
+
 .agent-logo-xai {
     filter: grayscale(1) brightness(0) invert(1);
 }
+
 .agent-provider {
     margin: 0 0 .15rem;
     color: var(--muted);
@@ -1044,43 +1063,56 @@ label {
     letter-spacing: .08em;
     text-transform: uppercase;
 }
+
 .agent-card h3 {
     margin: 0;
     color: #e0e9fe;
     font-size: 1.5rem;
     font-weight: 500;
 }
-.agent-card > p {
+
+.agent-card>p {
     color: var(--muted);
     font-size: var(--text-body, 1.25rem);
 }
+
 .agent-card .agent-model {
     margin-top: auto;
     padding-top: .65rem;
     color: #9eadd0;
-    font-size: .85rem;
+    font-size: 1.2rem;
 }
+
 .agent-model strong {
     color: #e0e9fe;
     font-weight: 500;
 }
+
 .agent-links {
     display: flex;
     flex-wrap: wrap;
     gap: .8rem 1rem;
     padding-top: .7rem;
     border-top: 1px solid var(--line);
-    font-size: .9rem;
+    font-size: 12px;
 }
+
 .agent-links a {
     color: #aabaff !important;
 }
+
 .agent-links a:hover {
     color: #fff !important;
 }
+
 @media(max-width:1000px) {
-    .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .agent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
+
 @media(max-width:680px) {
-    .agent-grid { grid-template-columns: 1fr; }
+    .agent-grid {
+        grid-template-columns: 1fr;
+    }
 }

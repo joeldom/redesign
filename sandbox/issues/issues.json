@@ -1,479 +1,452 @@
 {
-  "meta": {
-    "schemaVersion": "1.0.0",
-    "title": "Issues & Work",
-    "label": "Initial working register · Dec 2026",
-    "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion."
-  },
-  "workstreams": [
-    {
-      "id": "player-viewer",
-      "title": "Player & Viewer",
-      "area": "Core experience",
-      "priority": 1,
-      "description": "Develop the media experience and the system for presenting work and experiments. Treat Player and Viewer as substantial parent workstreams; keep implementation tasks beneath them.",
-      "items": [
-        {
-          "id": "ux-player",
-          "title": "Player",
-          "type": "feature",
-          "priority": 1,
-          "stage": "active",
-          "description": "Develop the Player experience: media selection, idle/active behavior, visibility and lock controls, and the next generative or night-vision direction. Reconcile the current version before promoting a snapshot.",
-          "versions": [
-            "v8",
-            "v9",
-            "v9.4"
-          ],
-          "tags": [
-            "media",
-            "interaction"
-          ],
-          "links": [
-            {
-              "label": "UXBG sandbox",
-              "url": "https://joeldom.github.io/redesign/sandbox/uxbg/"
-            },
-            {
-              "label": "v9.4 media selector",
-              "url": "https://github.com/joeldom/redesign/tree/gh-pages/sandbox/uxbg/v9",
-              "external": true
-            }
-          ],
-          "context": {
-            "summary": "The Player is the interactive media experience itself: a focused presentation surface with controls for selecting media and managing how it behaves.",
-            "rationale": "The media experience is a distinct capability from the Viewer. Keep its interaction model and version history coherent rather than treating it as the system that opens portfolio work.",
-            "desiredOutcome": "A stable, configurable Player experience with clear idle, active, visibility, and media-selection states."
-          },
-          "preview": {
-            "url": "https://joeldom.github.io/redesign/sandbox/uxbg/v9/index-v9.4.html",
-            "title": "Player — UXBG v9.4",
-            "mode": "iframe"
-          }
-        },
-        {
-          "id": "viewer-work",
-          "title": "Viewer",
-          "type": "feature",
-          "priority": 1,
-          "stage": "planned",
-          "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces. It should present the right format—page, media, document, code, or a composed experience—without becoming the Player itself.",
-          "tags": [
-            "viewer",
-            "work",
-            "integration"
-          ],
-          "links": [
-            {
-              "label": "Viewer sandbox",
-              "url": "https://joeldom.github.io/redesign/sandbox/viewer/"
-            },
-            {
-              "label": "Sandbox viewer direction",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"
-            }
-          ],
-          "context": {
-            "summary": "The Viewer is the way into a Work item or a detailed experience around one item or a group it contains.",
-            "rationale": "Work and Sandbox need a consistent way to open content at different levels of depth while allowing each destination to declare its own presentation needs.",
-            "desiredOutcome": "A reusable Viewer that can open a complete Work item or a curated, deeper presentation of one item or a related group."
-          },
-          "preview": {
-            "url": "https://joeldom.github.io/redesign/sandbox/viewer/",
-            "title": "Viewer — Sandbox",
-            "mode": "iframe"
-          }
-        },
-        {
-          "id": "viewer-integration",
-          "title": "Connect Viewer to Work and Sandbox",
-          "type": "enhancement",
-          "priority": 2,
-          "stage": "planned",
-          "description": "Define how a work item or sandbox entry declares its viewer type and presentation mode. Keep the current Work gallery hand-authored until a deliberate data migration is justified.",
-          "tags": [
-            "metadata",
-            "integration"
-          ],
-          "links": [
-            {
-              "label": "ALL_WORK guidance",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
-            }
-          ]
-        }
-      ]
+    "meta": {
+        "schemaVersion": "1.0.0",
+        "title": "Issues & Work",
+        "label": "Initial working register · Dec 2026",
+        "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion."
     },
-    {
-      "id": "portfolio",
-      "title": "Portfolio & content",
-      "area": "Public-facing site",
-      "priority": 2,
-      "description": "Bring the main portfolio and its content destinations into a more complete, maintainable state.",
-      "items": [
-        {
-          "id": "resume-updates",
-          "title": "Resume updates",
-          "type": "enhancement",
-          "priority": 1,
-          "stage": "active",
-          "description": "Continue refining the current object-driven resume content and reconcile the HTML experience with the printable/PDF versions. Preserve accurate titles and experience details.",
-          "tags": [
-            "resume",
-            "content"
-          ],
-          "links": [
-            {
-              "label": "Resume",
-              "url": "https://joeldom.github.io/resume/"
-            },
-            {
-              "label": "Resume repository",
-              "url": "https://github.com/joeldom/resume",
-              "external": true
-            }
-          ],
-          "context": {
-            "summary": "The current object-driven resume is the primary professional presentation and needs to stay accurate as the underlying content and layout evolve.",
-            "rationale": "Resume content, the live HTML experience, and printable/PDF output should tell the same story. The page is also a useful live example of the design and implementation work.",
-            "desiredOutcome": "A coherent, accurate resume experience with reconciled content, responsive presentation, and dependable print/PDF output."
-          },
-          "preview": {
-            "url": "https://joeldom.github.io/resume/",
-            "title": "Current Resume",
-            "mode": "iframe"
-          }
+    "workstreams": [{
+            "id": "player-viewer",
+            "title": "Player & Viewer",
+            "area": "Core experience",
+            "priority": 1,
+            "description": "Develop the media experience and the system for presenting work and experiments. Treat Player and Viewer as substantial parent workstreams; keep implementation tasks beneath them.",
+            "items": [{
+                    "id": "ux-player",
+                    "title": "Player",
+                    "type": "feature",
+                    "priority": 1,
+                    "stage": "active",
+                    "description": "Develop the Player experience: media selection, idle/active behavior, visibility and lock controls, and the next generative or night-vision direction. Reconcile the current version before promoting a snapshot.",
+                    "versions": [
+                        "v8",
+                        "v9",
+                        "v9.4"
+                    ],
+                    "tags": [
+                        "media",
+                        "interaction"
+                    ],
+                    "links": [{
+                            "label": "UXBG sandbox",
+                            "url": "https://joeldom.github.io/redesign/sandbox/uxbg/"
+                        },
+                        {
+                            "label": "v9.4 media selector",
+                            "url": "https://github.com/joeldom/redesign/tree/gh-pages/sandbox/uxbg/v9",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "The Player is the interactive media experience itself: a focused presentation surface with controls for selecting media and managing how it behaves.",
+                        "rationale": "The media experience is a distinct capability from the Viewer. Keep its interaction model and version history coherent rather than treating it as the system that opens portfolio work.",
+                        "desiredOutcome": "A stable, configurable Player experience with clear idle, active, visibility, and media-selection states."
+                    },
+                    "preview": {
+                        "url": "https://joeldom.github.io/redesign/sandbox/uxbg/v9/index-v9.4.html",
+                        "title": "Player — UXBG v9.4",
+                        "mode": "iframe"
+                    }
+                },
+                {
+                    "id": "viewer-work",
+                    "title": "Viewer",
+                    "type": "feature",
+                    "priority": 1,
+                    "stage": "planned",
+                    "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces. It should present the right format—page, media, document, code, or a composed experience—without becoming the Player itself.",
+                    "tags": [
+                        "viewer",
+                        "work",
+                        "integration"
+                    ],
+                    "links": [{
+                            "label": "Viewer sandbox",
+                            "url": "https://joeldom.github.io/redesign/sandbox/viewer/"
+                        },
+                        {
+                            "label": "Sandbox viewer direction",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"
+                        }
+                    ],
+                    "context": {
+                        "summary": "The Viewer is the way into a Work item or a detailed experience around one item or a group it contains.",
+                        "rationale": "Work and Sandbox need a consistent way to open content at different levels of depth while allowing each destination to declare its own presentation needs.",
+                        "desiredOutcome": "A reusable Viewer that can open a complete Work item or a curated, deeper presentation of one item or a related group."
+                    },
+                    "preview": {
+                        "url": "https://joeldom.github.io/redesign/sandbox/viewer/",
+                        "title": "Viewer — Sandbox",
+                        "mode": "iframe"
+                    }
+                },
+                {
+                    "id": "viewer-integration",
+                    "title": "Connect Viewer to Work and Sandbox",
+                    "type": "enhancement",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Define how a work item or sandbox entry declares its viewer type and presentation mode. Keep the current Work gallery hand-authored until a deliberate data migration is justified.",
+                    "tags": [
+                        "metadata",
+                        "integration"
+                    ],
+                    "links": [{
+                        "label": "ALL_WORK guidance",
+                        "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
+                    }]
+                }
+            ]
         },
         {
-          "id": "main-2027",
-          "title": "2027 main page rework",
-          "type": "feature",
-          "priority": 2,
-          "stage": "planned",
-          "description": "Rework the main landing page for the next cycle, including the movement-oriented section or sections and a clearer relationship between identity, work, and interaction.",
-          "tags": [
-            "2027",
-            "landing page",
-            "motion"
-          ],
-          "links": [
-            {
-              "label": "Current main page",
-              "url": "https://joeldom.github.io/redesign/"
-            }
-          ],
-          "context": {
-            "summary": "The main landing page is the primary entry point to the site and should establish a clear relationship between identity, selected work, and the interactive systems behind it.",
-            "rationale": "A rework should make the next cycle feel intentional without losing the strongest existing content or the paths visitors already use.",
-            "desiredOutcome": "A focused, movement-aware landing page that introduces the work clearly and provides useful routes into Work, Sandbox, and the broader site."
-          },
-          "preview": {
-            "url": "https://joeldom.github.io/redesign/",
-            "title": "Current Main Page",
-            "mode": "iframe"
-          }
+            "id": "portfolio",
+            "title": "Portfolio & content",
+            "area": "Public-facing site",
+            "priority": 2,
+            "description": "Bring the main portfolio and its content destinations into a more complete, maintainable state.",
+            "items": [{
+                    "id": "resume-updates",
+                    "title": "Resume updates",
+                    "type": "enhancement",
+                    "priority": 1,
+                    "stage": "active",
+                    "description": "Continue refining the current object-driven resume content and reconcile the HTML experience with the printable/PDF versions. Preserve accurate titles and experience details.",
+                    "tags": [
+                        "resume",
+                        "content"
+                    ],
+                    "links": [{
+                            "label": "Resume",
+                            "url": "https://joeldom.github.io/resume/"
+                        },
+                        {
+                            "label": "Resume repository",
+                            "url": "https://github.com/joeldom/resume",
+                            "external": true
+                        }
+                    ],
+                    "context": {
+                        "summary": "The current object-driven resume is the primary professional presentation and needs to stay accurate as the underlying content and layout evolve.",
+                        "rationale": "Resume content, the live HTML experience, and printable/PDF output should tell the same story. The page is also a useful live example of the design and implementation work.",
+                        "desiredOutcome": "A coherent, accurate resume experience with reconciled content, responsive presentation, and dependable print/PDF output."
+                    },
+                    "preview": {
+                        "url": "https://joeldom.github.io/resume/",
+                        "title": "Current Resume",
+                        "mode": "iframe"
+                    }
+                },
+                {
+                    "id": "main-2027",
+                    "title": "2027 main page rework",
+                    "type": "feature",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Rework the main landing page for the next cycle, including the movement-oriented section or sections and a clearer relationship between identity, work, and interaction.",
+                    "tags": [
+                        "2027",
+                        "landing page",
+                        "motion"
+                    ],
+                    "links": [{
+                        "label": "Current main page",
+                        "url": "https://joeldom.github.io/redesign/"
+                    }],
+                    "context": {
+                        "summary": "The main landing page is the primary entry point to the site and should establish a clear relationship between identity, selected work, and the interactive systems behind it.",
+                        "rationale": "A rework should make the next cycle feel intentional without losing the strongest existing content or the paths visitors already use.",
+                        "desiredOutcome": "A focused, movement-aware landing page that introduces the work clearly and provides useful routes into Work, Sandbox, and the broader site."
+                    },
+                    "preview": {
+                        "url": "https://joeldom.github.io/redesign/",
+                        "title": "Current Main Page",
+                        "mode": "iframe"
+                    }
+                },
+                {
+                    "id": "work-additions",
+                    "title": "Add and reconcile work in Work",
+                    "type": "enhancement",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Identify work that should be represented in the visual sampler, distinguish existing entries from proposed additions, and keep the catalog rules in ALL_WORK.md intact.",
+                    "tags": [
+                        "work",
+                        "portfolio",
+                        "catalog"
+                    ],
+                    "links": [{
+                            "label": "Work catalog",
+                            "url": "https://joeldom.github.io/redesign/all/"
+                        },
+                        {
+                            "label": "ALL_WORK.md",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
+                        }
+                    ]
+                },
+                {
+                    "id": "contact",
+                    "title": "Contact page functionality",
+                    "type": "enhancement",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Make the Contact page reliably usable and verify the actual submission or contact path, including responsive and failure states.",
+                    "tags": [
+                        "contact",
+                        "functionality"
+                    ],
+                    "links": [{
+                        "label": "Contact page",
+                        "url": "https://joeldom.github.io/redesign/contact/"
+                    }]
+                },
+                {
+                    "id": "writing-about",
+                    "title": "Writing / About format and features",
+                    "type": "enhancement",
+                    "priority": 3,
+                    "stage": "backlog",
+                    "description": "Refine the structure and presentation of Writing and About. Build on existing site patterns rather than treating either as a large standalone feature prematurely.",
+                    "tags": [
+                        "writing",
+                        "about",
+                        "content"
+                    ],
+                    "links": [{
+                            "label": "Writing sandbox",
+                            "url": "https://joeldom.github.io/redesign/sandbox/writing/"
+                        },
+                        {
+                            "label": "About",
+                            "url": "https://www.joeldombek.com/about/"
+                        }
+                    ]
+                }
+            ]
         },
         {
-          "id": "work-additions",
-          "title": "Add and reconcile work in Work",
-          "type": "enhancement",
-          "priority": 2,
-          "stage": "planned",
-          "description": "Identify work that should be represented in the visual sampler, distinguish existing entries from proposed additions, and keep the catalog rules in ALL_WORK.md intact.",
-          "tags": [
-            "work",
-            "portfolio",
-            "catalog"
-          ],
-          "links": [
-            {
-              "label": "Work catalog",
-              "url": "https://joeldom.github.io/redesign/all/"
-            },
-            {
-              "label": "ALL_WORK.md",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
-            }
-          ]
+            "id": "navigation-index",
+            "title": "Nav, Index & Sandbox",
+            "area": "Site infrastructure",
+            "priority": 2,
+            "description": "Maintain the shared Nav component and its navigation behavior, alongside the directories that make the site and its experiments navigable.",
+            "items": [{
+                    "id": "nav-reconcile",
+                    "title": "Nav — Stable / Discreet reconciliation",
+                    "type": "feature",
+                    "priority": 2,
+                    "stage": "active",
+                    "description": "Reconcile the Stable and Discreet versions of the shared Nav component—the top-of-site navigation and its compact mobile presentation—without losing working collapse behavior or useful content outside the collapsed area. Compare their navigation behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline.",
+                    "versions": [
+                        "Stable v1",
+                        "Discreet v1"
+                    ],
+                    "tags": [
+                        "Nav",
+                        "responsive",
+                        "integration"
+                    ],
+                    "links": [{
+                            "label": "Stable v1",
+                            "url": "https://joeldom.github.io/redesign/sandbox/nav/"
+                        },
+                        {
+                            "label": "Discreet v1",
+                            "url": "https://joeldom.github.io/redesign/sandbox/nav/v1/"
+                        }
+                    ]
+                },
+                {
+                    "id": "index-maintenance",
+                    "title": "Index maintenance and pruning",
+                    "type": "enhancement",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy. Keep the v3 snapshot available while identifying stale or duplicate destinations.",
+                    "versions": [
+                        "v3 → main"
+                    ],
+                    "tags": [
+                        "index",
+                        "data",
+                        "maintenance"
+                    ],
+                    "links": [{
+                            "label": "Current Index",
+                            "url": "https://joeldom.github.io/redesign/sandbox/index/"
+                        },
+                        {
+                            "label": "v3 snapshot",
+                            "url": "https://joeldom.github.io/redesign/sandbox/index/v3/"
+                        },
+                        {
+                            "label": "Index data",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/index/index.json",
+                            "external": true
+                        }
+                    ]
+                },
+                {
+                    "id": "sandbox-maintenance",
+                    "title": "Sandbox maintenance and pruning",
+                    "type": "enhancement",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Review the sandbox inventory, preserve useful version history, clarify support directories versus experiments, and prune or archive items only after their purpose is understood.",
+                    "tags": [
+                        "sandbox",
+                        "inventory",
+                        "versions"
+                    ],
+                    "links": [{
+                            "label": "Sandbox",
+                            "url": "https://joeldom.github.io/redesign/sandbox/"
+                        },
+                        {
+                            "label": "Sandbox README",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"
+                        }
+                    ]
+                },
+                {
+                    "id": "mobile-nav-theme",
+                    "title": "Mobile navigation needs dark-mode treatment",
+                    "type": "issue",
+                    "priority": 2,
+                    "stage": "planned",
+                    "severity": "S2 · High",
+                    "description": "The mobile navigation can present a white/light treatment where the dark-mode context needs a corresponding dark treatment. Verify the exact trigger, viewport, and user path before deciding whether the fix belongs in Nav, shared CSS, or theme logic.",
+                    "tags": [
+                        "mobile",
+                        "dark mode",
+                        "navigation",
+                        "visual defect"
+                    ],
+                    "links": [{
+                        "label": "Nav sandbox",
+                        "url": "https://joeldom.github.io/redesign/sandbox/nav/"
+                    }]
+                }
+            ]
         },
         {
-          "id": "contact",
-          "title": "Contact page functionality",
-          "type": "enhancement",
-          "priority": 2,
-          "stage": "planned",
-          "description": "Make the Contact page reliably usable and verify the actual submission or contact path, including responsive and failure states.",
-          "tags": [
-            "contact",
-            "functionality"
-          ],
-          "links": [
-            {
-              "label": "Contact page",
-              "url": "https://joeldom.github.io/redesign/contact/"
-            }
-          ]
-        },
-        {
-          "id": "writing-about",
-          "title": "Writing / About format and features",
-          "type": "enhancement",
-          "priority": 3,
-          "stage": "backlog",
-          "description": "Refine the structure and presentation of Writing and About. Build on existing site patterns rather than treating either as a large standalone feature prematurely.",
-          "tags": [
-            "writing",
-            "about",
-            "content"
-          ],
-          "links": [
-            {
-              "label": "Writing sandbox",
-              "url": "https://joeldom.github.io/redesign/sandbox/writing/"
-            },
-            {
-              "label": "About",
-              "url": "https://www.joeldombek.com/about/"
-            }
-          ]
+            "id": "design-system-assets",
+            "title": "Design system & asset audit",
+            "area": "Shared foundations",
+            "priority": 3,
+            "description": "Reduce drift across shared styling and understand the assets that the live site actually depends on.",
+            "items": [{
+                    "id": "style-reconciliation",
+                    "title": "Reconcile Style-guide, Coma, Tao and Theme styles",
+                    "type": "enhancement",
+                    "priority": 3,
+                    "stage": "planned",
+                    "description": "Map the responsibilities and overlap between the Beyond Style-guide, Coma.css, Tao.css, and Theme.css. Reuse existing tokens and components; avoid a broad rewrite until dependencies are clear.",
+                    "tags": [
+                        "css",
+                        "design system",
+                        "tokens"
+                    ],
+                    "links": [{
+                            "label": "Beyond Style-guide",
+                            "url": "https://joeldom.github.io/style-guide/"
+                        },
+                        {
+                            "label": "Coma.css",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/greybox/css/coma.css"
+                        },
+                        {
+                            "label": "Tao.css",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/css/tao.css"
+                        },
+                        {
+                            "label": "Theme.css",
+                            "url": "https://github.com/joeldom/style-guide/blob/master/css/theme.css",
+                            "external": true
+                        }
+                    ]
+                },
+                {
+                    "id": "asset-cycle-count",
+                    "title": "Asset cycle-count and usage audit",
+                    "type": "feature",
+                    "priority": 3,
+                    "stage": "planned",
+                    "description": "Identify which site assets are actually in use, then classify them so maintenance and future migration decisions are grounded in the live site.",
+                    "tags": [
+                        "assets",
+                        "audit",
+                        "architecture"
+                    ],
+                    "details": [
+                        "Libraries and dependencies",
+                        "Content and data",
+                        "Functional UX / UI",
+                        "Project imagery",
+                        "Conceptual material such as writing",
+                        "Future-state material / possible content",
+                        "/r/ random mood and vibe content"
+                    ]
+                },
+                {
+                    "id": "quotes-index",
+                    "title": "Quotes on the Index",
+                    "type": "concept",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Explore whether a curated quote state belongs on the main Index and how it can coexist with the current directory introduction without replacing useful orientation content.",
+                    "tags": [
+                        "quotes",
+                        "index",
+                        "content"
+                    ],
+                    "links": [{
+                        "label": "Quotes page",
+                        "url": "https://joeldom.github.io/redesign/quotes/"
+                    }]
+                },
+                {
+                    "id": "kronos-calendar",
+                    "title": "Kronos / calendar direction",
+                    "type": "experiment",
+                    "priority": 4,
+                    "stage": "backlog",
+                    "description": "Keep the existing Kronos and calendar experiments available as tangible explorations. Revisit only when there is a specific interaction or utility to develop.",
+                    "tags": [
+                        "kronos",
+                        "calendar",
+                        "prototype"
+                    ],
+                    "links": [{
+                            "label": "Kronos",
+                            "url": "https://joeldom.github.io/redesign/sandbox/kronos/"
+                        },
+                        {
+                            "label": "Calendar",
+                            "url": "https://joeldom.github.io/redesign/sandbox/cal/"
+                        }
+                    ]
+                },
+                {
+                    "id": "kumo-chi-theme",
+                    "title": "KUMO-CHI theme propagation",
+                    "type": "enhancement",
+                    "priority": 3,
+                    "stage": "planned",
+                    "description": "Develop the KUMO-CHI visual language into a reusable theme treatment as it begins appearing across site interfaces. Preserve the established deep-blue, dark-olive, and white-panel/nav character; make the treatment consistent with the shared theme system rather than creating a disconnected second theme engine. The Nav page is the current working example. A dedicated showcase page can follow once the style has propagated further.",
+                    "tags": [
+                        "KUMO-CHI",
+                        "theme",
+                        "design system",
+                        "visual language"
+                    ],
+                    "links": [{
+                        "label": "Current Nav example",
+                        "url": "https://joeldom.github.io/redesign/sandbox/nav/"
+                    }]
+                }
+            ]
         }
-      ]
-    },
-    {
-      "id": "navigation-index",
-      "title": "Nav, Index & Sandbox",
-      "area": "Site infrastructure",
-      "priority": 2,
-      "description": "Maintain the shared Nav component and its navigation behavior, alongside the directories that make the site and its experiments navigable.",
-      "items": [
-        {
-          "id": "nav-reconcile",
-          "title": "Nav — Stable / Discreet reconciliation",
-          "type": "feature",
-          "priority": 2,
-          "stage": "active",
-          "description": "Reconcile the Stable and Discreet versions of the shared Nav component—the top-of-site navigation and its compact mobile presentation—without losing working collapse behavior or useful content outside the collapsed area. Compare their navigation behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline.",
-          "versions": [
-            "Stable v1",
-            "Discreet v1"
-          ],
-          "tags": [
-            "Nav",
-            "responsive",
-            "integration"
-          ],
-          "links": [
-            {
-              "label": "Stable v1",
-              "url": "https://joeldom.github.io/redesign/sandbox/nav/"
-            },
-            {
-              "label": "Discreet v1",
-              "url": "https://joeldom.github.io/redesign/sandbox/nav/v1/"
-            }
-          ]
-        },
-        {
-          "id": "index-maintenance",
-          "title": "Index maintenance and pruning",
-          "type": "enhancement",
-          "priority": 2,
-          "stage": "planned",
-          "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy. Keep the v3 snapshot available while identifying stale or duplicate destinations.",
-          "versions": [
-            "v3 → main"
-          ],
-          "tags": [
-            "index",
-            "data",
-            "maintenance"
-          ],
-          "links": [
-            {
-              "label": "Current Index",
-              "url": "https://joeldom.github.io/redesign/sandbox/index/"
-            },
-            {
-              "label": "v3 snapshot",
-              "url": "https://joeldom.github.io/redesign/sandbox/index/v3/"
-            },
-            {
-              "label": "Index data",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/index/index.json",
-              "external": true
-            }
-          ]
-        },
-        {
-          "id": "sandbox-maintenance",
-          "title": "Sandbox maintenance and pruning",
-          "type": "enhancement",
-          "priority": 2,
-          "stage": "planned",
-          "description": "Review the sandbox inventory, preserve useful version history, clarify support directories versus experiments, and prune or archive items only after their purpose is understood.",
-          "tags": [
-            "sandbox",
-            "inventory",
-            "versions"
-          ],
-          "links": [
-            {
-              "label": "Sandbox",
-              "url": "https://joeldom.github.io/redesign/sandbox/"
-            },
-            {
-              "label": "Sandbox README",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"
-            }
-          ]
-        },
-        {
-          "id": "mobile-nav-theme",
-          "title": "Mobile navigation needs dark-mode treatment",
-          "type": "issue",
-          "priority": 2,
-          "stage": "planned",
-          "severity": "S2 · High",
-          "description": "The mobile navigation can present a white/light treatment where the dark-mode context needs a corresponding dark treatment. Verify the exact trigger, viewport, and user path before deciding whether the fix belongs in Nav, shared CSS, or theme logic.",
-          "tags": [
-            "mobile",
-            "dark mode",
-            "navigation",
-            "visual defect"
-          ],
-          "links": [
-            {
-              "label": "Nav sandbox",
-              "url": "https://joeldom.github.io/redesign/sandbox/nav/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "design-system-assets",
-      "title": "Design system & asset audit",
-      "area": "Shared foundations",
-      "priority": 3,
-      "description": "Reduce drift across shared styling and understand the assets that the live site actually depends on.",
-      "items": [
-        {
-          "id": "style-reconciliation",
-          "title": "Reconcile Style-guide, Coma, Tao and Theme styles",
-          "type": "enhancement",
-          "priority": 3,
-          "stage": "planned",
-          "description": "Map the responsibilities and overlap between the Beyond Style-guide, Coma.css, Tao.css, and Theme.css. Reuse existing tokens and components; avoid a broad rewrite until dependencies are clear.",
-          "tags": [
-            "css",
-            "design system",
-            "tokens"
-          ],
-          "links": [
-            {
-              "label": "Beyond Style-guide",
-              "url": "https://joeldom.github.io/style-guide/"
-            },
-            {
-              "label": "Coma.css",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/greybox/css/coma.css"
-            },
-            {
-              "label": "Tao.css",
-              "url": "https://github.com/joeldom/redesign/blob/gh-pages/css/tao.css"
-            },
-            {
-              "label": "Theme.css",
-              "url": "https://github.com/joeldom/style-guide/blob/master/css/theme.css",
-              "external": true
-            }
-          ]
-        },
-        {
-          "id": "asset-cycle-count",
-          "title": "Asset cycle-count and usage audit",
-          "type": "feature",
-          "priority": 3,
-          "stage": "planned",
-          "description": "Identify which site assets are actually in use, then classify them so maintenance and future migration decisions are grounded in the live site.",
-          "tags": [
-            "assets",
-            "audit",
-            "architecture"
-          ],
-          "details": [
-            "Libraries and dependencies",
-            "Content and data",
-            "Functional UX / UI",
-            "Project imagery",
-            "Conceptual material such as writing",
-            "Future-state material / possible content",
-            "/r/ random mood and vibe content"
-          ]
-        },
-        {
-          "id": "quotes-index",
-          "title": "Quotes on the Index",
-          "type": "concept",
-          "priority": 4,
-          "stage": "backlog",
-          "description": "Explore whether a curated quote state belongs on the main Index and how it can coexist with the current directory introduction without replacing useful orientation content.",
-          "tags": [
-            "quotes",
-            "index",
-            "content"
-          ],
-          "links": [
-            {
-              "label": "Quotes page",
-              "url": "https://joeldom.github.io/redesign/quotes/"
-            }
-          ]
-        },
-        {
-          "id": "kronos-calendar",
-          "title": "Kronos / calendar direction",
-          "type": "experiment",
-          "priority": 4,
-          "stage": "backlog",
-          "description": "Keep the existing Kronos and calendar experiments available as tangible explorations. Revisit only when there is a specific interaction or utility to develop.",
-          "tags": [
-            "kronos",
-            "calendar",
-            "prototype"
-          ],
-          "links": [
-            {
-              "label": "Kronos",
-              "url": "https://joeldom.github.io/redesign/sandbox/kronos/"
-            },
-            {
-              "label": "Calendar",
-              "url": "https://joeldom.github.io/redesign/sandbox/cal/"
-            }
-          ]
-        },
-        {
-          "id": "kumo-chi-theme",
-          "title": "KUMO CHI theme propagation",
-          "type": "enhancement",
-          "priority": 3,
-          "stage": "planned",
-          "description": "Develop the KUMO CHI visual language into a reusable theme treatment as it begins appearing across site interfaces. Preserve the established deep-blue, dark-olive, and white-panel/nav character; make the treatment consistent with the shared theme system rather than creating a disconnected second theme engine. The Nav page is the current working example. A dedicated showcase page can follow once the style has propagated further.",
-          "tags": [
-            "KUMO CHI",
-            "theme",
-            "design system",
-            "visual language"
-          ],
-          "links": [
-            {
-              "label": "Current Nav example",
-              "url": "https://joeldom.github.io/redesign/sandbox/nav/"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+    ]
 }
