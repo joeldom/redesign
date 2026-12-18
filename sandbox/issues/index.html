@@ -358,6 +358,27 @@ Status: Agent complete · Human review pending</code></pre>
             <p class="architecture-footnote">Profile links help establish a reply path; they do not authenticate ownership. OAuth / provider pop-ups are a later, optional layer—not a requirement for this first intake.</p>
 
             <form class="issue-intake-form" id="issue-intake-form" novalidate>
+                <section class="identity-options" aria-labelledby="identity-options-title">
+                    <div class="identity-options-heading">
+                        <div>
+                            <p class="eyebrow">Optional / Identity &amp; contact</p>
+                            <h3 id="identity-options-title">Sign in or connect a profile</h3>
+                        </div>
+                        <span class="identity-status">Provider connections planned</span>
+                    </div>
+                    <p class="identity-options-copy">Choose a provider to identify a profile with your submission. Sign-in is optional; you can still provide contact details below. These options are a visual prototype and do not authenticate or share account data yet.</p>
+                    <div class="identity-provider-grid" aria-label="Planned sign-in and contact providers">
+                        <div class="identity-provider"><span class="provider-mark provider-google" aria-hidden="true">G</span><span><strong>Google</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-linkedin" aria-hidden="true">in</span><span><strong>LinkedIn</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-facebook" aria-hidden="true">f</span><span><strong>Facebook</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-apple" aria-hidden="true">●</span><span><strong>Apple</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-microsoft" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>Microsoft</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-twitch" aria-hidden="true">T</span><span><strong>Twitch</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-spotify" aria-hidden="true">≋</span><span><strong>Spotify</strong><small>Sign-in · planned</small></span></div>
+                        <div class="identity-provider"><span class="provider-mark provider-whatsapp" aria-hidden="true">◔</span><span><strong>WhatsApp</strong><small>Contact · planned</small></span></div>
+                    </div>
+                    <p class="identity-options-note">WhatsApp is listed as a contact channel, not an account sign-in provider. No passwords, access tokens, or provider credentials should ever be collected in this form.</p>
+                </section>
                 <div class="intake-form-heading">
                     <div>
                         <p class="eyebrow">Submission details</p>
