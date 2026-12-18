@@ -106,6 +106,7 @@
             github: "GitHub profile",
             discord: "Discord username",
             linkedin: "LinkedIn profile",
+            whatsapp: "WhatsApp number",
             email: "email address",
             phone: "phone number"
         };
