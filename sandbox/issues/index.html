@@ -374,13 +374,20 @@ Status: Agent complete · Human review pending</code></pre>
                 </div>
 
                 <fieldset class="contact-choice">
-                    <span>How would you prefer to be contacted? <b>*</b></span>
-                    <p>Choose platform and profile or DM contact. You can pick multiple.</p>
+                    <span>How would you prefer to be contacted or identified? <b>*</b></span>
+                    <p>Choose one or more contact channels or profile providers. GitHub and Discord remain available; account sign-in integrations are planned.</p>
                     <div class="contact-choice-grid">
                         <label><input type="checkbox" name="contactMethod" value="x"><span><strong>X / Twitter</strong><small>Profile</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Profile</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="discord"><span><strong>Discord</strong><small>Username</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="facebook"><span><strong>Facebook</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="apple"><span><strong>Apple</strong><small>Sign-in</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="microsoft"><span><strong>Microsoft</strong><small>Sign-in</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="google"><span><strong>Google</strong><small>Sign-in</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="twitch"><span><strong>Twitch</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="spotify"><span><strong>Spotify</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="whatsapp"><span><strong>WhatsApp</strong><small>Phone / DM</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="email"><span><strong>Email</strong><small>Address</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>Number</small></span></label>
                     </div>
@@ -388,6 +395,10 @@ Status: Agent complete · Human review pending</code></pre>
                         <label class="intake-field" data-contact-panel="x" hidden><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
                         <label class="intake-field" data-contact-panel="github" hidden><span>GitHub profile</span><input name="githubProfile" data-contact-field="github" type="url" placeholder="https://github.com/username"></label>
                         <label class="intake-field" data-contact-panel="linkedin" hidden><span>LinkedIn profile</span><input name="linkedinProfile" data-contact-field="linkedin" type="url" placeholder="https://linkedin.com/in/username"></label>
+                        <label class="intake-field" data-contact-panel="facebook" hidden><span>Facebook profile</span><input name="facebookProfile" data-contact-field="facebook" type="url" placeholder="https://facebook.com/username"></label>
+                        <label class="intake-field" data-contact-panel="twitch" hidden><span>Twitch profile</span><input name="twitchProfile" data-contact-field="twitch" type="url" placeholder="https://twitch.tv/username"></label>
+                        <label class="intake-field" data-contact-panel="spotify" hidden><span>Spotify profile</span><input name="spotifyProfile" data-contact-field="spotify" type="url" placeholder="https://open.spotify.com/user/username"></label>
+                        <label class="intake-field" data-contact-panel="whatsapp" hidden><span>WhatsApp number</span><input name="whatsappNumber" data-contact-field="whatsapp" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
                         <label class="intake-field" data-contact-panel="email" hidden><span>Email address</span><input name="email" data-contact-field="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
                         <label class="intake-field" data-contact-panel="phone" hidden><span>Phone number</span><input name="phone" data-contact-field="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
                         <label class="intake-field" data-contact-panel="discord" hidden><span>Discord username</span><input name="discordUsername" data-contact-field="discord" type="text" maxlength="64" autocomplete="off" placeholder="#user_name01"></label>
