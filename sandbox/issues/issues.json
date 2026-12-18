@@ -517,7 +517,7 @@
                     "type": "concept",
                     "priority": 4,
                     "stage": "backlog",
-                    "description": "Explore a playful link portal centered on a recognizable Resident Evil 1–inspired door interaction. Activating the door selects a destination at random from a curated link collection. Keep a conventional browse/inspect path so randomness never becomes the only way to navigate; make the interaction keyboard- and assistive-technology-accessible. Confirm appropriate sprite assets and usage before implementation.",
+                    "description": "Explore a playful discovery portal centered on a recognizable Resident Evil 1–inspired door interaction. Activating the door selects a destination at random from a curated collection of site destinations—projects, experiments, collections, or other useful pages. The door is the memorable entry point, not a replacement for navigation: visitors should also be able to inspect or browse the available destinations and optionally choose a destination deliberately. The experience should make wandering through the portfolio feel intentional and surprising without hiding where a link leads. Confirm appropriate sprite/art assets and usage before implementation.",
                     "tags": [
                         "navigation",
                         "discovery",
@@ -532,10 +532,11 @@
                         }
                     ],
                     "context": {
-                        "summary": "A memorable alternative entry point for discovering useful destinations across the site.",
-                        "rationale": "The interaction should add delight to navigation without obscuring destination choices or reducing accessibility.",
-                        "desiredOutcome": "A curated, accessible link portal with a door-led random destination interaction and a conventional directory fallback."
-                    }
+                        "summary": "A memorable alternative entry point for discovering destinations across the site, using a door as the interaction metaphor.",
+                        "rationale": "The door turns browsing into a small moment of exploration. Random routing can surface work visitors might otherwise miss, while a visible browse/inspect path preserves orientation, choice, and accessibility.",
+                        "desiredOutcome": "A curated, accessible discovery portal where opening the door leads to a randomly selected destination, with optional curated routes and a conventional directory or destination list as a fallback."
+                    },
+                    "conceptPrompt": "Create a standalone visual concept mockup for a portfolio navigation feature called “The Door” or “Door Index.” The central visual is a dramatic, atmospheric, classic survival-horror-game-inspired wooden door, slightly open with warm light spilling through, evoking the memorable door-transition feeling of Resident Evil 1 without copying a specific game screenshot or logo. The interface explains that opening the door takes the visitor to a randomly selected destination across a personal portfolio: a project, experiment, collection, or surprise page. Include a clear primary “Open the Door” action and a secondary way to browse or inspect the curated destinations before choosing. Dark, cinematic environment, restrained orange/amber light, polished web UI, accessible readable controls. One polished UI concept image, no implementation code."
                 },
                 {
                     "id": "influence-library",
@@ -543,7 +544,7 @@
                     "type": "concept",
                     "priority": 4,
                     "stage": "backlog",
-                    "description": "Explore a dense, Steam-library-inspired collection of design influences, references, and inspirations. Use compact, recognizable tiles, defined categories, and filters that update the visible collection. Consider restrained white/black reveal transitions on initial load and filter changes; keep motion fast, accessible, and disabled or reduced when requested by the user's motion preferences.",
+                    "description": "Explore a dense, Steam-library-inspired collection of creative influences, references, and inspirations. This is intended as a browsable archive of the things that inform the work—not just a gallery of finished projects. Potential entries include games, films, artists, designers, studios, architecture, interfaces, technology, visual movements, music, and other references. Use compact, recognizable image tiles, useful categories and tags, search, and filters that update the visible collection. A later evolution could reveal relationships between references and projects or styles, but begin with a clear, browsable library. Consider restrained white/black reveal transitions on initial load and filter changes; keep motion fast, accessible, and reduced when requested by motion preferences.",
                     "tags": [
                         "references",
                         "influences",
@@ -558,10 +559,11 @@
                         }
                     ],
                     "context": {
-                        "summary": "A browsable visual archive for the references and influences informing the work.",
-                        "rationale": "A unified, filterable library makes the source material easier to explore than scattered links or isolated moodboards.",
-                        "desiredOutcome": "A compact, categorized reference library with useful visual recognition, responsive filtering, and restrained accessible transitions."
-                    }
+                        "summary": "A visual reference library and inspiration archive for the creative works, media, people, styles, and ideas that inform your projects.",
+                        "rationale": "References currently risk living as scattered links, saved images, or disconnected moodboards. A unified library makes them easier to revisit, categorize, compare, and connect to the work they influence. The Steam-library inspiration is primarily about the compact, image-led, filterable browsing experience.",
+                        "desiredOutcome": "A dense but legible visual library with recognizable tiles, search, category/tag filters, and detail views. Over time, entries may connect to related projects, design masks, and other references, revealing relationships without making a complex graph mandatory for the first version."
+                    },
+                    "conceptPrompt": "Create a standalone visual concept mockup for a portfolio feature called “Influence Library” or “Inspiration Matrix.” Show a dense, image-led collection inspired by the browsing layout and compact visual organization of a Steam game library, but used to catalog creative influences rather than games alone. Include recognizable visual tiles for varied reference types such as games, films, art, architecture, design, technology, artists, studios, and visual movements. Add a clear category/filter bar, search, compact labels or tags, and a selected reference detail panel. Hint at connections between selected influences and related projects or design styles, but keep the main experience a practical browsable library rather than an abstract node graph. Refined dark interface, strong imagery, orderly grid, subtle blue/purple accents, polished portfolio UI. One polished UI concept image, no implementation code."
                 },
                 {
                     "id": "masks-ethos-grid",
@@ -569,7 +571,7 @@
                     "type": "concept",
                     "priority": 4,
                     "stage": "backlog",
-                    "description": "Explore a collection of 20 masks arranged as a 5 × 4 desktop grid. Each mask should represent a distinct design ethos, visual mode, or sensibility—not simply a color palette. Selecting a mask may reveal its explanation and examples of where that ethos appears in the work. Define the 20 identities and decide whether they function as archetypes, selectable modes, or descriptive labels before prototyping.",
+                    "description": "Explore a collection of 20 masks arranged as a 5 × 4 desktop grid. Each mask represents a distinct design ethos, aesthetic sensibility, or creative mode—not merely a color palette. The collection reflects the different visual languages you move between across projects: for example, cyberpunk, minimal, retro, technical, expressive, editorial, or other modes that emerge from the work. Selecting a mask could reveal its defining principles, visual traits, and examples of projects where that mode appears. A later stage can determine whether masks are descriptive archetypes, selectable site-wide themes, project-level labels, or a combination; avoid assuming every mask must globally reskin the site.",
                     "tags": [
                         "design ethos",
                         "identity",
@@ -584,10 +586,11 @@
                         }
                     ],
                     "context": {
-                        "summary": "A visual self-portrait of the design approaches and sensibilities behind the work.",
-                        "rationale": "The collection gives recurring design instincts a recognizable form and connects abstract ethos to tangible examples.",
-                        "desiredOutcome": "Twenty distinct, cohesive identities with concise explanations and relevant examples, presented in a responsive grid."
-                    }
+                        "summary": "A visual self-portrait of the design approaches and sensibilities behind the work: a 20-part collection presented as a 5 × 4 grid.",
+                        "rationale": "Your projects move between distinct design languages and aesthetic modes. Giving those recurring approaches a recognizable identity makes the creative range legible, while connecting each mask to principles and real project examples keeps the idea from becoming a superficial palette picker.",
+                        "desiredOutcome": "Twenty distinct, cohesive design identities, each with a name, concise ethos, visual characteristics, and relevant project examples. The collection should work as an exploratory index first; selectable theme behavior can be evaluated separately."
+                    },
+                    "conceptPrompt": "Create a standalone visual concept mockup for a portfolio feature called “Masks”: a 5 × 4 grid of 20 distinct visual masks or identity tiles, each representing a different design ethos or aesthetic mode rather than only a color scheme. Show a few examples such as cyberpunk, minimal, retro, technical/interface-driven, editorial, expressive, and architectural, while making the full collection feel varied and cohesive. Use a refined dark portfolio interface, clear labels, strong visual differentiation, and a selected-mask detail area that briefly communicates its ethos and links it to example projects. The image should communicate an exploratory design-identity index, not a generic theme toggle. One polished UI concept image, no implementation code."
                 }
             ]
         },
