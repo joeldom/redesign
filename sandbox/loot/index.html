@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE2 Loot Filter Theme Editor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Cinzel closely resembles Path of Exile's iconic Fontin SmallCaps item label font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0c0f;
+      --bg-panel: #13151a;
+      --bg-card: #181a20;
+      --border-subtle: #2a2d36;
+      --border-gold: #8c6f3e;
+      --gold: #c8aa6e;
+      --gold-bright: #e6cb8e;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #e2e4e9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Authentic PoE ground-loot font stack */
+    .poe-font {
+      font-family: 'Fontin SmallCaps', 'Fontin', 'Cinzel', 'Trajan Pro', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0e11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f333d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4b5060;
+    }
+
+    /* Ground-loot preview backdrop mimicking dark Wraeclast stone */
+    .loot-stage {
+      background:
+        radial-gradient(ellipse at center, rgba(35, 32, 28, 0.85) 0%, rgba(12, 13, 16, 0.96) 100%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+    }
+
+    /* Subtle styling for color pickers */
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      border: 1px solid #3c404d;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 4px;
+    }
+
+    /* Custom range sliders */
+    input[type="range"] {
+      accent-color: var(--gold);
+    }
+
+    /* Beam glow indicator */
+    .beam-dot {
+      box-shadow: 0 0 8px currentColor, 0 0 14px currentColor;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Toolbar -->
+  <header class="sticky top-0 z-40 border-b border-[#2a2d36] bg-[#0e1014]/95 backdrop-blur-md shadow-xl">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center justify-between lg:justify-start gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#c8aa6e] to-[#6b5328] flex items-center justify-center shadow-lg border border-[#e6cb8e]/40">
+            <svg class="w-5 h-5 text-[#0b0c0f]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.3L18 8v8l-6 3.7L6 16V8l6-3.7zM12 7l-4 5 4 5 4-5-4-5z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="poe-font text-base sm:text-lg font-bold text-[#e6cb8e] leading-tight">
+              PoE2 Filter Theme Editor
+            </h1>
+            <p class="text-[11px] text-zinc-400">
+              <span id="block-stats">Loading rules...</span> &bull; Lossless <code class="text-[#c8aa6e]">.filter</code> Editor
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Pills -->
+      <div class="flex-1 flex flex-wrap sm:flex-nowrap items-center gap-2">
+        <div class="relative flex-1 min-w-[180px]">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search item, class, comment..."
+            class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[#161920] border border-[#2a2d36] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#c8aa6e] transition"
+          />
+        </div>
+
+        <div class="flex items-center rounded-lg bg-[#161920] border border-[#2a2d36] p-0.5 text-xs font-medium">
+          <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-md bg-[#c8aa6e] text-[#0b0c0f] transition">All</button>
+          <button data-filter="Show" class="filter-pill px-3 py-1.5 rounded-md text-zinc-300 hover:text-white transition">Show</button>
+          <button data-filter="Hide" class="filter-pill px-3 py-1.5 rounded-md text-zinc-300 hover:text-white transition">Hide</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="cursor-pointer px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#2f333e] text-zinc-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#c8aa6e]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4"/>
+          </svg>
+          Upload .filter
+          <input id="file-upload" type="file" accept=".filter,.txt" class="hidden" />
+        </label>
+
+        <button id="btn-reset" class="px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#2f333e] text-zinc-300 transition">
+          Reset
+        </button>
+
+        <button id="btn-copy" class="px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#8c6f3e]/60 text-[#e6cb8e] transition">
+          Copy Output
+        </button>
+
+        <button id="btn-output" class="px-4 py-2 rounded-lg text-xs font-bold tracking-wide bg-gradient-to-b from-[#d8ba7c] to-[#a98344] hover:from-[#e6cb8e] hover:to-[#b89150] text-[#0b0c0f] shadow-lg shadow-[#c8aa6e]/15 border border-[#f0d8a0]/50 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          OUTPUT
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5">
+    <div id="rules-container" class="flex flex-col gap-4"></div>
+    <div id="empty-state" class="hidden text-center py-20 text-zinc-500">
+      <p class="poe-font text-lg text-zinc-400">No filter rules match your search.</p>
+      <p class="text-xs mt-1">Try clearing the search bar or switching the Show/Hide filter.</p>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-[#181b22] border border-[#c8aa6e]/70 text-[#e6cb8e] text-xs font-medium px-4 py-2.5 rounded-lg shadow-2xl">
+    Ready
+  </div>
+
+  <!-- Pre-loaded User PoE2 Filter Data (stored raw to preserve exact formatting) -->
+  <script id="default-filter-data" type="text/plain">### ====================
+### auth: hidden_method
+### version: 2.7.10:34
+### description: clean & juicy
+### ====================
+
+### ====================
+### CURRENTLY HUNTING:
+### 09.07.2025
+### ====================
+
+Show # Lineage
+    BaseType "Lineage"
+    ## ItemLevel >= 18
+    SetFontSize 42
+    SetTextColor 255 100 50
+    SetBorderColor 255 0 0
+    SetBackgroundColor 60 20 40
+    PlayAlertSound 2 300
+    PlayEffect Red
+
+Show
+	Class == "Support Gems"
+	BaseType == "Ahn's Citadel" "Ailith's Chimes" "Amanamu's Tithe" "Arakaali's Lust" "Arbiter's Ignition" "Arbiter's Reach" "Arjun's Medal" "Atalui's Bloodletting" "Atziri's Allure" "Atziri's Communion" "Atziri's Impatience" "Bhatair's Vengeance" "Breachlord's Amalgam" "Breachlord's Rift" "Brutus' Brain" "Catha's Brilliance" "Cirel's Cultivation" "Daresso's Passion" "Dialla's Desire" "Doedre's Undoing" "Dominus' Grasp" "Einhar's Beastrite" "Eonyr's Thunder" "Esh's Prowess" "Esh's Radiance" "Garukhan's Resolve" "Hayoxi's Fulmination" "Helbrym's Hide" "Her Declaration" "Ixchel's Torment" "Kalisa's Crescendo" "Kaom's Madness" "Khatal's Rejuvenation" "Kulemak's Dominion" "Kurgal's Leash" "Medved's Felling" "Morgana's Tempest" "Mórrigan's Insight" "Oisín's Oath" "Olroth's Conviction" "Olroth's Hubris" "Paquate's Pact" "Prototype Seventeen" "Rakiata's Flow" "Ratha's Assault" "Rigwald's Ferocity" "Romira's Requital" "Seraph's Heart" "Sione's Temper" "Styrn's Anthem" "Styrn's Ferocity" "Styrn's Mountain" "Tacati's Ire" "Tangmazu's Thurible" "Tasalio's Rhythm" "Tawhoa's Tending" "Tecrod's Revenge" "Trickster's Shard" "Tul's Avalanche" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Constellation" "Uhtred's Exodus" "Uhtred's Omen" "Uhtred's Rite" "Uruk's Smelting" "Uul-Netol's Embrace" "Varashta's Blessing" "Vilenta's Propulsion" "Vorana's Siege" "Vruun's Aftermath" "Vruun's Inevitability" "Xibaqua's Rending" "Xoph's Pyre" "Zarokh's Refrain" "Zarokh's Revolt" "Zerphi's Infamy"
+	SetFontSize 45
+	SetTextColor 255 50 50 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 20 0 0 230
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show
+	BaseType == "Romira's Requital" "Vaal Armourer's Infuser"
+	SetFontSize 45
+	SetTextColor 255 50 50 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 20 0 0 230
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Heavy Belt
+	BaseType == "Heavy Belt"
+	SetFontSize 38
+	SetTextColor 188 230 111 255
+	SetBorderColor 188 99 99
+	SetBackgroundColor 0 0 0 255
+	PlayEffect Orange
+	MinimapIcon 0 Blue Pentagon
+	PlayAlertSound 15 150
+
+### ====================
+### END HUNTING SECTION
+### ====================
+
+Show # Rare Rings
+    Class "Rings"
+    Rarity Rare
+    SetFontSize 32
+    SetTextColor 255 255 119
+    SetBorderColor 255 222 119
+    SetBackgroundColor 0 0 0
+    PlayAlertSound 3 300
+    ## PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+
+Show # Rare Amulets
+    Class "Amulet"
+    Rarity Rare
+    SetFontSize 36
+    SetTextColor 255 255 119
+    SetBorderColor 255 255 119
+    SetBackgroundColor 0 0 0
+    PlayAlertSound 3 300
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+
+#######################################################
+##### Skill Gems
+#######################################################
+
+## Item Class: Support Gems
+## Rarity: Gem
+## Sione's Temper
+## --------
+## Support, Lineage, Spell, Projectile
+## Category: Additional Projectiles
+## --------
+## Requires: Level 65
+## Support Requirements: +5 Int
+## --------
+## Supports Projectile Spells. Supported Spells have an increasingly higher chance to fire many additional Projectiles in a circle, resetting when they do.
+## --------
+## Gain 1 Wildshard on casting Supported Spells
+## Supported Skills have a 20% chance to fire 8 additional Projectiles in a circle per Wildshard
+## All Wildshards are lost when Supported Skills fire Projectiles in a circle
+## --------
+## She holds in her hand a shattered crystal, a vision of her desire: to
+## see her sister's silver palace obliterated, to see it cast across the
+## heavens. One cross word, and the sky will rain down her fury.
+## --------
+## Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.
+##
+
+#######################################################
+##### SKILL GEMS - FIXED & HIGH PRIORITY
+#######################################################
+
+# 1. Highest Priority - Everything you care about
+Show # High Level + Special Gems (Lvl 19+)
+    BaseType "Skill Gem" "Support Gem" "Lineage" "Kalguuran"
+    ItemLevel >= 18
+    SetFontSize 42
+    SetTextColor 255 100 50
+    SetBorderColor 255 0 0
+    SetBackgroundColor 60 20 40
+    PlayAlertSound 2 300
+    PlayEffect Red
+
+Show # Lineage
+    BaseType "Lineage"
+    ## ItemLevel >= 18
+    SetFontSize 42
+    SetTextColor 255 100 50
+    SetBorderColor 255 0 0
+    SetBackgroundColor 60 20 40
+    PlayAlertSound 2 300
+    PlayEffect Red
+
+# 2. Uncut Gems
+Show # Uncut Gems
+    BaseType "Uncut Skill Gem" "Uncut Support Gem" "Uncut Spirit Gem"
+    GemLevel >= 19
+    SetFontSize 38
+    SetTextColor 0 255 200
+    SetBorderColor 0 255 255
+    SetBackgroundColor 0 40 40
+    PlayAlertSound 2 300
+    PlayEffect Cyan
+    MinimapIcon 2 Cyan Diamond
+
+## # 3. DEBUG - This should catch literally every gem
+## Show # DEBUG - All Gems
+##     BaseType "Gem"
+##     SetFontSize 45
+##     SetTextColor 255 255 255
+##     PlayEffect Yellow
+##     MinimapIcon 1 Yellow Kite
+
+# 4. Normal lower priority gem rules (only reach these if above didn't match)
+
+Show # Normal Skill Gems
+    BaseType "Skill Gem"
+	GemLevel = 18
+    SetFontSize 28
+    SetTextColor 210 210 255
+    SetBorderColor 177 177 177
+    SetBackgroundColor 20 0 20
+    MinimapIcon 2 Green Diamond
+
+Show # Normal Skill Gems
+    BaseType "Skill Gem"
+	GemLevel <= 17
+    SetFontSize 22
+    SetTextColor 177 177 177
+    SetBorderColor 0 0 0 0
+    SetBackgroundColor 20 0 20 120
+    MinimapIcon 2 Purple Diamond
+
+Show # Normal Support Gems
+    BaseType "Support Gem"
+    SetFontSize 36
+    SetTextColor 155 155 155
+    SetBorderColor 200 0 77
+    SetBackgroundColor 40 0 0
+    PlayAlertSound 2 100
+    MinimapIcon 0 Red Star
+
+ Show
+	BaseType "Gemcutter's Prism"
+	SetFontSize 36
+	SetTextColor 222 75 66
+	SetBorderColor 155 75 0
+	SetBackgroundColor 0 0 0
+	PlayAlertSound 2 300
+	PlayEffect Blue
+    MinimapIcon 2 Blue Diamond
+
+Show
+	BaseType "Orb of Alchemy"
+	SetFontSize 44
+	SetTextColor 255 215 0
+	SetBorderColor 255 215 0
+	SetBackgroundColor 0 55 0
+	PlayAlertSound 4 300
+	PlayEffect Yellow
+	MinimapIcon 2 Blue Diamond
+
+ Show
+	BaseType "Exalted Orb"
+	SetFontSize 38
+	SetTextColor 222 75 111
+	SetBorderColor 155 75 99
+	SetBackgroundColor 35 15 15
+	PlayAlertSound 2 300
+	PlayEffect Red
+	MinimapIcon 2 Red Diamond
+
+ Show
+	BaseType "Chaos Orb"
+	SetFontSize 38
+	SetTextColor 222 75 66
+	SetBorderColor 111 0 0
+	SetBackgroundColor 45 25 35
+	PlayAlertSound 2 300
+	PlayEffect Red
+	MinimapIcon 2 Red Diamond
+
+ Show
+	BaseType "Glassblower's Bauble"
+	SetFontSize 36
+	SetTextColor 222 75 66
+	SetBorderColor 155 75 0
+	SetBackgroundColor 45 25 25
+	PlayAlertSound 2 300
+	PlayEffect Red
+	MinimapIcon 2 Red Diamond
+
+ Show
+	BaseType "Inscribed Ultimatum"
+	SetTextColor 222 75 66
+	SetBorderColor 155 75 0
+	SetBackgroundColor 45 25 25
+	PlayAlertSound 2 300
+	PlayEffect Red
+	MinimapIcon 2 Red Diamond
+
+ Show
+    Class "Stackable Currency"
+    BaseType "Arcanist's Etcher"
+    SetFontSize 38
+    SetTextColor 200 200 155
+    SetBorderColor 222 133 111
+    SetBackgroundColor 0 20 11 255
+	PlayAlertSound 2 300
+    PlayEffect Orange
+    MinimapIcon 2 Yellow Diamond
+
+ Show
+	BaseType "Splinter"
+	SetFontSize 36
+  SetTextColor 111 200 222
+	SetBorderColor 199 99 0
+	SetBackgroundColor 88 88 88
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 2 White Diamond
+
+Show # Whetstones & Armourer's Scraps
+    BaseType "Blacksmith's Whetstone" "Armourer's Scrap"
+    SetFontSize 32
+    SetTextColor 130 180 255
+    SetBorderColor 0 100 200
+    SetBackgroundColor 0 20 80
+    ## PlayAlertSound 4 100
+    ## PlayEffect Blue
+    MinimapIcon 2 Blue Diamond
+
+Show # Exceptional Verisium
+    BaseType "Exceptional Verisium"
+    SetFontSize 38
+    SetTextColor 200 222 255
+    SetBorderColor 0 100 200
+    SetBackgroundColor 20 15 60
+    PlayAlertSound 2 300
+    PlayEffect Blue
+    MinimapIcon 2 Blue Diamond
+
+Show # Verisium
+    BaseType "Verisium"
+    SetFontSize 36
+    SetTextColor 177 180 255
+    SetBorderColor 99 100 200
+    SetBackgroundColor 0 15 60
+    PlayAlertSound 2 300
+    PlayEffect Blue
+    MinimapIcon 2 Blue Diamond
+
+Show # Runic Alloy
+    BaseType "Runic Alloy"
+    SetFontSize 36
+    SetTextColor 199 200 255
+    SetBorderColor 99 100 200
+    SetBackgroundColor 0 15 60
+    PlayAlertSound 2 300
+    PlayEffect Purple
+    MinimapIcon 2 Purple Diamond
+
+Show # Masterwork Rune
+    BaseType "Masterwork Rune"
+    SetFontSize 40
+    SetTextColor 222 222 255
+    SetBorderColor 150 160 200
+    SetBackgroundColor 60 60 60
+    PlayAlertSound 15 300
+    PlayEffect White
+    MinimapIcon 2 White Diamond
+
+Show
+  Class "Augment"
+  # BaseType "Orb of Annulment" "Chaos Orb" "Orb of Alchemy" "Gemcutter's Prism" "Orb of Chance"
+  SetFontSize 36
+    SetTextColor 199 200 255
+    SetBorderColor 99 100 200
+    SetBackgroundColor 0 15 60
+    PlayAlertSound 2 300
+    PlayEffect White
+    MinimapIcon 2 White Diamond
+	
+Show # Greater Augments
+    BaseType "Greater Orb of Augmentation"
+    SetFontSize 36
+    SetTextColor 130 180 255
+    SetBorderColor 200 100 200
+    SetBackgroundColor 0 11 11
+    ## PlayAlertSound 4 99
+    ## PlayEffect Purple
+    MinimapIcon 2 Purple Circle
+
+Show # Augments
+    BaseType "Orb of Augmentation"
+    SetFontSize 36
+    SetTextColor 130 180 255
+    SetBorderColor 0 100 255
+    SetBackgroundColor 0 11 11
+    ## PlayAlertSound 4 99
+    ## PlayEffect Purple
+    MinimapIcon 2 Purple Circle
+
+Show # Greater Transmutes
+    BaseType "Greater Orb of Transmutation"
+    SetFontSize 38
+    SetTextColor 0 200 222
+    SetBorderColor 0 166 166
+    SetBackgroundColor 0 18 66
+    ## PlayAlertSound 4 200
+    ## PlayEffect Cyan
+    MinimapIcon 2 Cyan Circle
+
+Show # Transmutes
+    BaseType "Orb of Transmutation"
+    SetFontSize 32
+    SetTextColor 0 222 222
+    SetBorderColor 0 188 188
+    SetBackgroundColor 0 22 22
+    ## PlayAlertSound 4 200
+    ## PlayEffect Cyan
+    MinimapIcon 2 Cyan Circle
+
+Show # Artificer's Orbs
+    BaseType "Artificer's Orb"
+    SetFontSize 36
+    SetTextColor 0 128 128
+    SetBorderColor 0 120 120
+    SetBackgroundColor 0 40 40
+    PlayAlertSound 8 25
+    ## PlayEffect Cyan
+    MinimapIcon 2 Cyan Circle
+
+Show # Divine Orbs
+    BaseType "Divine Orb"
+    SetFontSize 42
+    SetTextColor 11 135 255
+    SetBorderColor 199 111 255
+    SetBackgroundColor 244 244 244
+    PlayAlertSound 10 300  # Classic "tink" sound
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show # Item Class: Vault Keys
+	BaseType "Twilight Reliquary Key"
+    SetFontSize 46
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 300
+    PlayEffect Blue
+    MinimapIcon 2 Yellow Diamond
+
+Show # Perfect Jeweller's Orbs
+    BaseType "Perfect Jeweller's Orb"
+    SetFontSize 44
+    SetTextColor 88 88 88
+    SetBorderColor 199 155 255
+    SetBackgroundColor 222 255 222
+    PlayAlertSound 10 300
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show # "Greater Jeweller's Orb"
+    BaseType "Greater Jeweller's Orb"
+    SetFontSize 42
+    SetTextColor 55 166 199
+    SetBorderColor 55 166 199
+    SetBackgroundColor 55 66 55
+    PlayAlertSound 6 200
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show
+	BaseType "Lesser Jeweller's Orb"
+	SetFontSize 44
+	SetTextColor 255 215 0
+	SetBorderColor 255 215 0
+	SetBackgroundColor 0 55 0
+	PlayAlertSound 4 300
+	PlayEffect Yellow
+	MinimapIcon 2 Blue Diamond
+
+Show # Orb of Annulment
+    BaseType "Orb of Annulment"
+    SetFontSize 42
+    SetTextColor 222 111 144
+    SetBorderColor 128 0 128
+    SetBackgroundColor 20 0 20
+    PlayAlertSound 6 200
+    PlayEffect Pink
+    MinimapIcon 2 Pink Diamond
+
+Show # "Regal Orb"
+	BaseType "Regal Orb"
+	SetFontSize 38
+    SetTextColor 200 144 188
+    SetBorderColor 111 0 111
+    SetBackgroundColor 20 0 20
+	PlayAlertSound 2 300
+	PlayEffect Pink
+    MinimapIcon 2 Pink Diamond
+
+Show # "Greater Regal Orb"
+	BaseType = "Greater Regal Orb"
+	SetFontSize 42
+    SetTextColor 222 255 166
+    SetBorderColor 128 0 128
+    SetBackgroundColor 66 0 66
+	PlayAlertSound 2 300
+	PlayEffect Red
+    MinimapIcon 2 Red Diamond
+
+Show # Orb of Chance
+    BaseType "Orb of Chance"
+    SetFontSize 52
+    SetTextColor 22 144 144
+    SetBorderColor 99 0 99
+    SetBackgroundColor 20 0 20
+	PlayAlertSound 2 300
+	PlayEffect Blue
+    MinimapIcon 2 Purple Diamond
+
+## Hide # Wisdom Scrolls
+    BaseType "Scroll of Wisdom"
+    SetFontSize 32
+    SetTextColor 147 99 29
+    SetBorderColor 101 56 24
+    SetBackgroundColor 30 20 0
+
+Show # Wisdom Scrolls
+    BaseType "Scroll of Wisdom"
+    SetFontSize 28
+    SetTextColor 122 99 99
+    SetBorderColor 1 1 1 0
+    SetBackgroundColor 0 0 0
+
+Show # Uniques
+    Rarity Unique
+    SetFontSize 48
+    SetTextColor 255 140 0
+    SetBorderColor 255 100 0
+    SetBackgroundColor 0 0 0
+    PlayAlertSound 5 300
+    PlayEffect Orange
+    MinimapIcon 2 Orange Star
+
+Show # Regal Shards
+    BaseType "Regal Shard"
+    SetFontSize 32
+    SetTextColor 222 177 255
+    SetBorderColor 222 180 180
+    SetBackgroundColor 0 40 40
+    ## PlayAlertSound 4 200
+    PlayEffect Pink
+    MinimapIcon 2 Pink Circle
+
+Show # Artificer's Shards
+    BaseType "Artificer's Shard"
+    SetFontSize 32
+    SetTextColor 219 99 255
+    SetBorderColor 199 99 180
+    SetBackgroundColor 45 0 40
+    PlayAlertSound 7 200
+    PlayEffect Red
+    MinimapIcon 2 Red Circle
+
+Show # Chance Shards
+    BaseType "Chance Shard"
+    SetFontSize 32
+    SetTextColor 0 255 255
+    SetBorderColor 0 180 180
+    SetBackgroundColor 0 40 40
+    PlayAlertSound 4 200
+    PlayEffect Cyan
+    MinimapIcon 2 Cyan Circle
+
+Show # Vaal Orbs
+    BaseType "Vaal Orb" "Djinn Barya"
+    SetFontSize 42
+    SetTextColor 222 111 144
+    SetBorderColor 128 0 128
+    SetBackgroundColor 20 0 20
+    PlayAlertSound 8 225
+    PlayEffect Purple
+    MinimapIcon 2 Purple Diamond
+
+Show # "Orb of Chance"
+    BaseType "Orb of Chance"
+    SetFontSize 42
+    SetTextColor 211 188 144
+    SetBorderColor 128 88 128
+    SetBackgroundColor 20 0 20
+    PlayAlertSound 6 111
+    PlayEffect Purple
+    MinimapIcon 1 Red Moon
+
+Show # Architect's Orbs
+    BaseType "Architect's Orb"
+    SetFontSize 42
+    SetTextColor 222 188 144
+    SetBorderColor 128 155 128
+    SetBackgroundColor 20 0 20 200
+    PlayAlertSound 8 225
+    PlayEffect Red
+    MinimapIcon 2 Red Diamond
+
+Show # %D3 $type->jewels->leveling $tier->generic
+	Rarity Normal Magic Rare
+	BaseType == "Sapphire" "Ruby" "Emerald"
+	SetFontSize 38
+	SetTextColor 0 122 250 255
+	SetBorderColor 0 222 250 177
+	SetBackgroundColor 0 20 40 255
+	PlayAlertSound 2 300
+	PlayEffect Red
+    MinimapIcon 2 Cyan Star
+
+#######################################################
+##### GOLD STYLING + Stack visibility
+#######################################################
+
+Show
+  BaseType == "Gold"
+  StackSize >= 5000
+  SetFontSize 32
+  SetTextColor 240 200 0
+	SetBorderColor 0 0 0 1
+	SetBackgroundColor 0 0 0 5
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Circle
+
+Show
+  BaseType == "Gold"
+  StackSize >= 1000
+  SetTextColor 240 200 0
+	SetBorderColor 0 0 0 1
+	SetBackgroundColor 0 0 0 5
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Circle
+
+Show
+  BaseType == "Gold"
+	StackSize >= 350
+	SetTextColor 240 200 0
+	SetBorderColor 0 0 0 1
+	SetBackgroundColor 0 0 0 5
+	PlayEffect Yellow
+  MinimapIcon 2 Yellow Circle
+
+Show # $type->gold $tier->any
+	BaseType == "Gold"
+	StackSize <= 349
+	SetFontSize 24
+	SetTextColor 240 200 0
+	SetBorderColor 0 0 0 1
+	SetBackgroundColor 0 0 0 5
+
+Hide
+  BaseType == "Gold"
+  StackSize < 99
+  SetBorderColor 0 0 0 1
+
+#######################################################
+##### Filter Exceptions
+#######################################################
+
+Hide
+  Sockets 1
+
+Hide
+  Sockets 2
+  MinimapIcon 2 White Kite
+
+Show
+  Sockets 3
+  MinimapIcon 2 Yellow Kite
+
+Hide
+  Quality >= 1
+
+Show
+  BaseType "Ultimate Life Flask"
+  Quality > 10
+
+Show
+    Quality >= 1
+    SetFontSize 28
+    SetTextColor 200 200 200
+    SetBorderColor 150 150 150
+    SetBackgroundColor 30 30 30
+
+Show
+    Sockets >= 1
+    SetFontSize 28
+    SetTextColor 200 200 200
+    SetBorderColor 150 150 150
+    SetBackgroundColor 30 30 30
+
+#######################################################
+##### Waystones
+#######################################################
+Show
+  Class "Waystones"
+  SetBorderColor 250 0 0 255
+  SetBackgroundColor 44 44 44
+  SetFontSize 32
+  PlayEffect Red
+  PlayAlertSound 2 300
+  MinimapIcon 2 Cyan Star
+
+Show
+  BaseType "Waystone"
+  WaystoneTier > 12
+  PlayEffect Brown
+  MinimapIcon 2 Brown Diamond
+
+Show
+  BaseType "Waystone"
+  WaystoneTier > 8
+  PlayEffect Orange
+  MinimapIcon 2 Orange Diamond
+
+Show
+  BaseType "Waystone"
+  WaystoneTier > 4
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Diamond
+
+Show
+  BaseType "Waystone"
+  WaystoneTier >= 1
+  PlayEffect White
+  MinimapIcon 2 White Diamond
+
+#######################################################
+##### Precursor Tablets
+#######################################################
+
+Show
+	Class "Tablet"
+	Rarity = Normal
+	SetBorderColor 250 0 0 255
+	SetBackgroundColor 00 00 00
+	SetFontSize 44
+	PlayAlertSound 2 300
+	MinimapIcon 2 Red Star
+
+Show
+  Class "Tablet"
+  Rarity = Rare
+  SetFontSize 42
+##    SetTextColor 55 166 199
+    SetBorderColor 255 199 199
+    SetBackgroundColor 55 66 55
+    PlayAlertSound 6 200
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show
+  Class "Tablet"
+  Rarity = Magic
+  SetFontSize 42
+##SetTextColor 55 166 199
+    SetBorderColor 255 166 199
+    SetBackgroundColor 00 00 00
+    PlayAlertSound 6 200
+    PlayEffect Purple
+    MinimapIcon 2 Purple Diamond
+
+Show
+  Class "Tablet"
+  Rarity = Normal
+SetFontSize 42
+    SetTextColor 55 166 199
+    SetBorderColor 155 166 199
+    SetBackgroundColor 55 66 55
+    PlayAlertSound 6 200
+    PlayEffect Purple
+
+Show
+  Class Map Fragments
+  BaseType "Kulemak's Invitation"
+  SetFontSize 40
+  SetTextColor 199 188 122
+  SetBorderColor 199 188 122
+  SetBackgroundColor 9 44 9
+  PlayAlertSound 2 200
+  PlayEffect Orange
+  MinimapIcon 2 Orange Diamond
+
+#######################################################
+## Item Class: Socketable
+## Rarity: Currency
+## Fenumus' Rune of Agony
+## --------
+## Stack Size: 1/10
+## --------
+## Requires: Level 50
+## --------
+## Martial Weapon: Gain 13% of Damage as Extra Chaos Damage
+## Wand or Staff: Gain 13% of Damage as Extra Chaos Damage
+## --------
+## Place into an empty Rune Socket in a Weapon to apply its effect to that item. Once socketed it cannot be retrieved but can be replaced by other socketable items.
+##
+#######################################################
+##### Runes
+#######################################################
+
+Show # Fenumus' Rune of Agony
+   BaseType "Fenumus' Rune of Agony" "Farrul's Rune of the Chase" "Thane Leld's Rune of Spring" "The Greatwolf's Rune of Claws" "Hedgewitch Assandra's Rune of Wisdom" "The Greatwolf's Rune of Willpower" "Ancient Rune of Witchcraft" "Warding Rune of Desperation"
+   SetFontSize 38
+   SetTextColor 209 200 245
+   SetBorderColor 99 55 211
+   SetBackgroundColor 11 0 11 199
+   PlayAlertSound 15 200
+   PlayEffect Purple
+   MinimapIcon 0 White Circle
+
+Show # Greater Ward Rune & Expansive Alloy
+    BaseType "Warding Rune of Hollowing" "Greater Ward Rune" "Expansive Alloy" "Charging Rune" "Thaumaturgic Flux" "Uhtred's Crest of the Chalice" "Vorana's Crest of the Scythe" 
+    SetFontSize 36
+    SetTextColor 200 180 255
+    SetBorderColor 0 100 100
+    SetBackgroundColor 0 0 0
+    PlayAlertSound 2 300
+    PlayEffect White
+    MinimapIcon 2 White Diamond
+
+Show # Idol
+  BaseType "Rabbit Idol" "Bear Idol" "Stag Idol" "Ox Idol" "Boar Idol" "Idol of Yeena"
+  SetFontSize 38
+  SetTextColor 209 200 245
+  SetBorderColor 129 155 211
+  SetBackgroundColor 75 88 188 199
+  PlayAlertSound 15 200
+  PlayEffect Purple
+  MinimapIcon 0 Purple Circle
+
+  Show # Soulcore
+    BaseType "Core"
+    SetFontSize 38
+    SetTextColor 255 188 200
+    SetBorderColor 155 99 88
+    SetBackgroundColor 75 22 22 199
+    PlayAlertSound 15 200
+    PlayEffect Red
+    MinimapIcon 0 Red Circle
+
+ Show # Adept, Body, Rebirth, Resolve, Robust, Inspiration, Vision Runes
+    BaseType "Greater Inspiration Rune" "Greater Resolve Rune" "Greater Desert Rune" "Greater Adept Rune" "Greater Rebirth Rune" "Greater Robust Rune" "Greater Body Rune" "Greater Vision Rune" "Greater Storm Rune" "Greater Stone Rune"
+    SetFontSize 36
+    SetTextColor 209 209 255
+    SetBorderColor 111 111 111
+    SetBackgroundColor 40 0 0 199
+    PlayAlertSound 4 100
+####    PlayEffect White
+    MinimapIcon 0 White Circle
+
+ Show #
+    BaseType "Inspiration Rune" "Resolve Rune" "Desert Rune" "Adept Rune" "Rebirth Rune" "Robust Rune" "Body Rune" "Vision Rune" "Storm Rune"
+    SetFontSize 36
+    SetTextColor 209 209 209
+    SetBorderColor 111 111 111
+    SetBackgroundColor 40 0 0 199
+    PlayAlertSound 4 100
+####    PlayEffect White
+    MinimapIcon 0 White Circle
+
+ Show # Mind Runes
+    BaseType "Mind Rune"
+    SetFontSize 36
+    SetTextColor 209 209 209
+    SetBorderColor 111 111 111
+    SetBackgroundColor 40 0 0 199
+    PlayAlertSound 2 300
+    PlayEffect White
+    MinimapIcon 0 White Star
+
+ Show # Iron Runes
+    BaseType "Iron Rune"
+    SetFontSize 36
+    SetTextColor 255 99 50
+    SetBorderColor 200 0 0
+    SetBackgroundColor 40 0 0 199
+    PlayAlertSound 2 300
+    PlayEffect Orange
+    MinimapIcon 0 Orange Star
+
+ Show # Storm Rune
+    BaseType "Storm Rune"
+    SetFontSize 36
+    SetTextColor 0 111 255
+    SetBorderColor 0 0 255
+    SetBackgroundColor 55 55 88 199
+    PlayAlertSound 2 300
+    PlayEffect Cyan
+    MinimapIcon 0 Cyan Star
+
+ Show # Glacial Rune
+    BaseType "Glacial Rune"
+    SetFontSize 36
+    SetTextColor 0 200 222
+    SetBorderColor 0 99 99
+    SetBackgroundColor 55 55 88 199
+    PlayAlertSound 2 300
+    PlayEffect Blue
+    MinimapIcon 0 Blue Star
+
+# Greater Runes
+Show
+    BaseType "Greater Inspiration Rune" "Greater Resolve Rune" "Greater Desert Rune" "Greater Adept Rune" "Greater Rebirth Rune" "Greater Robust Rune" "Greater Body Rune" "Greater Vision Rune" "Greater Storm Rune" "Greater Stone Rune"
+    SetFontSize 36
+    SetTextColor 209 209 209
+    SetBorderColor 200 200 200
+    SetBackgroundColor 40 0 0 199
+    PlayAlertSound 4 100
+
+    Show
+      Class "Socketable"
+      BaseType == "Soul Core of Azcapa" "Soul Core of Zalatl"
+      PlayEffect Brown
+      MinimapIcon 2 Brown Circle
+
+    Show
+      Class "Socketable"
+      BaseType == "Soul Core of Citaqualotl" "Soul Core of Tacati"
+      PlayEffect Orange
+      MinimapIcon 2 Orange Circle
+
+    Show
+      Class "Socketable"
+      BaseType == "Soul Core of Jiquani" "Soul Core of Puhuarte"
+      PlayEffect Yellow
+      MinimapIcon 2 Yellow Circle
+
+    Show
+      Class "Socketable"
+      BaseType == "Soul Core of Opiloti" "Soul Core of Atmohua" "Soul Core of Cholotl" "Soul Core of Quipolatl" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Xopec" "Soul Core of Zantipi"
+      PlayEffect White
+      MinimapIcon 2 White Circle
+
+    Show
+      Class "Socketable"
+      BaseType "Soul Core" # Safety Catch-all
+      PlayEffect White
+      MinimapIcon 2 White Circle
+
+
+## ============================
+## Tracking
+## ============================
+
+# =====================
+# WOMB GIFTS (All Types)
+# =====================
+Show
+    Class "Wombgift"   # or "Wombgifts" depending on exact class name in current patch
+    # BaseType "Banded Wombgift" "Lavish Wombgift" "Ornate Wombgift" "Signet Wombgift" "Revelatory Wombgift" "Provisioning Wombgift" "Ancient Wombgift" "Growing Wombgift" "Mysterious Wombgift"  # fallback if class doesn't catch all
+
+    SetFontSize 42
+    SetTextColor 199 100 199    
+    SetBackgroundColor 11 0 11 
+    SetBorderColor 255 55 255   
+    PlayAlertSound 3 300         
+    MinimapIcon 2 Pink Diamond
+
+#######################################################
+##### Stackable Currency
+#######################################################
+
+Show
+  Class "Stackable Currency"
+  BaseType == "Mirror of Kalandra" "Perfect Jeweller's Orb"
+  PlayEffect Purple
+  MinimapIcon 2 Purple Circle
+
+Show
+  Class "Stackable Currency"
+  BaseType == "Greater Jeweller's Orb" "Divine Orb"
+  PlayEffect Brown
+  MinimapIcon 2 Brown Circle
+
+Show
+  Class "Stackable Currency"
+  BaseType == "Exalted Orb"
+  PlayEffect Orange
+  MinimapIcon 2 Orange Circle
+
+Show
+  Class "Stackable Currency"
+  BaseType "Orb of Annulment" "Chaos Orb" "Orb of Alchemy" "Gemcutter's Prism" "Orb of Chance"
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Circle
+
+## Show
+##   Class "Stackable Currency"
+##   BaseType "Vaal Orb" "Artificer's Orb" "Glassblower's Bauble" "Lesser Jeweller's Orb"
+##   PlayEffect White
+##   MinimapIcon 2 White Circle
+
+Show
+  Class "Stackable Currency"
+  BaseType "Armourer's Scrap" "Blacksmith's Whetstone" "Orb of Transmutation" "Orb of Augmentation"
+
+Show
+  Class "Stackable Currency"
+  BaseType "Shard"
+
+Show
+  Class "Stackable Currency"
+  BaseType "Vorana's Crest of the Scythe" "Uhtred's Crest of the Chalice"
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Circle
+
+
+
+#######################################################
+##### Trials
+#######################################################
+
+Show
+  BaseType == "Djinn Barya" "Inscribed Ultimatum"
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Diamond
+
+#######################################################
+##### Charms
+#######################################################
+Show
+  Class "Charms"
+  BaseType == "Golden Charm"
+  SetFontSize 36
+  SetTextColor 199 188 122
+  SetBorderColor 199 188 122
+  SetBackgroundColor 9 44 9
+  PlayAlertSound 2 200
+  PlayEffect Orange
+  MinimapIcon 2 Orange Diamond
+
+  Show
+  Class "Charms"
+  BaseType == "Golden Charm"
+  Rarity >= Normal   # or just remove this line
+
+Show # Charms
+    BaseType "Charm"
+    SetFontSize 28
+    ## SetTextColor 255 178 95
+    ## SetBorderColor 255 100 0
+    ## SetBackgroundColor 60 20 0
+    ## PlayAlertSound 4 50
+	## PlayEffect Orange
+    ## MinimapIcon 2 Orange Diamond
+
+Show
+  Class "Charms"
+  BaseType == "Thawing Charm" "Amethyst Charm"
+  SetBorderColor 199 188 122
+  PlayAlertSound 2 69
+  PlayEffect White
+  MinimapIcon 2 White Circle
+
+
+## Hide
+##   BaseType "Charm"
+##   Rarity <= Magic
+##   Quality = 0
+
+#######################################################
+##### Jewels
+#######################################################
+
+Show
+  Class "Jewels"
+  PlayEffect White
+  MinimapIcon 2 White Circle
+
+#######################################################
+## TRIAL KEY DEBUGGING
+#######################################################
+
+# Sanctum keys
+
+Show # $type->questlikeexception $tier->questlike
+	BaseType == "Bronze Key" "Silver Key"
+	SetFontSize 38
+	SetTextColor 188 230 222 255
+	SetBorderColor 188 99 99
+	SetBackgroundColor 0 0 0 255
+	PlayEffect Orange
+	MinimapIcon 0 Blue Pentagon
+	PlayAlertSound 13 150
+
+Show # $type->questlikeexception $tier->questlike
+	BaseType == "Gold Key"
+	SetFontSize 38
+	SetTextColor 188 230 111 255
+	SetBorderColor 188 99 99
+	SetBackgroundColor 0 0 0 255
+	PlayEffect Orange
+	MinimapIcon 0 Blue Pentagon
+	PlayAlertSound 13 150
+
+
+#######################################################
+##### Relics
+#######################################################
+
+Show
+  Class "Relic"
+  SetFontSize 38
+  SetTextColor 155 200 222
+  SetBorderColor 188 99 99
+  SetBackgroundColor 0 0 0 255
+  PlayAlertSound 2 300
+  PlayEffect Blue
+  MinimapIcon 0 Blue Star
+
+Show
+  Class Currency
+  BaseType == "Simulacrum"
+  PlayEffect Purple
+  MinimapIcon 2 Purple Circle
+
+Show
+  Class Currency
+  BaseType "Breachstone"
+  PlayEffect Brown
+  MinimapIcon 2 Brown Circle
+
+Show
+  Class Currency
+  BaseType "Esh's Catalyst" "Neural Catalyst" "Reaver Catalyst" "Chayula's Catalyst" "Tul's Catalyst" "Xoph's Catalyst" "Breach Splinter"
+  SetFontSize 36
+  SetTextColor 188 188 255
+  SetBorderColor 120 220 255
+  SetBackgroundColor 00 00 00
+  PlayAlertSound 2 250
+  PlayEffect Cyan
+  MinimapIcon 2 Cyan Diamond
+
+Show
+  Class Currency
+  BaseType "Adaptive Catalyst" "Flesh Catalyst" "Skittering Catalyst" "Sibilant Catalyst" "Uul-Netol's Catalyst" "Carapace Catalyst"
+  SetFontSize 36
+  SetTextColor 188 188 255
+  SetBorderColor 120 220 255
+  SetBackgroundColor 00 00 00
+  PlayAlertSound 2 250
+  PlayEffect Cyan
+  MinimapIcon 2 Cyan Diamond
+
+Show
+  Class Currency
+  BaseType "Catalyst" # Safety Catch-all
+    SetFontSize 36
+  SetTextColor 188 188 255
+  SetBorderColor 120 220 255
+  SetBackgroundColor 00 00 00
+  PlayAlertSound 2 250
+  PlayEffect Cyan
+  MinimapIcon 2 Cyan Diamond
+
+Show
+  BaseType "An Audience with the King"
+  PlayEffect Purple
+  MinimapIcon 2 Purple Circle
+
+Show
+  BaseType "Deadly Fate" "Cowardly Fate" "Victorious Fate"
+  PlayEffect Orange
+  MinimapIcon 2 Orange Circle
+
+Show
+  BaseType "Fragment" # Specific fragments can't seem to be added; just adding this catch-all
+  PlayEffect Orange
+  MinimapIcon 2 Orange Circle
+
+#######################################################
+##### LEAGUE: DELERIUM
+#######################################################
+
+## Item Class: Stackable Currency
+## Rarity: Currency
+## Diluted Liquid Guilt
+## --------
+## Stack Size: 1/10
+## --------
+## Can be combined with other Liquid Emotions to Instil Amulets
+## with Notable Passive Skills or Waystones with Layers of Delirium
+## --------
+## Right click this item to open the Instilling window.
+##
+
+Show
+## NOT COMPLETE 9.7.2025
+  Class "Stackable Currency"
+  BaseType "Liquid"
+  SetFontSize 42
+  SetTextColor 11 188 255
+  SetBorderColor 255 255 255
+  SetBackgroundColor 22 22 22
+  ## CustomAlertSound "taco-bell-sound.mp3"
+  PlayAlertSound 3 150
+  PlayEffect Blue
+  MinimapIcon 0 Blue Moon
+
+#######################################################
+##### LEAGUE: ABYSS
+#######################################################
+
+Show
+## NOT SURE IF THIS IS IT 9.5.2025
+  BaseType "Preserved Rib" "Preserved Vertebrae" "Preserved Jawbone" "Gnawed Rib" "Gnawed Jawbone" "Gnawed Collarbone"
+  SetFontSize 40
+  SetTextColor 199 200 122
+  SetBorderColor 88 255 88
+  SetBackgroundColor 9 44 9
+  PlayAlertSound 2 200
+  PlayEffect Green
+  MinimapIcon 2 Green Circle
+
+#######################################################
+##### LEAGUE: Expedition
+#######################################################
+
+Show
+  Class "Expedition Logbooks"
+  PlayEffect Orange
+  MinimapIcon 2 Orange Circle
+
+Show
+  ## Class "Currency"
+  BaseType "Exotic Coinage"
+  SetFontSize 36
+  SetTextColor 188 211 188
+  SetBorderColor 120 220 255
+  SetBackgroundColor 66 33 77
+  PlayAlertSound 2 250
+  PlayEffect Cyan
+  MinimapIcon 2 Cyan Diamond
+
+Show
+  Class "Currency"
+  BaseType "Artifact"
+  SetFontSize 36
+  SetTextColor 188 188 255
+  SetBorderColor 120 220 255
+  SetBackgroundColor 00 00 00
+  PlayAlertSound 2 250
+  PlayEffect Cyan
+  MinimapIcon 2 Cyan Diamond
+
+#######################################################
+##### Essences
+#######################################################
+
+## Show # Essences
+##     BaseType "Essence"
+##     SetFontSize 48
+##     SetTextColor 210 150 255
+##     SetBorderColor 155 0 255
+##     SetBackgroundColor 50 0 80
+##     PlayAlertSound 4 200
+##     PlayEffect Purple
+##     MinimapIcon 2 Purple Diamond
+
+Show
+  BaseType == "Greater Essence of Sorcery" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Ice" "Greater Essence of the Mind" "Greater Essence of the Body" "Greater Essence of Battle" "Greater Essence of the Infinite"
+  SetFontSize 39
+  SetTextColor 199 200 122
+  SetBorderColor 88 88 255
+  SetBackgroundColor 0 0 0
+  PlayAlertSound 2 300
+  PlayEffect Pink
+  MinimapIcon 2 White Diamond
+
+# Greater Essences
+Show
+    BaseType "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Opulence" "Greater Essence of Ruin" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind"
+    SetFontSize 38
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 200 0 100
+    SetBackgroundColor 0 100 0 150
+    PlayAlertSound 3 300
+
+Show
+  BaseType "Essence of Ruin" "Essence of Haste" "Essence of the Abyss"
+  SetFontSize 39
+  SetTextColor 199 200 122
+  SetBorderColor 88 88 255
+  SetBackgroundColor 33 9 9
+  PlayAlertSound 4 200
+  PlayEffect Blue
+  MinimapIcon 2 White Circle
+
+Show
+  BaseType "Essence of Sorcery" "Essence of Electricity" "Essence of Enhancement" "Essence of Flames" "Essence of Ice" "Essence of the Mind" "Essence of the Body" "Essence of Battle" "Essence of the Infinite"
+  SetFontSize 39
+  SetTextColor 199 200 122
+  SetBorderColor 88 88 255
+  SetBackgroundColor 33 9 9
+  PlayAlertSound 4 200
+  PlayEffect Blue
+  MinimapIcon 2 White Circle
+
+Show
+  BaseType "Essence" # Safety Catch-all
+  PlayEffect White
+  MinimapIcon 2 White Circle
+
+## ============================
+## Tracking
+## ============================
+
+Show
+  BaseType "Greater Essence of Sorcery"
+  SetFontSize 48
+  SetTextColor 177 199 188
+  SetBorderColor 99 111 255
+  SetBackgroundColor 0 0 77
+  PlayAlertSound 2 250
+  PlayEffect Purple
+  MinimapIcon 2 Purple Diamond
+
+Show # FOR TRACKING
+  BaseType == "Greater Essence of the Body" "Greater Essence of Haste" "Greater Essence of Ruin"
+  SetFontSize 39
+  SetTextColor 199 200 122
+  SetBorderColor 255 88 99
+  SetBackgroundColor 0 0 0
+  PlayAlertSound 2 300
+  PlayEffect Brown
+  MinimapIcon 2 Brown Circle
+
+# Perfect Essences
+Show
+    BaseType "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Battle" "Perfect Essence of Command" "Perfect Essence of Electricity" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Haste" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Sorcery" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind"
+    SetFontSize 50
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 255 0 200
+    SetBackgroundColor 0 150 0 200
+    PlayAlertSound 5 200
+
+## ============================
+## End
+## ============================
+
+
+Hide # Item Class: Talisman
+	BaseType "Talisman"
+	SetFontSize 40
+    SetTextColor 255 199 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 0 25 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+    PlayEffect Blue
+
+Show # Item Class: Omen
+	BaseType "Omen of Sinistral Alchemy"
+	SetFontSize 38
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+    PlayEffect Blue
+
+Show
+  Class "Omen"
+  BaseType "Omen of Whittling" "Omen of Sinistral Erasure" "Omen of Dextral Erasure" "Omen of Sinistral Annulment" "Omen of Dextral Annulment"
+  SetFontSize 38
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+	PlayEffect White
+  MinimapIcon 2 White Circle
+
+Show
+  Class "Omen"
+  BaseType "Omen of Amelioration" "Omen of Corruption"
+  SetFontSize 38
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+  PlayEffect Brown
+  MinimapIcon 2 Brown Circle
+
+Show
+  Class "Omen"
+  BaseType "Omen of Greater Annulment" "Omen of Resurgence" "Omen of Sinistral Exaltation" "Omen of Dextral Exaltation" "Omen of Greater Exaltation" "Omen of Sinistral Alchemy" "Omen of Refreshment" "Omen of Dextral Alchemy" "Omen of Sinistral Coronation"
+  SetFontSize 38
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+  PlayEffect Orange
+  MinimapIcon 2 Orange Circle
+
+Show
+  Class "Omen"
+  BaseType "Omen of Dextral Coronation"
+  SetFontSize 38
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+  PlayEffect Yellow
+  MinimapIcon 2 Yellow Circle
+
+Show
+  Class "Omen" # Safety Catch-all
+  SetFontSize 34
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 175  # Classic "tink" sound
+  PlayEffect White
+  MinimapIcon 2 White Circle
+
+# Socketed Items (Crafting Bases)
+Show
+    Sockets >= 3
+    LinkedSockets >= 3
+    Rarity <= Rare
+    ItemLevel >= 80
+    SetTextColor 0 255 0 # Green
+    SetBorderColor 0 255 0
+    MinimapIcon 1 Green Square
+    SetFontSize 36
+
+#######################################################
+##### Hide Rules (At End for Easy Debugging)
+#######################################################
+
+Hide
+    Class "Body Armour" "Boots" "Gloves" "Helmets" "Bows" "Crossbows" "Foci" "One Hand Maces" "Quivers" "Quarterstaves" "Shields" "Staves" "Two Hand Maces" "Body Armour" "Spears"
+    Rarity <= Rare
+	Quality = 0
+
+Hide
+  BaseType "Scroll of Wisdom"
+
+Hide
+  Class "Flask"
+  Rarity < Magic
+
+Hide
+  Class "Belts"
+  Rarity <= Magic
+  SetBorderColor 199 150 155
+
+## Hide
+##     Rarity Normal Magic
+##     ItemLevel < 66
+##     Class "Armour" "Flask" "Jewel" "Buckler" "Shield" "Bucklers" "Shields"
+##     SetFontSize 0
+
+Hide
+    Class "Bucklers" "Spears"
+    Rarity <= Magic
+    SetFontSize 28
+
+Hide
+    Class "Shields" "Rings" "Charms" "Bows" "Wands"
+    Rarity <= Magic
+    SetFontSize 28
+
+ Hide
+     Rarity Normal Magic Rare
+     ItemLevel < 70
+     SetFontSize 28
+
+ Hide
+     Rarity Rare
+     ItemLevel <= 64
+     SetFontSize 28
+
+### ====================
+### +++ SAFETY +++
+### ====================
+Hide # SAFETY ALL NON-FILTERED ITEMS
+SetBorderColor 55 0 0
+SetFontSize 28
+
+ Hide
+     Rarity Rare
+     ItemLevel <= 83
+     SetFontSize 28</script>
+
+  <script>
+    // =========================================================
+    // Constants & Color Maps
+    // =========================================================
+    const EFFECT_COLORS = [
+      "None", "Red", "Blue", "Green", "Brown", "White", "Yellow",
+      "Cyan", "Grey", "Orange", "Pink", "Purple"
+    ];
+
+    const ICON_SHAPES = [
+      "Circle", "Diamond", "Hexagon", "Square", "Star", "Triangle",
+      "Cross", "Moon", "Raindrop", "Kite", "Pentagon", "UpsideDownHouse"
+    ];
+
+    const NAMED_COLOR_HEX = {
+      Red: "#ef4444",
+      Blue: "#3b82f6",
+      Green: "#22c55e",
+      Brown: "#b45309",
+      White: "#f4f4f5",
+      Yellow: "#facc15",
+      Cyan: "#22d3ee",
+      Grey: "#9ca3af",
+      Orange: "#f97316",
+      Pink: "#f472b6",
+      Purple: "#a855f7"
+    };
+
+    const SOUND_OPTIONS = [
+      { id: "None", label: "None" },
+      { id: "1", label: "1 — Default Drop" },
+      { id: "2", label: "2 — High Currency" },
+      { id: "3", label: "3 — Rare / Ring" },
+      { id: "4", label: "4 — Low Currency" },
+      { id: "5", label: "5 — Unique" },
+      { id: "6", label: "6 — Valuable / Map" },
+      { id: "7", label: "7 — Shard / Soft" },
+      { id: "8", label: "8 — Vaal / Mid" },
+      { id: "9", label: "9 — Alert Chime" },
+      { id: "10", label: "10 — Tink! (Divine)" },
+      { id: "11", label: "11 — Deep Gong" },
+      { id: "12", label: "12 — Subtle Ping" },
+      { id: "13", label: "13 — Key Drop" },
+      { id: "14", label: "14 — Sharp Bell" },
+      { id: "15", label: "15 — Rune / Special" },
+      { id: "16", label: "16 — Heavy Drop" }
+    ];
+
+    // App state
+    let parsedNodes = []; // Array of { type: 'raw', lines: [] } | { type: 'block', id, lines, action, ... }
+    let currentFilterMode = "all"; // 'all' | 'Show' | 'Hide'
+    let currentSearch = "";
+    let currentFilename = "poe2_custom.filter";
+
+    // =========================================================
+    // Color Conversion Helpers
+    // =========================================================
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Number.isFinite(val) ? val : min));
+    }
+
+    function rgbToHex(r, g, b) {
+      const toHex = (n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, "0");
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      return {
+        r: parseInt(clean.slice(0, 2), 16) || 0,
+        g: parseInt(clean.slice(2, 4), 16) || 0,
+        b: parseInt(clean.slice(4, 6), 16) || 0
+      };
+    }
+
+    function rgbaToCss(c) {
+      if (!c) return null;
+      const a = (c.a === undefined ? 255 : c.a) / 255;
+      return `rgba(${c.r}, ${c.g}, ${c.b}, ${a.toFixed(3)})`;
+    }
+
+    function formatColorDirective(name, c) {
+      const aPart = (c.a !== undefined && c.a !== 255) ? ` ${clamp(Math.round(c.a), 0, 255)}` : "";
+      return `${name} ${clamp(Math.round(c.r), 0, 255)} ${clamp(Math.round(c.g), 0, 255)} ${clamp(Math.round(c.b), 0, 255)}${aPart}`;
+    }
+
+    // =========================================================
+    // Toast Helper (Never use alert/confirm)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-3");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-3");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    // =========================================================
+    // Lossless Filter Parser
+    // =========================================================
+    function parseFilterText(rawText) {
+      const lines = rawText.replace(/\r\n/g, "\n").split("\n");
+      const nodes = [];
+      let currentBlock = null;
+      let rawBuffer = [];
+      let blockIdCounter = 0;
+
+      const flushRaw = () => {
+        if (rawBuffer.length > 0) {
+          nodes.push({ type: "raw", lines: rawBuffer });
+          rawBuffer = [];
+        }
+      };
+
+      const flushBlock = () => {
+        if (currentBlock) {
+          finalizeBlock(currentBlock);
+          nodes.push(currentBlock);
+          currentBlock = null;
+        }
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        // Check if this line starts a new Show/Hide block
+        const headerMatch = line.match(/^(\s*)(Show|Hide)\b(.*)$/i);
+        if (headerMatch) {
+          flushBlock();
+          flushRaw();
+          currentBlock = {
+            type: "block",
+            id: blockIdCounter++,
+            lines: [line],
+            action: headerMatch[2].toLowerCase() === "show" ? "Show" : "Hide",
+            headerComment: (headerMatch[3] || "").trim().replace(/^#\s*/, "")
+          };
+          continue;
+        }
+
+        // Major comment divider ends a block cleanly
+        if (currentBlock && (trimmed.startsWith("###") || trimmed === "")) {
+          flushBlock();
+          rawBuffer.push(line);
+          continue;
+        }
+
+        if (currentBlock) {
+          currentBlock.lines.push(line);
+        } else {
+          rawBuffer.push(line);
+        }
+      }
+
+      flushBlock();
+      flushRaw();
+      return nodes;
+    }
+
+    function parseRgbaLine(content) {
+      const m = content.match(/^(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})(?:\s+(\d{1,3}))?/);
+      if (!m) return null;
+      return {
+        r: clamp(parseInt(m[1], 10), 0, 255),
+        g: clamp(parseInt(m[2], 10), 0, 255),
+        b: clamp(parseInt(m[3], 10), 0, 255),
+        a: m[4] !== undefined ? clamp(parseInt(m[4], 10), 0, 255) : 255
+      };
+    }
+
+    function finalizeBlock(block) {
+      block.fontSize = null;
+      block.textColor = null;
+      block.borderColor = null;
+      block.bgColor = null;
+      block.sound = null; // { id, vol }
+      block.effect = null; // { color, temp }
+      block.minimapIcon = null; // { size, color, shape }
+
+      let firstBaseType = "";
+      let firstClass = "";
+      let rarityHint = "";
+      let stackHint = "";
+
+      for (let i = 1; i < block.lines.length; i++) {
+        const line = block.lines[i];
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#")) continue;
+
+        // Strip inline comment for parsing
+        const codeOnly = trimmed.split("#")[0].trim();
+
+        let m;
+        if ((m = codeOnly.match(/^SetFontSize\s+(\d+)/i))) {
+          block.fontSize = parseInt(m[1], 10);
+        } else if ((m = codeOnly.match(/^SetTextColor\s+(.+)$/i))) {
+          block.textColor = parseRgbaLine(m[1]);
+        } else if ((m = codeOnly.match(/^SetBorderColor\s+(.+)$/i))) {
+          block.borderColor = parseRgbaLine(m[1]);
+        } else if ((m = codeOnly.match(/^SetBackgroundColor\s+(.+)$/i))) {
+          block.bgColor = parseRgbaLine(m[1]);
+        } else if ((m = codeOnly.match(/^PlayAlertSound\s+(\d+)(?:\s+(\d+))?/i))) {
+          block.sound = {
+            id: m[1],
+            vol: m[2] !== undefined ? clamp(parseInt(m[2], 10), 0, 300) : 300
+          };
+        } else if ((m = codeOnly.match(/^PlayEffect\s+([A-Za-z]+)(?:\s+(Temp))?/i))) {
+          block.effect = {
+            color: capitalize(m[1]),
+            temp: Boolean(m[2])
+          };
+        } else if ((m = codeOnly.match(/^MinimapIcon\s+(-?\d+)\s+([A-Za-z]+)\s+([A-Za-z]+)/i))) {
+          block.minimapIcon = {
+            size: m[1],
+            color: capitalize(m[2]),
+            shape: m[3]
+          };
+        } else if (!firstBaseType && (m = codeOnly.match(/^BaseType\s+(?:==|=)?\s*"([^"]+)"/i))) {
+          firstBaseType = m[1];
+        } else if (!firstClass && (m = codeOnly.match(/^Class\s+(?:==|=)?\s*"([^"]+)"/i))) {
+          firstClass = m[1];
+        } else if (!firstClass && (m = codeOnly.match(/^Class\s+([A-Za-z ]+)/i))) {
+          firstClass = m[1].trim();
+        } else if (!rarityHint && (m = codeOnly.match(/^Rarity\s+(?:<=|>=|==|=|<|>)?\s*([A-Za-z ]+)/i))) {
+          rarityHint = m[1].trim();
+        } else if (!stackHint && (m = codeOnly.match(/^StackSize\s+([<>=]+\s*\d+)/i))) {
+          stackHint = m[1];
+        }
+      }
+
+      // Compute friendly display label for the loot preview
+      if (block.headerComment && !block.headerComment.startsWith("$type")) {
+        block.displayName = block.headerComment;
+      } else if (firstBaseType) {
+        block.displayName = stackHint ? `${firstBaseType} (${stackHint})` : firstBaseType;
+      } else if (firstClass) {
+        block.displayName = rarityHint ? `${rarityHint} ${firstClass}` : firstClass;
+      } else if (rarityHint) {
+        block.displayName = `${rarityHint} Items`;
+      } else {
+        block.displayName = "Filter Rule #" + (block.id + 1);
+      }
+
+      block.searchBlob = (
+        block.displayName + " " +
+        block.headerComment + " " +
+        block.action + " " +
+        block.lines.join(" ")
+      ).toLowerCase();
+    }
+
+    function capitalize(s) {
+      if (!s) return "";
+      return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+    }
+
+    // Update a directive line inside block.lines losslessly (preserving indent + inline comment)
+    function setBlockDirective(block, directiveName, newValueString) {
+      const regex = new RegExp(`^(\\s*)(${directiveName})\\b(.*)$`, "i");
+      const foundIdx = block.lines.findIndex((l) => {
+        const t = l.trim();
+        return !t.startsWith("#") && regex.test(l);
+      });
+
+      if (newValueString === null) {
+        // Remove the active directive line if user chose None
+        if (foundIdx !== -1) {
+          block.lines.splice(foundIdx, 1);
+        }
+        return;
+      }
+
+      if (foundIdx !== -1) {
+        const match = block.lines[foundIdx].match(regex);
+        const indent = match[1] || "    ";
+        const rest = match[3] || "";
+        const commentIdx = rest.indexOf("#");
+        const inlineComment = commentIdx !== -1 ? "  " + rest.slice(commentIdx).trim() : "";
+        block.lines[foundIdx] = `${indent}${newValueString}${inlineComment}`;
+      } else {
+        // Detect preferred indentation from existing lines in block
+        let indent = "    ";
+        for (let i = 1; i < block.lines.length; i++) {
+          const m = block.lines[i].match(/^(\s+)\S/);
+          if (m) {
+            indent = m[1];
+            break;
+          }
+        }
+        block.lines.push(`${indent}${newValueString}`);
+      }
+    }
+
+    function setBlockAction(block, newAction) {
+      block.action = newAction;
+      block.lines[0] = block.lines[0].replace(/^(\s*)(Show|Hide)\b/i, `$1${newAction}`);
+    }
+
+    function serializeFilter() {
+      return parsedNodes.map((n) => n.lines.join("\n")).join("\n");
+    }
+
+    // =========================================================
+    // Minimap Icon SVG Helper
+    // =========================================================
+    function renderMinimapSvg(icon) {
+      if (!icon) return "";
+      const color = NAMED_COLOR_HEX[icon.color] || "#ffffff";
+      const s = icon.shape;
+      let shapeEl = `<circle cx="12" cy="12" r="7" fill="${color}" />`;
+      if (s === "Diamond") shapeEl = `<polygon points="12,3 21,12 12,21 3,12" fill="${color}" />`;
+      else if (s === "Square") shapeEl = `<rect x="5" y="5" width="14" height="14" fill="${color}" />`;
+      else if (s === "Triangle") shapeEl = `<polygon points="12,4 21,20 3,20" fill="${color}" />`;
+      else if (s === "Star") shapeEl = `<polygon points="12,2 15,9 22,9 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9 9,9" fill="${color}" />`;
+      else if (s === "Hexagon") shapeEl = `<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" fill="${color}" />`;
+      else if (s === "Pentagon") shapeEl = `<polygon points="12,3 21,9.5 17.5,20 6.5,20 3,9.5" fill="${color}" />`;
+      else if (s === "Cross") shapeEl = `<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" fill="${color}" />`;
+      else if (s === "Moon") shapeEl = `<path d="M16 4a8 8 0 1 0 4 14.9A7 7 0 0 1 16 4z" fill="${color}" />`;
+      else if (s === "Kite") shapeEl = `<polygon points="12,2 19,10 12,22 5,10" fill="${color}" />`;
+      else if (s === "Raindrop") shapeEl = `<path d="M12 3C12 3 5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12z" fill="${color}" />`;
+      else if (s === "UpsideDownHouse") shapeEl = `<polygon points="4,4 20,4 20,14 12,21 4,14" fill="${color}" />`;
+
+      return `<svg class="w-4 h-4 shrink-0 drop-shadow" viewBox="0 0 24 24">${shapeEl}</svg>`;
+    }
+
+    // =========================================================
+    // Rendering
+    // =========================================================
+    function updateBlockPreview(block) {
+      const labelEl = document.getElementById(`preview-label-${block.id}`);
+      const badgesEl = document.getElementById(`preview-badges-${block.id}`);
+      const actionBadge = document.getElementById(`action-badge-${block.id}`);
+      const rawPre = document.getElementById(`raw-pre-${block.id}`);
+
+      if (labelEl) {
+        const textCss = block.textColor ? rgbaToCss(block.textColor) : "rgba(200, 200, 200, 1)";
+        const borderCss = block.borderColor ? rgbaToCss(block.borderColor) : "rgba(0, 0, 0, 0)";
+        const bgCss = block.bgColor ? rgbaToCss(block.bgColor) : "rgba(10, 10, 12, 0.85)";
+        const rawSize = block.fontSize || 32;
+        const scaledSize = clamp(Math.round(rawSize * 0.56), 13, 30);
+
+        labelEl.style.color = textCss;
+        labelEl.style.borderColor = borderCss;
+        labelEl.style.backgroundColor = bgCss;
+        labelEl.style.fontSize = `${scaledSize}px`;
+        labelEl.style.opacity = block.action === "Hide" ? "0.45" : "1";
+      }
+
+      if (actionBadge) {
+        actionBadge.textContent = block.action;
+        actionBadge.className = block.action === "Show"
+          ? "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-950/90 text-emerald-300 border border-emerald-700/60"
+          : "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-950/90 text-rose-300 border border-rose-700/60";
+      }
+
+      if (badgesEl) {
+        const parts = [];
+        if (block.effect && block.effect.color && block.effect.color !== "None") {
+          const hex = NAMED_COLOR_HEX[block.effect.color] || "#ffffff";
+          parts.push(`
+            <span class="inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-zinc-300">
+              <span class="w-2 h-2 rounded-full beam-dot" style="background:${hex}; color:${hex};"></span>
+              Beam: ${block.effect.color}
+            </span>
+          `);
+        }
+        if (block.minimapIcon) {
+          parts.push(`
+            <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-zinc-300">
+              ${renderMinimapSvg(block.minimapIcon)}
+              ${block.minimapIcon.size} ${block.minimapIcon.color} ${block.minimapIcon.shape}
+            </span>
+          `);
+        }
+        if (block.sound) {
+          parts.push(`
+            <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-amber-200/90">
+              🔊 S${block.sound.id} (${block.sound.vol})
+            </span>
+          `);
+        }
+        badgesEl.innerHTML = parts.join("");
+      }
+
+      if (rawPre) {
+        rawPre.textContent = block.lines.join("\n");
+      }
+    }
+
+    function createColorControlHtml(block, propKey, label, defaultObj) {
+      const c = block[propKey] || defaultObj;
+      const hex = rgbToHex(c.r, c.g, c.b);
+      const alpha = c.a !== undefined ? c.a : 255;
+      return `
+        <div class="bg-[#121419] border border-[#262932] rounded-lg p-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-medium text-zinc-300">${label}</span>
+            <span id="rgb-${propKey}-${block.id}" class="text-[10px] font-mono text-zinc-400">${c.r},${c.g},${c.b}${alpha !== 255 ? `,${alpha}` : ""}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="color"
+              value="${hex}"
+              data-block-id="${block.id}"
+              data-color-prop="${propKey}"
+              class="w-8 h-7 rounded shrink-0"
+            />
+            <div class="flex-1 flex items-center gap-1.5">
+              <span class="text-[9px] text-zinc-500 uppercase">A</span>
+              <input
+                type="range"
+                min="0"
+                max="255"
+                value="${alpha}"
+                data-block-id="${block.id}"
+                data-alpha-prop="${propKey}"
+                class="w-full h-1.5"
+              />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRules() {
+      const container = document.getElementById("rules-container");
+      const emptyState = document.getElementById("empty-state");
+      const blocks = parsedNodes.filter((n) => n.type === "block");
+
+      const visibleBlocks = blocks.filter((b) => {
+        if (currentFilterMode !== "all" && b.action !== currentFilterMode) return false;
+        if (currentSearch && !b.searchBlob.includes(currentSearch)) return false;
+        return true;
+      });
+
+      const showCount = blocks.filter((b) => b.action === "Show").length;
+      const hideCount = blocks.filter((b) => b.action === "Hide").length;
+      document.getElementById("block-stats").textContent =
+        `${blocks.length} rules (${showCount} Show, ${hideCount} Hide)`;
+
+      if (visibleBlocks.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      const htmlParts = visibleBlocks.map((b) => {
+        const fontSize = b.fontSize || 32;
+        const textCss = b.textColor ? rgbaToCss(b.textColor) : "rgba(200,200,200,1)";
+        const borderCss = b.borderColor ? rgbaToCss(b.borderColor) : "rgba(0,0,0,0)";
+        const bgCss = b.bgColor ? rgbaToCss(b.bgColor) : "rgba(10,10,12,0.85)";
+        const scaledSize = clamp(Math.round(fontSize * 0.56), 13, 30);
+
+        const soundId = b.sound ? b.sound.id : "None";
+        const soundVol = b.sound ? b.sound.vol : 300;
+        const effectColor = b.effect ? b.effect.color : "None";
+        const iconEnabled = Boolean(b.minimapIcon);
+        const iconSize = b.minimapIcon ? b.minimapIcon.size : "2";
+        const iconColor = b.minimapIcon ? b.minimapIcon.color : "White";
+        const iconShape = b.minimapIcon ? b.minimapIcon.shape : "Circle";
+
+        return `
+          <article class="rounded-xl border border-[#2a2d36] bg-[#16181e] overflow-hidden shadow-lg hover:border-[#3e4250] transition">
+            <div class="grid grid-cols-1 xl:grid-cols-12">
+              <!-- LEFT: Live Loot Label Preview -->
+              <div class="xl:col-span-4 loot-stage p-4 flex flex-col justify-between gap-3 border-b xl:border-b-0 xl:border-r border-[#262932]">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="action-badge-${b.id}" class="${b.action === "Show"
+                    ? "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-950/90 text-emerald-300 border border-emerald-700/60"
+                    : "text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-rose-950/90 text-rose-300 border border-rose-700/60"}">
+                    ${b.action}
+                  </span>
+                  <span class="text-[10px] font-mono text-zinc-500">Rule #${b.id + 1}</span>
+                </div>
+
+                <div class="py-3 flex items-center justify-center">
+                  <div
+                    id="preview-label-${b.id}"
+                    class="poe-font px-4 py-1.5 rounded-sm border-2 text-center select-none transition-all duration-150 max-w-full break-words shadow-2xl"
+                    style="color:${textCss}; border-color:${borderCss}; background-color:${bgCss}; font-size:${scaledSize}px; opacity:${b.action === "Hide" ? "0.45" : "1"};"
+                  >
+                    ${escapeHtml(b.displayName)}
+                  </div>
+                </div>
+
+                <div id="preview-badges-${b.id}" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[22px]">
+                  ${b.effect && b.effect.color !== "None" ? `
+                    <span class="inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-zinc-300">
+                      <span class="w-2 h-2 rounded-full beam-dot" style="background:${NAMED_COLOR_HEX[b.effect.color] || "#fff"}; color:${NAMED_COLOR_HEX[b.effect.color] || "#fff"};"></span>
+                      Beam: ${b.effect.color}
+                    </span>` : ""}
+                  ${b.minimapIcon ? `
+                    <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-zinc-300">
+                      ${renderMinimapSvg(b.minimapIcon)}
+                      ${b.minimapIcon.size} ${b.minimapIcon.color} ${b.minimapIcon.shape}
+                    </span>` : ""}
+                  ${b.sound ? `
+                    <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-amber-200/90">
+                      🔊 S${b.sound.id} (${b.sound.vol})
+                    </span>` : ""}
+                </div>
+              </div>
+
+              <!-- RIGHT: Editable Controls -->
+              <div class="xl:col-span-8 p-3.5 sm:p-4 flex flex-col gap-3">
+                <!-- Row 1: Action Toggle + Font Size + Raw Toggle -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <select
+                      data-block-id="${b.id}"
+                      data-action-select="true"
+                      class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[#121419] border border-[#2f333e] text-zinc-100 focus:outline-none focus:border-[#c8aa6e]"
+                    >
+                      <option value="Show" ${b.action === "Show" ? "selected" : ""}>Show</option>
+                      <option value="Hide" ${b.action === "Hide" ? "selected" : ""}>Hide</option>
+                    </select>
+
+                    <div class="flex items-center gap-2 bg-[#121419] border border-[#262932] rounded-lg px-2.5 py-1">
+                      <span class="text-[11px] text-zinc-400">Size</span>
+                      <input
+                        type="range"
+                        min="18"
+                        max="52"
+                        value="${fontSize}"
+                        data-block-id="${b.id}"
+                        data-fontsize-range="true"
+                        class="w-20 sm:w-28 h-1.5"
+                      />
+                      <input
+                        type="number"
+                        min="0"
+                        max="60"
+                        value="${fontSize}"
+                        data-block-id="${b.id}"
+                        data-fontsize-num="true"
+                        class="w-12 px-1 py-0.5 text-xs text-center rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-100 font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-toggle-raw="${b.id}"
+                    class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#121419] hover:bg-[#1e222b] border border-[#2a2d36] text-zinc-400 hover:text-[#e6cb8e] transition"
+                  >
+                    Inspect Raw Rule
+                  </button>
+                </div>
+
+                <!-- Row 2: Text, Border, Background Color Pickers + Alpha -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  ${createColorControlHtml(b, "textColor", "Text Color", { r: 200, g: 200, b: 200, a: 255 })}
+                  ${createColorControlHtml(b, "borderColor", "Border Color", { r: 0, g: 0, b: 0, a: 255 })}
+                  ${createColorControlHtml(b, "bgColor", "Background", { r: 0, g: 0, b: 0, a: 240 })}
+                </div>
+
+                <!-- Row 3: Sound, Beam Effect, Minimap Icon -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <!-- PlayAlertSound -->
+                  <div class="bg-[#121419] border border-[#262932] rounded-lg p-2 flex flex-col gap-1.5">
+                    <span class="text-[11px] font-medium text-zinc-300">Alert Sound</span>
+                    <div class="flex items-center gap-1.5">
+                      <select
+                        data-block-id="${b.id}"
+                        data-sound-id="true"
+                        class="flex-1 min-w-0 px-2 py-1 text-xs rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 focus:outline-none focus:border-[#c8aa6e]"
+                      >
+                        ${SOUND_OPTIONS.map((opt) => `<option value="${opt.id}" ${soundId === opt.id ? "selected" : ""}>${opt.label}</option>`).join("")}
+                      </select>
+                      <input
+                        type="number"
+                        min="0"
+                        max="300"
+                        value="${soundVol}"
+                        title="Volume (0-300)"
+                        data-block-id="${b.id}"
+                        data-sound-vol="true"
+                        class="w-14 px-1.5 py-1 text-xs text-center rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- PlayEffect (Beam) -->
+                  <div class="bg-[#121419] border border-[#262932] rounded-lg p-2 flex flex-col gap-1.5">
+                    <span class="text-[11px] font-medium text-zinc-300">Light Beam (PlayEffect)</span>
+                    <select
+                      data-block-id="${b.id}"
+                      data-effect-color="true"
+                      class="w-full px-2 py-1 text-xs rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 focus:outline-none focus:border-[#c8aa6e]"
+                    >
+                      ${EFFECT_COLORS.map((col) => `<option value="${col}" ${effectColor === col ? "selected" : ""}>${col}</option>`).join("")}
+                    </select>
+                  </div>
+
+                  <!-- MinimapIcon -->
+                  <div class="bg-[#121419] border border-[#262932] rounded-lg p-2 flex flex-col gap-1.5">
+                    <span class="text-[11px] font-medium text-zinc-300">Minimap Icon</span>
+                    <div class="grid grid-cols-3 gap-1">
+                      <select
+                        data-block-id="${b.id}"
+                        data-icon-size="true"
+                        class="px-1 py-1 text-[11px] rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200"
+                      >
+                        <option value="None" ${!iconEnabled ? "selected" : ""}>Off</option>
+                        <option value="0" ${iconEnabled && iconSize === "0" ? "selected" : ""}>0 (L)</option>
+                        <option value="1" ${iconEnabled && iconSize === "1" ? "selected" : ""}>1 (M)</option>
+                        <option value="2" ${iconEnabled && iconSize === "2" ? "selected" : ""}>2 (S)</option>
+                      </select>
+                      <select
+                        data-block-id="${b.id}"
+                        data-icon-color="true"
+                        class="px-1 py-1 text-[11px] rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200"
+                      >
+                        ${EFFECT_COLORS.filter((c) => c !== "None").map((col) => `<option value="${col}" ${iconColor === col ? "selected" : ""}>${col}</option>`).join("")}
+                      </select>
+                      <select
+                        data-block-id="${b.id}"
+                        data-icon-shape="true"
+                        class="px-1 py-1 text-[11px] rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200"
+                      >
+                        ${ICON_SHAPES.map((sh) => `<option value="${sh}" ${iconShape === sh ? "selected" : ""}>${sh}</option>`).join("")}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Collapsible Raw Block Text -->
+                <pre id="raw-pre-${b.id}" class="hidden mt-1 p-3 rounded-lg bg-[#0c0d11] border border-[#262932] text-[11px] font-mono text-zinc-300 overflow-x-auto max-h-56 whitespace-pre-wrap break-all">${escapeHtml(b.lines.join("\n"))}</pre>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = htmlParts.join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getBlockById(id) {
+      const num = parseInt(id, 10);
+      return parsedNodes.find((n) => n.type === "block" && n.id === num);
+    }
+
+    // =========================================================
+    // Event Delegation for Controls
+    // =========================================================
+    const rulesContainer = document.getElementById("rules-container");
+
+    rulesContainer.addEventListener("input", (e) => {
+      const t = e.target;
+      const id = t.dataset.blockId;
+      if (id === undefined) return;
+      const block = getBlockById(id);
+      if (!block) return;
+
+      // Color picker
+      if (t.dataset.colorProp) {
+        const prop = t.dataset.colorProp;
+        const directive = prop === "textColor" ? "SetTextColor" : prop === "borderColor" ? "SetBorderColor" : "SetBackgroundColor";
+        const { r, g, b } = hexToRgb(t.value);
+        const prevA = block[prop] && block[prop].a !== undefined ? block[prop].a : 255;
+        block[prop] = { r, g, b, a: prevA };
+        setBlockDirective(block, directive, formatColorDirective(directive, block[prop]));
+        const readout = document.getElementById(`rgb-${prop}-${block.id}`);
+        if (readout) readout.textContent = `${r},${g},${b}${prevA !== 255 ? `,${prevA}` : ""}`;
+        updateBlockPreview(block);
+      }
+
+      // Alpha slider
+      if (t.dataset.alphaProp) {
+        const prop = t.dataset.alphaProp;
+        const directive = prop === "textColor" ? "SetTextColor" : prop === "borderColor" ? "SetBorderColor" : "SetBackgroundColor";
+        const a = clamp(parseInt(t.value, 10), 0, 255);
+        if (!block[prop]) block[prop] = { r: 0, g: 0, b: 0, a };
+        else block[prop].a = a;
+        setBlockDirective(block, directive, formatColorDirective(directive, block[prop]));
+        const c = block[prop];
+        const readout = document.getElementById(`rgb-${prop}-${block.id}`);
+        if (readout) readout.textContent = `${c.r},${c.g},${c.b}${a !== 255 ? `,${a}` : ""}`;
+        updateBlockPreview(block);
+      }
+
+      // Font size range/number
+      if (t.dataset.fontsizeRange || t.dataset.fontsizeNum) {
+        const sz = clamp(parseInt(t.value, 10) || 18, 0, 60);
+        block.fontSize = sz;
+        setBlockDirective(block, "SetFontSize", `SetFontSize ${sz}`);
+        const card = t.closest("article");
+        if (card) {
+          const rEl = card.querySelector(`[data-fontsize-range]`);
+          const nEl = card.querySelector(`[data-fontsize-num]`);
+          if (rEl && t !== rEl) rEl.value = clamp(sz, 18, 52);
+          if (nEl && t !== nEl) nEl.value = sz;
+        }
+        updateBlockPreview(block);
+      }
+
+      // Sound volume
+      if (t.dataset.soundVol) {
+        if (!block.sound) return;
+        block.sound.vol = clamp(parseInt(t.value, 10) || 0, 0, 300);
+        setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${block.sound.id} ${block.sound.vol}`);
+        updateBlockPreview(block);
+      }
+    });
+
+    rulesContainer.addEventListener("change", (e) => {
+      const t = e.target;
+      const id = t.dataset.blockId;
+      if (id === undefined) return;
+      const block = getBlockById(id);
+      if (!block) return;
+
+      if (t.dataset.actionSelect) {
+        setBlockAction(block, t.value);
+        updateBlockPreview(block);
+      }
+
+      if (t.dataset.soundId) {
+        if (t.value === "None") {
+          block.sound = null;
+          setBlockDirective(block, "PlayAlertSound", null);
+        } else {
+          const vol = block.sound ? block.sound.vol : 300;
+          block.sound = { id: t.value, vol };
+          setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${t.value} ${vol}`);
+        }
+        updateBlockPreview(block);
+      }
+
+      if (t.dataset.effectColor) {
+        if (t.value === "None") {
+          block.effect = null;
+          setBlockDirective(block, "PlayEffect", null);
+        } else {
+          const temp = block.effect ? block.effect.temp : false;
+          block.effect = { color: t.value, temp };
+          setBlockDirective(block, "PlayEffect", `PlayEffect ${t.value}${temp ? " Temp" : ""}`);
+        }
+        updateBlockPreview(block);
+      }
+
+      if (t.dataset.iconSize || t.dataset.iconColor || t.dataset.iconShape) {
+        const card = t.closest("article");
+        const sizeVal = card.querySelector("[data-icon-size]").value;
+        const colorVal = card.querySelector("[data-icon-color]").value;
+        const shapeVal = card.querySelector("[data-icon-shape]").value;
+        if (sizeVal === "None") {
+          block.minimapIcon = null;
+          setBlockDirective(block, "MinimapIcon", null);
+        } else {
+          block.minimapIcon = { size: sizeVal, color: colorVal, shape: shapeVal };
+          setBlockDirective(block, "MinimapIcon", `MinimapIcon ${sizeVal} ${colorVal} ${shapeVal}`);
+        }
+        updateBlockPreview(block);
+      }
+    });
+
+    rulesContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-raw]");
+      if (!btn) return;
+      const pre = document.getElementById(`raw-pre-${btn.dataset.toggleRaw}`);
+      if (pre) {
+        const isHidden = pre.classList.toggle("hidden");
+        btn.textContent = isHidden ? "Inspect Raw Rule" : "Hide Raw Rule";
+      }
+    });
+
+    // =========================================================
+    // Toolbar Actions
+    // =========================================================
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      currentSearch = e.target.value.trim().toLowerCase();
+      renderRules();
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((p) => {
+          p.classList.remove("bg-[#c8aa6e]", "text-[#0b0c0f]");
+          p.classList.add("text-zinc-300");
+        });
+        pill.classList.add("bg-[#c8aa6e]", "text-[#0b0c0f]");
+        pill.classList.remove("text-zinc-300");
+        currentFilterMode = pill.dataset.filter;
+        renderRules();
+      });
+    });
+
+    document.getElementById("file-upload").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      currentFilename = file.name.endsWith(".filter") ? file.name : file.name.replace(/\.[^.]+$/, "") + ".filter";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        parsedNodes = parseFilterText(ev.target.result || "");
+        renderRules();
+        showToast(`Loaded "${file.name}"`);
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      const defaultText = document.getElementById("default-filter-data").textContent;
+      parsedNodes = parseFilterText(defaultText);
+      currentFilename = "poe2_custom.filter";
+      renderRules();
+      showToast("Reset to default PoE2 loot filter");
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      const text = serializeFilter();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Filter text copied to clipboard");
+      } catch (err) {
+        showToast("Could not copy automatically — use OUTPUT button");
+      }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById("btn-output").addEventListener("click", () => {
+      const outputText = serializeFilter();
+      const blob = new Blob([outputText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = currentFilename || "poe2_custom.filter";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${a.download}`);
+    });
+
+    // =========================================================
+    // Initialize on Load
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      const defaultText = document.getElementById("default-filter-data").textContent;
+      parsedNodes = parseFilterText(defaultText);
+      renderRules();
+    });
+  </script>
+</body>
+</html>
