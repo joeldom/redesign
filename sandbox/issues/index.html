@@ -358,27 +358,6 @@ Status: Agent complete · Human review pending</code></pre>
             <p class="architecture-footnote">Profile links help establish a reply path; they do not authenticate ownership. OAuth / provider pop-ups are a later, optional layer—not a requirement for this first intake.</p>
 
             <form class="issue-intake-form" id="issue-intake-form" novalidate>
-                <section class="identity-options" aria-labelledby="identity-options-title">
-                    <div class="identity-options-heading">
-                        <div>
-                            <p class="eyebrow">Optional / Identity &amp; contact</p>
-                            <h3 id="identity-options-title">Sign in or connect a profile</h3>
-                        </div>
-                        <span class="identity-status">Provider connections planned</span>
-                    </div>
-                    <p class="identity-options-copy">Choose a provider to identify a profile with your submission. Sign-in is optional; you can still provide contact details below. These options are a visual prototype and do not authenticate or share account data yet.</p>
-                    <div class="identity-provider-grid" aria-label="Planned sign-in and contact providers">
-                        <div class="identity-provider"><span class="provider-mark provider-google" aria-hidden="true">G</span><span><strong>Google</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-linkedin" aria-hidden="true">in</span><span><strong>LinkedIn</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-facebook" aria-hidden="true">f</span><span><strong>Facebook</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-apple" aria-hidden="true">●</span><span><strong>Apple</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-microsoft" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>Microsoft</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-twitch" aria-hidden="true">T</span><span><strong>Twitch</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-spotify" aria-hidden="true">≋</span><span><strong>Spotify</strong><small>Sign-in · planned</small></span></div>
-                        <div class="identity-provider"><span class="provider-mark provider-whatsapp" aria-hidden="true">◔</span><span><strong>WhatsApp</strong><small>Contact · planned</small></span></div>
-                    </div>
-                    <p class="identity-options-note">WhatsApp is listed as a contact channel, not an account sign-in provider. No passwords, access tokens, or provider credentials should ever be collected in this form.</p>
-                </section>
                 <div class="intake-form-heading">
                     <div>
                         <p class="eyebrow">Submission details</p>
@@ -395,13 +374,19 @@ Status: Agent complete · Human review pending</code></pre>
                 </div>
 
                 <fieldset class="contact-choice">
-                    <span>How would you prefer to be contacted? <b>*</b></span>
-                    <p>Choose platform and profile or DM contact. You can pick multiple.</p>
+                    <span>How would you prefer to be contacted or identified? <b>*</b></span>
+                    <p>Choose one or more contact channels or profile providers. GitHub and Discord remain available; account sign-in integrations are planned.</p>
                     <div class="contact-choice-grid">
                         <label><input type="checkbox" name="contactMethod" value="x"><span><strong>X / Twitter</strong><small>Profile</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="github"><span><strong>GitHub</strong><small>Profile</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="discord"><span><strong>Discord</strong><small>Username</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="linkedin"><span><strong>LinkedIn</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="facebook"><span><strong>Facebook</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="apple"><span><strong>Apple</strong><small>Sign-in</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="microsoft"><span><strong>Microsoft</strong><small>Sign-in</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="google"><span><strong>Google</strong><small>Sign-in</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="twitch"><span><strong>Twitch</strong><small>Profile</small></span></label>
+                        <label><input type="checkbox" name="contactMethod" value="spotify"><span><strong>Spotify</strong><small>Profile</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="whatsapp"><span><strong>WhatsApp</strong><small>Phone / DM</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="email"><span><strong>Email</strong><small>Address</small></span></label>
                         <label><input type="checkbox" name="contactMethod" value="phone"><span><strong>Phone / SMS</strong><small>Number</small></span></label>
@@ -410,6 +395,9 @@ Status: Agent complete · Human review pending</code></pre>
                         <label class="intake-field" data-contact-panel="x" hidden><span>X / Twitter profile</span><input name="xProfile" data-contact-field="x" type="url" placeholder="https://x.com/username"></label>
                         <label class="intake-field" data-contact-panel="github" hidden><span>GitHub profile</span><input name="githubProfile" data-contact-field="github" type="url" placeholder="https://github.com/username"></label>
                         <label class="intake-field" data-contact-panel="linkedin" hidden><span>LinkedIn profile</span><input name="linkedinProfile" data-contact-field="linkedin" type="url" placeholder="https://linkedin.com/in/username"></label>
+                        <label class="intake-field" data-contact-panel="facebook" hidden><span>Facebook profile</span><input name="facebookProfile" data-contact-field="facebook" type="url" placeholder="https://facebook.com/username"></label>
+                        <label class="intake-field" data-contact-panel="twitch" hidden><span>Twitch profile</span><input name="twitchProfile" data-contact-field="twitch" type="url" placeholder="https://twitch.tv/username"></label>
+                        <label class="intake-field" data-contact-panel="spotify" hidden><span>Spotify profile</span><input name="spotifyProfile" data-contact-field="spotify" type="url" placeholder="https://open.spotify.com/user/username"></label>
                         <label class="intake-field" data-contact-panel="whatsapp" hidden><span>WhatsApp number</span><input name="whatsappNumber" data-contact-field="whatsapp" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
                         <label class="intake-field" data-contact-panel="email" hidden><span>Email address</span><input name="email" data-contact-field="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
                         <label class="intake-field" data-contact-panel="phone" hidden><span>Phone number</span><input name="phone" data-contact-field="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 555-0123"></label>
