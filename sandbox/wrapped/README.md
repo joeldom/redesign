@@ -133,6 +133,10 @@ Categories are intentionally broad. Add, merge, or split them as the archive dev
 - Space, science, and technology milestones
 - Notable deaths and cultural remembrance
 
+### Legal and court cases
+- **July 27 – September 4 — Lindsay Clancy trial.** The Massachusetts murder trial ended in a mistrial after the jury could not reach a unanimous verdict. A mistrial is neither a conviction nor an acquittal; a retrial was scheduled for 2027. [2026 trial archive](https://clancy.courtdaemon.com/trial/)
+- **September 16 onward — Cornell Seven case.** A former Cornell student filed a civil lawsuit alleging sexual assault involving seven former students and the Chi Phi fraternity. The district attorney reopened the criminal review later in September, and a special prosecutor was appointed. The allegations remain disputed; no criminal charges had been filed as of December 19, 2026. [The Washington Post](https://www.washingtonpost.com/education/2026/10/12/defendants-lawyer-cornell-case-asks-judge-put-limits-public-statements/) · [People](https://people.com/da-reopens-alleged-cornell-gang-rape-case-says-office-never-saw-frat-group-chat-12145571)
+
 ### The Wrapped layer
 - Top 5 / top 10 lists where a ranking is genuinely useful
 - Best of the year / most replayed / most revisited
