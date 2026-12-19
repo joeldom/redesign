@@ -712,6 +712,35 @@
       "status": "researched"
     },
     {
+      "id": "aug-knight-cat",
+      "date": "2026-08-21",
+      "dateLabel": "August 21, 2026 · Viral reaction meme in late September",
+      "month": 8,
+      "category": "Internet",
+      "type": "event",
+      "title": "Knight Cat: the kitten in armor against the wind",
+      "summary": "An AI-generated kitten in dented silver armor, holding an oversized sword on a foggy, windswept moor, becomes a widely reused reaction image and video.",
+      "detail": "The image comes from @sickmanai’s Kitten vs. Dragon series. The armored-wind scene appeared in the second installment; reaction posts spread in late September and early October. The meme is often used for the feeling of being small but holding your ground.",
+      "tags": [
+        "meme",
+        "AI video",
+        "cat",
+        "Knight Cat",
+        "kitten with sword"
+      ],
+      "links": [
+        {
+          "label": "Creator: @sickmanai on Instagram",
+          "url": "https://www.instagram.com/sickmanai/"
+        },
+        {
+          "label": "Knight Cat trend background",
+          "url": "https://renoise.ai/blog/knight-cat-meme-explained"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "aug-dolly",
       "date": "2026-08-25",
       "dateLabel": "August 25, 2026",
@@ -828,6 +857,35 @@
         {
           "label": "2026 events overview",
           "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "oct-podcat",
+      "date": "2026-10-31",
+      "dateLabel": "Late October – November 2026",
+      "month": 10,
+      "category": "Internet",
+      "type": "event",
+      "title": "Podcat: the cat podcast / microphone meme",
+      "summary": "A cat meowing into a microphone becomes a widely shared reaction template, often framed as the cat delivering commentary, advice, or a podcast episode.",
+      "detail": "The Podcat community account’s pinned post dates to October 31, 2026. The community account is fan-made and explicitly says it is not affiliated with the cat or its original owner; use it as a meme reference, not as the original creator credit.",
+      "tags": [
+        "meme",
+        "cat",
+        "podcast",
+        "microphone",
+        "X"
+      ],
+      "links": [
+        {
+          "label": "Podcat community account",
+          "url": "https://x.com/MyPodcat"
+        },
+        {
+          "label": "Podcat trend / original meme discussion",
+          "url": "https://x.com/i/trending/2115564813942497617"
         }
       ],
       "status": "researched"
