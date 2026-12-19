@@ -134,8 +134,10 @@ Categories are intentionally broad. Add, merge, or split them as the archive dev
 - Notable deaths and cultural remembrance
 
 ### Internet memes and viral moments
+- **September 18; trend roundup September 25 — Crying Pigeon with a Gun.** A pigeon holding a gun while crying became a reaction image for feeling overwhelmed, upset, or like everything keeps going wrong. [September 25 trend roundup](https://www.socialketchup.in/whats-trending/trend-round-up-12575091) · [X account cited in the roundup](https://x.com/Kamoportal)
 - **August 21; viral in late September / early October — Knight Cat.** The AI-generated kitten in silver armour holding an oversized sword in a foggy, windswept field became a reaction meme about being small but holding your ground. It originated in @sickmanai's Kitten vs. Dragon series. [Creator account](https://www.instagram.com/sickmanai/) · [Trend background](https://renoise.ai/blog/knight-cat-meme-explained)
 - **Late October / November — Podcat.** A cat meowing into a microphone became a cat-podcast reaction template. The @MyPodcat account is a fan-made community account, not the original cat owner. [Podcat account](https://x.com/MyPodcat) · [X trend](https://x.com/i/trending/2115564813942497617)
+
 
 ### Legal and court cases
 - **July 27 – September 4 — Lindsay Clancy trial.** The Massachusetts murder trial ended in a mistrial after the jury could not reach a unanimous verdict. A mistrial is neither a conviction nor an acquittal; a retrial was scheduled for 2027. [2026 trial archive](https://clancy.courtdaemon.com/trial/)
