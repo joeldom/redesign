@@ -815,6 +815,36 @@
       "status": "researched"
     },
     {
+      "id": "sep-crying-gun-pigeon",
+      "date": "2026-09-18",
+      "dateLabel": "September 18, 2026 · Viral trend roundup September 25",
+      "month": 9,
+      "category": "Internet",
+      "type": "event",
+      "title": "Crying Pigeon with a Gun",
+      "summary": "A pigeon holding a gun while crying becomes a reaction meme for being overwhelmed, upset, or pushed to the point of absurd frustration.",
+      "detail": "The meme was circulating on X by September 18 and was included in a September 25 trend roundup. It was described as a default response to sad posts, with users repurposing the image to express the feeling that things keep going wrong.",
+      "tags": [
+        "meme",
+        "pigeon",
+        "crying",
+        "gun",
+        "X",
+        "reaction image"
+      ],
+      "links": [
+        {
+          "label": "September 25 trend roundup",
+          "url": "https://www.socialketchup.in/whats-trending/trend-round-up-12575091"
+        },
+        {
+          "label": "Original X post cited in the roundup",
+          "url": "https://x.com/Kamoportal"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "oct-california-flooding",
       "date": "2026-10-11",
       "dateLabel": "October 11–23, 2026",
