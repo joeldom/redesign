@@ -48,6 +48,11 @@
       "description": "Travel, local discoveries, venues, and memorable meals."
     },
     {
+      "id": "legal",
+      "label": "Legal & Courts",
+      "description": "Trials, major cases, court rulings, investigations, and public legal proceedings."
+    },
+    {
       "id": "world",
       "label": "World",
       "description": "News, politics, science, technology, and public events."
@@ -656,6 +661,34 @@
       "status": "needs-check"
     },
     {
+      "id": "jul-clancy-trial",
+      "date": "2026-07-27",
+      "dateLabel": "July 27 – September 4, 2026",
+      "month": 7,
+      "category": "Legal & Courts",
+      "type": "event",
+      "title": "Lindsay Clancy murder trial ends in mistrial",
+      "summary": "The trial in Commonwealth v. Lindsay Clancy ended after jurors could not reach a unanimous verdict. The judge declared a mistrial; the charges were not resolved by a conviction or acquittal.",
+      "detail": "A retrial was later scheduled for March 29, 2027. Keep the distinction clear: a mistrial is not a finding of guilt or innocence. The case concerns the deaths of Clancy’s three children in 2023.",
+      "tags": [
+        "Massachusetts",
+        "criminal trial",
+        "mistrial",
+        "court"
+      ],
+      "links": [
+        {
+          "label": "2026 trial archive",
+          "url": "https://clancy.courtdaemon.com/trial/"
+        },
+        {
+          "label": "People: latest court filings",
+          "url": "https://people.com/lindsay-clancy-trial-defense-new-court-filings-demand-evidence-12393792"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "aug-ohio-flooding",
       "date": "2026-08-12",
       "dateLabel": "August 12–17, 2026",
@@ -719,6 +752,35 @@
         {
           "label": "Capcom launch announcement",
           "url": "https://www.gamespress.com/en-US/Capcoms-Acclaimed-Action-Game-Onimusha-Way-of-the-Sword-Launches-World"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "sep-cornell-seven-case",
+      "date": "2026-09-16",
+      "dateLabel": "September 16, 2026 · Investigation reopened September 28",
+      "month": 9,
+      "category": "Legal & Courts",
+      "type": "event",
+      "title": "Cornell Seven case moves into civil court and renewed investigation",
+      "summary": "A former Cornell student identified as Jane Doe filed a civil lawsuit involving Cornell University, the Chi Phi fraternity, and seven former students over alleged sexual assault. The allegations are disputed; no criminal charges had been filed as of December 19, 2026.",
+      "detail": "The Tompkins County District Attorney reopened the criminal review on September 28, and New York later appointed a special prosecutor. Track the civil lawsuit and criminal investigation separately; the allegations have not been established as facts in a criminal trial.",
+      "tags": [
+        "Cornell",
+        "New York",
+        "civil lawsuit",
+        "investigation",
+        "court"
+      ],
+      "links": [
+        {
+          "label": "Washington Post: Cornell defendant seeks limits on public statements",
+          "url": "https://www.washingtonpost.com/education/2026/10/12/defendants-lawyer-cornell-case-asks-judge-put-limits-public-statements/"
+        },
+        {
+          "label": "People: DA reopens Cornell case",
+          "url": "https://people.com/da-reopens-alleged-cornell-gang-rape-case-says-office-never-saw-frat-group-chat-12145571"
         }
       ],
       "status": "researched"
