@@ -33,6 +33,44 @@ Keep the data model flexible. Every entry should be able to exist on its own and
 
 Artifacts can attach to Events, Selections, Themes, or People. A favorite song can be a Selection with an album-cover image and a Spotify link; a clip can be an Artifact attached to a particular month or inside-joke; a trip can be an Event with several photos.
 
+### Media container
+
+Media belongs inside an entry's `media` object. Keep the original source in `src`; the renderer decides how to present it based on `type`. An entry can hold multiple media items, so a single moment can contain a YouTube clip, a 7TV emote, screenshots, and GIFs together. The card stays compact until its **Show details & media** control is opened.
+
+```json
+"media": {
+  "items": [
+    {
+      "type": "youtube",
+      "provider": "youtube",
+      "src": "https://www.youtube.com/watch?v=VIDEO_ID",
+      "title": "The original clip",
+      "caption": "The moment worth keeping"
+    },
+    {
+      "type": "emote",
+      "provider": "7tv",
+      "src": "https://cdn.7tv.app/emote/EMOTE_ID/4x.webp",
+      "sourceUrl": "https://7tv.app/emotes/EMOTE_ID",
+      "alt": "7TV emote name",
+      "caption": "The chat reaction"
+    },
+    {
+      "type": "gif",
+      "src": "https://media.example.com/clip.gif",
+      "alt": "Description of the GIF"
+    }
+  ]
+}
+```
+
+Supported media types in this renderer:
+- `youtube` / `video`: `src` is a YouTube watch, short, embed, or youtu.be URL. The renderer extracts the video ID and embeds it using YouTube's privacy-enhanced domain.
+- `emote`, `gif`, `image`: `src` is a direct HTTPS image URL. For 7TV, use the CDN image URL as `src` and keep the emote's 7TV page in `sourceUrl`.
+- Optional `title`, `alt`, `caption`, and `sourceUrl` provide accessible labels, context, and an original-source link.
+
+The container is intentionally provider-extensible: a future provider can add a renderer without changing the entry shape. Only HTTPS media sources are rendered; unsupported or malformed items are skipped. The current page is a public static prototype, so do not place private or account-restricted media URLs in the repository. Prefer stable, publicly accessible media URLs or locally hosted assets.
+
 ### Suggested entry fields
 
 - \`id\`: stable unique identifier.
