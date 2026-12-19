@@ -1,0 +1,146 @@
+(function () {
+    "use strict";
+    const DATA_URL = "data/2026.json";
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    let data = null;
+    let activeChip = "";
+
+    function renderOverview() {
+        $("#event-total").textContent = data.timeline.length;
+        $("#prompt-total").textContent = data.prompts.length;
+        $("#timeline-count").textContent = data.timeline.length + " public markers";
+        $("#wrapped-stats").innerHTML = [
+            ["12","Months"],
+            [data.timeline.length,"Public markers"],
+            [data.categories.length,"Categories"],
+            [data.prompts.length,"Memory prompts"]
+        ].map(([value,label]) => '<div class="wrapped-stat"><span class="stat-value">' + value +
+            '</span><span class="stat-label">' + label + '</span></div>').join("");
+        $("#year").textContent = data.meta.year;
+    }
+
+    function renderCategoryControls() {
+        const select = $("#timeline-category");
+        const options = data.categories.map(category => '<option value="' + escapeHTML(category.label) + '">' +
+            escapeHTML(category.label) + '</option>').join("");
+        select.insertAdjacentHTML("beforeend", options);
+        $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
+            data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
+            '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("");
+    }
+
+    function linksMarkup(links) {
+        if (!links || !links.length) return "";
+        return '<div class="wrapped-links">' + links.map(link =>
+            '<a href="' + escapeHTML(link.url) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHTML(link.label) + ' ↗</a>'
+        ).join("") + '</div>';
+    }
+
+    function timelineCard(item, index) {
+        const detailId = "wrapped-detail-" + escapeHTML(item.id);
+        const tags = (item.tags || []).map(tag => '<span class="wrapped-tag">' + escapeHTML(tag) + '</span>').join("");
+        const detail = item.detail ? '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
+            detailId + '" data-detail="' + escapeHTML(item.id) + '">More context</button><div class="wrapped-detail" id="' +
+            detailId + '" hidden>' + escapeHTML(item.detail) + linksMarkup(item.links) + '</div>' : linksMarkup(item.links);
+        const side = index % 2 === 0 ? "right" : "left";
+        return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
+            '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
+            '<div class="grid-post"><p class="grid-post__date">' + escapeHTML(item.dateLabel) +
+            '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span></p><h3 class="grid-post__title">' +
+            escapeHTML(item.title) + '</h3><div class="grid-post__content">' + escapeHTML(item.summary) +
+            '</div><div class="grid-post__metadata">' + tags + '</div>' + detail + '</div></article>';
+    }
+
+    function renderTimeline() {
+        const query = $("#timeline-search").value.trim().toLowerCase();
+        const category = activeChip || $("#timeline-category").value;
+        const month = $("#timeline-month").value;
+        const visible = data.timeline.filter(item =>
+            (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
+            (!category || item.category === category) &&
+            (!month || String(item.month) === month)
+        );
+        if (!visible.length) {
+            $("#timeline-items").innerHTML = '<p class="timeline-empty">No moments match those filters. Try another category or clear the search.</p>';
+            $("#timeline-filter-count").textContent = "0 shown";
+            return;
+        }
+        let html = "";
+        let lastMonth = 0;
+        visible.forEach((item, index) => {
+            if (item.month !== lastMonth) {
+                lastMonth = item.month;
+                html += '<div class="timeline__divider"><div class="timeline__divider_content">' +
+                    monthNames[item.month - 1] + ' 2026</div></div>';
+            }
+            html += timelineCard(item, index);
+        });
+        $("#timeline-items").innerHTML = html;
+        $("#timeline-filter-count").textContent = visible.length + " of " + data.timeline.length + " shown";
+    }
+
+    function renderCollections() {
+        $("#collection-grid").innerHTML = data.categories.map(category => {
+            const count = data.timeline.filter(item => item.category === category.label).length;
+            return '<article class="collection-card"><span class="collection-kicker">Collection / ' +
+                escapeHTML(category.id) + '</span><h3>' + escapeHTML(category.label) + '</h3><p>' +
+                escapeHTML(category.description) + '</p><span class="collection-count">' +
+                count + ' public markers · personal items to collect</span></article>';
+        }).join("");
+        $("#prompt-grid").innerHTML = data.prompts.map(prompt =>
+            '<article class="prompt-card"><span class="collection-kicker">' + escapeHTML(prompt.category) +
+            ' / ' + escapeHTML(prompt.type) + '</span><h3>' + escapeHTML(prompt.title) +
+            '</h3><p>' + escapeHTML(prompt.description) + '</p></article>'
+        ).join("");
+    }
+
+    $("#timeline-items").addEventListener("click", event => {
+        const button = event.target.closest("[data-detail]");
+        if (!button) return;
+        const panel = $("#" + button.getAttribute("aria-controls"));
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+        button.textContent = expanded ? "More context" : "Less context";
+    });
+    $("#category-chips").addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        activeChip = button.dataset.category;
+        $("#timeline-category").value = activeChip;
+        $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
+            chip.setAttribute("aria-pressed", String(chip === button))
+        );
+        renderTimeline();
+    });
+    $("#timeline-category").addEventListener("change", () => {
+        activeChip = $("#timeline-category").value;
+        $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
+            chip.setAttribute("aria-pressed", String(chip.dataset.category === activeChip))
+        );
+        renderTimeline();
+    });
+    $("#timeline-search").addEventListener("input", renderTimeline);
+    $("#timeline-month").addEventListener("change", renderTimeline);
+
+    fetch(DATA_URL, { credentials: "same-origin" })
+        .then(response => { if (!response.ok) throw new Error("Wrapped data unavailable (" + response.status + ")"); return response.json(); })
+        .then(payload => {
+            data = payload;
+            renderOverview();
+            renderCategoryControls();
+            renderTimeline();
+            renderCollections();
+            document.documentElement.dataset.wrappedLoaded = "true";
+        })
+        .catch(error => {
+            console.error("2026 Wrapped:", error);
+            $("#timeline-items").innerHTML = '<p class="timeline-empty">The 2026 data could not be loaded. Check that data/2026.json is available beside this page.</p>';
+            $("#timeline-count").textContent = "Data unavailable";
+        });
+}());
