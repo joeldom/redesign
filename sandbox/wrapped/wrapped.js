@@ -63,6 +63,15 @@
         return "";
     }
 
+    function tweetId(src) {
+        try {
+            const url = new URL(src);
+            if (!/(^|\\.)(x|twitter)\\.com$/.test(url.hostname)) return "";
+            const match = url.pathname.match(/\\/status\\/(\\d+)/);
+            return match ? match[1] : "";
+        } catch (_) { return ""; }
+    }
+
     function mediaItemMarkup(media) {
         const type = String(media.type || "").toLowerCase();
         const src = safeHttpsURL(media.src);
@@ -71,7 +80,13 @@
         const alt = escapeHTML(media.alt || media.title || "Wrapped media");
         let content = "";
 
-        if (type === "youtube" || type === "video") {
+        if (type === "tweet" || type === "twitter" || type === "x") {
+            const id = tweetId(src);
+            if (!id) return "";
+            content = '<div class="wrapped-media-frame wrapped-media-tweet"><iframe src="https://platform.twitter.com/embed/Tweet.html?id=' +
+                encodeURIComponent(id) + '&theme=dark&dnt=true" title="' + escapeHTML(media.title || "Embedded post on X") +
+                '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+        } else if (type === "youtube" || type === "video") {
             const id = youtubeVideoId(src);
             if (!id) return "";
             content = '<div class="wrapped-media-frame wrapped-media-video"><iframe src="https://www.youtube-nocookie.com/embed/' +
@@ -84,7 +99,8 @@
             return "";
         }
 
-        const sourceLink = media.sourceUrl ? safeHttpsURL(media.sourceUrl) : "";
+        const sourceLink = media.sourceUrl ? safeHttpsURL(media.sourceUrl) :
+            ((type === "tweet" || type === "twitter" || type === "x") ? src : "");
         return '<figure class="wrapped-media-item">' + content + caption +
             (sourceLink ? '<a class="wrapped-media-source" href="' + escapeHTML(sourceLink) +
             '" target="_blank" rel="noopener noreferrer">Open original ↗</a>' : "") + '</figure>';
