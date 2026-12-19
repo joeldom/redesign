@@ -1,0 +1,750 @@
+{
+  "meta": {
+    "year": 2026,
+    "title": "2026 Wrapped",
+    "label": "First pass · public context + personal collection prompts",
+    "privacy": "private-by-default-intent / public-static-prototype",
+    "note": "Public events are researched context. Personal memories are intentionally not fabricated."
+  },
+  "categories": [
+    {
+      "id": "personal",
+      "label": "Personal",
+      "description": "Milestones, people, places, routines, and moments."
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "description": "Songs, albums, artists, playlists, and live music."
+    },
+    {
+      "id": "games",
+      "label": "Games",
+      "description": "Releases, playthroughs, multiplayer, clips, and achievements."
+    },
+    {
+      "id": "film-tv",
+      "label": "Film & TV",
+      "description": "Movies, series, scenes, characters, and quotes."
+    },
+    {
+      "id": "internet",
+      "label": "Internet",
+      "description": "Memes, streams, creators, emotes, clips, and rabbit holes."
+    },
+    {
+      "id": "creative",
+      "label": "Creative & Work",
+      "description": "Projects, design, development, career, and experiments."
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "description": "Friends, family, creators, collaborators, and remembrance."
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "description": "Travel, local discoveries, venues, and memorable meals."
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "description": "News, politics, science, technology, and public events."
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "description": "Storms, unusual weather, and local environmental moments."
+    },
+    {
+      "id": "sports",
+      "label": "Sports",
+      "description": "Tournaments, teams, athletes, and records."
+    },
+    {
+      "id": "artifacts",
+      "label": "Artifacts",
+      "description": "Photos, screenshots, messages, videos, and saved links."
+    }
+  ],
+  "timeline": [
+    {
+      "id": "jan-maduro",
+      "date": "2026-01-03",
+      "dateLabel": "January 3, 2026",
+      "month": 1,
+      "category": "World",
+      "type": "event",
+      "title": "A major operation in Venezuela",
+      "summary": "U.S. forces capture Venezuelan President Nicolás Maduro, opening the year with a major geopolitical shock.",
+      "detail": "A headline event for the world chronology. Keep it as context; add personal reactions or where you encountered the news only if you want that memory represented.",
+      "tags": [
+        "Venezuela",
+        "world news",
+        "politics"
+      ],
+      "links": [
+        {
+          "label": "2026 year in review",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jan-storm",
+      "date": "2026-01-24",
+      "dateLabel": "January 24–26, 2026",
+      "month": 1,
+      "category": "Weather",
+      "type": "event",
+      "title": "A major January winter storm",
+      "summary": "A large winter storm affects the United States; a useful marker for weather, travel, and regional memories.",
+      "detail": "NOAA's Weather Prediction Center maintains a 2026 storm summary archive. Add local impacts or photos if this affected your area.",
+      "tags": [
+        "winter",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jan-epstein",
+      "date": "2026-01-30",
+      "dateLabel": "January 30, 2026",
+      "month": 1,
+      "category": "World",
+      "type": "event",
+      "title": "A major Epstein files release",
+      "summary": "The U.S. Department of Justice publishes more than three million additional responsive pages; the combined production reaches nearly 3.5 million pages.",
+      "detail": "This is a document-release milestone. The DOJ itself cautioned that responsive material could include unverified or false submissions, so publication should not be treated as validation of every claim inside the files.",
+      "tags": [
+        "Epstein files",
+        "DOJ",
+        "transparency"
+      ],
+      "links": [
+        {
+          "label": "DOJ release",
+          "url": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jan-ohara",
+      "date": "2026-01-30",
+      "dateLabel": "January 30, 2026",
+      "month": 1,
+      "category": "People",
+      "type": "event",
+      "title": "Catherine O’Hara",
+      "summary": "A major loss in film and television; a remembrance entry for an influential performer.",
+      "detail": "The year-end list of notable deaths is a starting point for a fuller month-by-month memorial section.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "television"
+      ],
+      "links": [
+        {
+          "label": "CBS notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-grammys",
+      "date": "2026-02-01",
+      "dateLabel": "February 1, 2026",
+      "month": 2,
+      "category": "Music",
+      "type": "event",
+      "title": "Bad Bunny makes Grammy history",
+      "summary": "Debí Tirar Más Fotos becomes the first Spanish-language album to win Album of the Year.",
+      "detail": "A standout music and culture moment of 2026. Could connect later to a personal favorite track, playlist, or listening phase.",
+      "tags": [
+        "Grammy Awards",
+        "Bad Bunny",
+        "music"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-olympics",
+      "date": "2026-02-06",
+      "dateLabel": "February 6–22, 2026",
+      "month": 2,
+      "category": "Sports",
+      "type": "event",
+      "title": "Milano Cortina Winter Olympics",
+      "summary": "The Winter Games bring a major international sports and culture moment, with Norway leading the gold-medal table.",
+      "detail": "Potential sub-entries: standout performances, U.S. hockey gold, Alysa Liu's figure-skating win, favorite moments, and personal viewing memories.",
+      "tags": [
+        "Olympics",
+        "Italy",
+        "winter sports"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-jesse-jackson",
+      "date": "2026-02-17",
+      "dateLabel": "February 17, 2026",
+      "month": 2,
+      "category": "People",
+      "type": "event",
+      "title": "Jesse Jackson",
+      "summary": "A remembrance marker for the civil-rights leader and public figure.",
+      "detail": "Part of a broader 2026 in-memoriam collection; additional people can be added as separate entries or grouped by field.",
+      "tags": [
+        "in memoriam",
+        "civil rights"
+      ],
+      "links": [
+        {
+          "label": "AP year in review",
+          "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-iran-war",
+      "date": "2026-02-28",
+      "dateLabel": "February 28, 2026",
+      "month": 2,
+      "category": "World",
+      "type": "event",
+      "title": "The Iran war begins",
+      "summary": "U.S. and Israeli strikes on Iran begin a new regional war.",
+      "detail": "This is the date interpreted from your note about “the day the war started.” Later ceasefire / pause / renewed-hostilities phases should be recorded separately rather than collapsed into the opening date.",
+      "tags": [
+        "Iran",
+        "war",
+        "geopolitics"
+      ],
+      "links": [
+        {
+          "label": "UK Parliament briefing",
+          "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11075/"
+        },
+        {
+          "label": "UN report",
+          "url": "https://digitallibrary.un.org/nanna/record/4129906/files/A_81_371-EN.pdf"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "mar-blizzard",
+      "date": "2026-03-15",
+      "dateLabel": "March 15–17, 2026",
+      "month": 3,
+      "category": "Weather",
+      "type": "event",
+      "title": "Mid-March blizzard",
+      "summary": "A High Plains to Great Lakes blizzard appears in NOAA's major-storm archive.",
+      "detail": "Add regional impacts, photos, closures, or travel stories if relevant.",
+      "tags": [
+        "blizzard",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "mar-norris",
+      "date": "2026-03-19",
+      "dateLabel": "March 19, 2026",
+      "month": 3,
+      "category": "People",
+      "type": "event",
+      "title": "Chuck Norris",
+      "summary": "A popular-culture and film remembrance marker.",
+      "detail": "A notable death to include in the year-end remembrance collection.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "pop culture"
+      ],
+      "links": [
+        {
+          "label": "CBS notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "apr-artemis",
+      "date": "2026-04-01",
+      "dateLabel": "April 1–10, 2026",
+      "month": 4,
+      "category": "World",
+      "type": "event",
+      "title": "Artemis II flies around the Moon",
+      "summary": "NASA launches the first crewed Artemis mission and completes a lunar flyby.",
+      "detail": "A major spaceflight milestone. The crewed mission launched April 1 and splashed down April 10.",
+      "tags": [
+        "NASA",
+        "space",
+        "science"
+      ],
+      "links": [
+        {
+          "label": "NASA Artemis II",
+          "url": "https://www.nasa.gov/mission/artemis-ii/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "may-turner",
+      "date": "2026-05-06",
+      "dateLabel": "May 6, 2026",
+      "month": 5,
+      "category": "People",
+      "type": "event",
+      "title": "Ted Turner",
+      "summary": "A remembrance marker for the media entrepreneur and broadcasting pioneer.",
+      "detail": "A major name in television and news history.",
+      "tags": [
+        "in memoriam",
+        "media"
+      ],
+      "links": [
+        {
+          "label": "AP year in review",
+          "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "may-ebola",
+      "date": "2026-05-17",
+      "dateLabel": "May 17, 2026",
+      "month": 5,
+      "category": "World",
+      "type": "event",
+      "title": "WHO declares an Ebola public-health emergency",
+      "summary": "WHO determines the Bundibugyo Ebola outbreak in the Democratic Republic of the Congo and Uganda is a public health emergency of international concern.",
+      "detail": "Use WHO's specific classification and avoid conflating it with a pandemic declaration.",
+      "tags": [
+        "WHO",
+        "Ebola",
+        "public health"
+      ],
+      "links": [
+        {
+          "label": "WHO statement",
+          "url": "https://www.who.int/news/item/17-05-2026-epidemic-of-ebola-disease-in-the-democratic-republic-of-the-congo-and-uganda-determined-a-public-health-emergency-of-international-concern"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jun-world-cup",
+      "date": "2026-06-11",
+      "dateLabel": "June 11 – July 19, 2026",
+      "month": 6,
+      "category": "Sports",
+      "type": "event",
+      "title": "The 2026 FIFA World Cup",
+      "summary": "The expanded 48-team tournament opens in Mexico City and is hosted across Canada, Mexico, and the United States.",
+      "detail": "Potential sub-entries: opening match, favorite teams, standout goals, final, and any personal viewing rituals.",
+      "tags": [
+        "FIFA",
+        "World Cup",
+        "soccer"
+      ],
+      "links": [
+        {
+          "label": "FIFA opening match",
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/estadio-azteca-mexico-city-host-opening-match-world-cup-2026"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jun-onimusha-date",
+      "date": "2026-06-02",
+      "dateLabel": "June 2, 2026",
+      "month": 6,
+      "category": "Games",
+      "type": "event",
+      "title": "Onimusha: Way of the Sword gets its release date",
+      "summary": "Capcom announces a September 25 release date and releases a playable demo; the date is later moved earlier to September 4.",
+      "detail": "Keep the announcement and the eventual launch as separate beats if the game becomes a personal highlight.",
+      "tags": [
+        "Capcom",
+        "Onimusha",
+        "release date"
+      ],
+      "links": [
+        {
+          "label": "PlayStation Blog",
+          "url": "https://blog.playstation.com/2026/06/02/onimusha-way-of-the-sword-out-september-25-ps5-demo-out-today/"
+        },
+        {
+          "label": "Updated release date",
+          "url": "https://www.gamespress.com/Onimusha-Way-of-the-Sword-Release-Date-Advances-to-September-4"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jul-america250",
+      "date": "2026-07-04",
+      "dateLabel": "July 4, 2026",
+      "month": 7,
+      "category": "World",
+      "type": "event",
+      "title": "America turns 250",
+      "summary": "The United States marks the 250th anniversary of the Declaration of Independence.",
+      "detail": "A major national anniversary, with celebrations and commemorations across the country.",
+      "tags": [
+        "America 250",
+        "anniversary",
+        "United States"
+      ],
+      "links": [
+        {
+          "label": "U.S. Census Bureau",
+          "url": "https://www.census.gov/about/freedom-250.html"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jul-iran-resume",
+      "date": "2026-07-08",
+      "dateLabel": "July 8, 2026",
+      "month": 7,
+      "category": "World",
+      "type": "event",
+      "title": "Iran hostilities resume",
+      "summary": "The earlier pause in the Iran conflict breaks and strikes resume.",
+      "detail": "Keep this as a separate timeline event from the February 28 start; the conflict had several distinct phases.",
+      "tags": [
+        "Iran",
+        "war",
+        "geopolitics"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "needs-check"
+    },
+    {
+      "id": "aug-dolly",
+      "date": "2026-08-25",
+      "dateLabel": "August 25, 2026",
+      "month": 8,
+      "category": "People",
+      "type": "event",
+      "title": "Dolly Parton",
+      "summary": "A major loss in music and popular culture.",
+      "detail": "A year-end remembrance marker for a celebrated songwriter and philanthropist.",
+      "tags": [
+        "in memoriam",
+        "music"
+      ],
+      "links": [
+        {
+          "label": "Reuters remembrance",
+          "url": "https://www.reuters.com/obituary/notable-deaths-2026-2026-12-18/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "sep-onimusha-launch",
+      "date": "2026-09-04",
+      "dateLabel": "September 4, 2026",
+      "month": 9,
+      "category": "Games",
+      "type": "event",
+      "title": "Onimusha: Way of the Sword launches",
+      "summary": "The long-awaited new Onimusha installment launches worldwide.",
+      "detail": "The release date was moved forward from September 25 to September 4. A likely personal Wrapped candidate if this was one of the year's defining games.",
+      "tags": [
+        "Capcom",
+        "Onimusha",
+        "game release"
+      ],
+      "links": [
+        {
+          "label": "Capcom launch announcement",
+          "url": "https://www.gamespress.com/en-US/Capcoms-Acclaimed-Action-Game-Onimusha-Way-of-the-Sword-Launches-World"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "oct-france",
+      "date": "2026-10-17",
+      "dateLabel": "October 17, 2026",
+      "month": 10,
+      "category": "World",
+      "type": "event",
+      "title": "Major unrest in France",
+      "summary": "Cost-of-living protests escalate into riots and widespread unrest.",
+      "detail": "A notable social and political event in the year's global chronology.",
+      "tags": [
+        "France",
+        "protests",
+        "world news"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "nov-gta6",
+      "date": "2026-11-19",
+      "dateLabel": "November 19, 2026",
+      "month": 11,
+      "category": "Games",
+      "type": "event",
+      "title": "Grand Theft Auto VI launches",
+      "summary": "Rockstar releases Grand Theft Auto VI worldwide for PlayStation 5 and Xbox Series X|S.",
+      "detail": "Assuming your shorthand “GT6” meant GTA VI. If you meant Gran Turismo 6 or another game, this entry should be replaced.",
+      "tags": [
+        "Rockstar",
+        "GTA VI",
+        "game release"
+      ],
+      "links": [
+        {
+          "label": "Rockstar launch announcement",
+          "url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "nov-storm",
+      "date": "2026-11-25",
+      "dateLabel": "November 25–27, 2026",
+      "month": 11,
+      "category": "Weather",
+      "type": "event",
+      "title": "Thanksgiving storm",
+      "summary": "A Midwest-to-eastern U.S. storm is tracked in NOAA's 2026 archive.",
+      "detail": "Potentially relevant to travel, holiday gatherings, power outages, and local weather memories.",
+      "tags": [
+        "Thanksgiving",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "dec-game-awards",
+      "date": "2026-12-10",
+      "dateLabel": "December 10, 2026",
+      "month": 12,
+      "category": "Games",
+      "type": "event",
+      "title": "The Game Awards 2026",
+      "summary": "The annual games ceremony and major reveal showcase takes place in Los Angeles.",
+      "detail": "The Game of the Year result is intentionally flagged for verification: an official category page and a third-party recap currently disagree. Add the winner only after checking the final official results.",
+      "tags": [
+        "The Game Awards",
+        "gaming",
+        "awards"
+      ],
+      "links": [
+        {
+          "label": "Official Game Awards category",
+          "url": "https://thegameawards.com/categories/game-of-the-year"
+        },
+        {
+          "label": "Game Informer recap",
+          "url": "https://gameinformer.com/the-game-awards-2026/2026/12/10/every-winner-at-the-game-awards-2026"
+        }
+      ],
+      "status": "needs-check"
+    },
+    {
+      "id": "dec-epstein-act2",
+      "date": "2026-12-17",
+      "dateLabel": "December 17, 2026",
+      "month": 12,
+      "category": "World",
+      "type": "event",
+      "title": "A second Epstein-files disclosure law",
+      "summary": "Congress overrides a presidential veto, enacting a new transparency law requiring further access to Epstein-related records.",
+      "detail": "This is a legal / disclosure milestone, not a new file drop. As of the current reporting, no new public batch has been given a confirmed release date.",
+      "tags": [
+        "Epstein files",
+        "Congress",
+        "transparency"
+      ],
+      "links": [
+        {
+          "label": "AP explainer",
+          "url": "https://apnews.com/article/b5d77102b2837956e3499536f892725f"
+        },
+        {
+          "label": "AP veto override report",
+          "url": "https://apnews.com/article/14fa6bd167f3d963478b39b570112299"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "dec-deaths",
+      "date": "2026-12-18",
+      "dateLabel": "Year-long remembrance · updated December 18",
+      "month": 12,
+      "category": "People",
+      "type": "event",
+      "title": "Remembering the people lost in 2026",
+      "summary": "A year-end remembrance spanning music, film, television, sports, public life, science, and technology.",
+      "detail": "Names highlighted across the year include Bob Weir, Catherine O’Hara, Robert Duvall, Jesse Jackson, Chuck Norris, Ted Turner, Dolly Parton, Michael Caine, Warren Buffett, and Lee Majors. This should grow as a curated memorial index rather than a wall of names.",
+      "tags": [
+        "in memoriam",
+        "year in review"
+      ],
+      "links": [
+        {
+          "label": "Reuters notable deaths",
+          "url": "https://www.reuters.com/obituary/notable-deaths-2026-2026-12-18/"
+        },
+        {
+          "label": "AP year in review",
+          "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
+        }
+      ],
+      "status": "researched"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "music-favorites",
+      "category": "Music",
+      "title": "The soundtrack",
+      "description": "Top song, album, artist, playlist, concert, discovery, and the track that became attached to a specific memory.",
+      "type": "selection"
+    },
+    {
+      "id": "game-favorites",
+      "category": "Games",
+      "title": "The games that owned the year",
+      "description": "Most played, best finished, favorite release, multiplayer memory, biggest surprise, best character, and funniest clip.",
+      "type": "selection"
+    },
+    {
+      "id": "clips-emotes",
+      "category": "Internet",
+      "title": "Clips, emotes & chat lore",
+      "description": "The clip that kept getting reposted, most-used emote, funniest chat moment, stream you always returned to, and running jokes.",
+      "type": "artifact"
+    },
+    {
+      "id": "memes",
+      "category": "Internet",
+      "title": "The meme archive",
+      "description": "Memes that defined a month, reaction images, phrases that escaped their original context, and screenshots that still make sense only to the people involved.",
+      "type": "artifact"
+    },
+    {
+      "id": "film-tv",
+      "category": "Film & TV",
+      "title": "What stayed on screen",
+      "description": "Favorite movie, series, episode, scene, character, quote, comfort rewatch, and unexpected recommendation.",
+      "type": "selection"
+    },
+    {
+      "id": "people",
+      "category": "People",
+      "title": "People & conversations",
+      "description": "New connections, reunions, collaborations, messages worth keeping, and the conversations that changed the direction of a day.",
+      "type": "event"
+    },
+    {
+      "id": "places",
+      "category": "Places",
+      "title": "Places and little rituals",
+      "description": "Trips, restaurants, venues, local discoveries, favorite meals, repeated routes, and places that became part of the year.",
+      "type": "event"
+    },
+    {
+      "id": "creative",
+      "category": "Creative & Work",
+      "title": "Things made and moved forward",
+      "description": "Projects shipped, experiments, career moments, skills learned, website milestones, and ideas that took on a life of their own.",
+      "type": "event"
+    },
+    {
+      "id": "personal",
+      "category": "Personal",
+      "title": "The personal timeline",
+      "description": "Milestones, turning points, small wins, difficult chapters, firsts, endings, routines, and the ordinary days worth remembering.",
+      "type": "event"
+    },
+    {
+      "id": "numbers",
+      "category": "Artifacts",
+      "title": "Numbers with a story",
+      "description": "Listening minutes, game hours, books, shows, photos, posts, miles, purchases, or other counts only when the source is available.",
+      "type": "statistic"
+    },
+    {
+      "id": "screenshots",
+      "category": "Artifacts",
+      "title": "The artifact shelf",
+      "description": "Photos, screenshots, voice notes, saved posts, messages, playlists, videos, receipts, and links that make the year tangible.",
+      "type": "artifact"
+    },
+    {
+      "id": "year-title",
+      "category": "Personal",
+      "title": "If 2026 had a title",
+      "description": "One title, one color, one song, one character, one phrase, and one thing to tell your future self.",
+      "type": "theme"
+    }
+  ]
+}
