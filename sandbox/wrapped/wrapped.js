@@ -78,7 +78,7 @@
                 encodeURIComponent(id) + '" title="' + escapeHTML(media.title || "YouTube video") +
                 '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
         } else if (type === "image" || type === "gif" || type === "emote") {
-            content = '<img class="wrapped-media-image" src="' + src + '" alt="' + alt +
+            content = '<img class="wrapped-media-image" src="' + escapeHTML(src) + '" alt="' + alt +
                 '" loading="lazy" decoding="async">';
         } else {
             return "";
@@ -86,7 +86,7 @@
 
         const sourceLink = media.sourceUrl ? safeHttpsURL(media.sourceUrl) : "";
         return '<figure class="wrapped-media-item">' + content + caption +
-            (sourceLink ? '<a class="wrapped-media-source" href="' + sourceLink +
+            (sourceLink ? '<a class="wrapped-media-source" href="' + escapeHTML(sourceLink) +
             '" target="_blank" rel="noopener noreferrer">Open original ↗</a>' : "") + '</figure>';
     }
 
@@ -190,7 +190,8 @@
         const expanded = button.getAttribute("aria-expanded") === "true";
         button.setAttribute("aria-expanded", String(!expanded));
         panel.hidden = expanded;
-        button.textContent = expanded ? (panel.querySelector(".wrapped-media-grid") ? "Show details & media" : "More context") : "Hide details & media";
+        button.textContent = expanded ? (panel.querySelector(".wrapped-media-grid") ? "Show details & media" : "More context") :
+            (panel.querySelector(".wrapped-media-grid") ? "Hide details & media" : "Less context");
     });
     $("#category-chips").addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
