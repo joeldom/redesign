@@ -162,6 +162,29 @@
       "status": "researched"
     },
     {
+      "id": "jan-carolinas-storm",
+      "date": "2026-01-31",
+      "dateLabel": "January 31 – February 2, 2026",
+      "month": 1,
+      "category": "Weather",
+      "type": "event",
+      "title": "Southern Appalachians and Carolinas winter storm",
+      "summary": "A second major winter-weather system appears in NOAA's early-year storm archive.",
+      "detail": "Add local conditions, travel effects, or photos if this overlapped with personal plans.",
+      "tags": [
+        "winter",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "feb-grammys",
       "date": "2026-02-01",
       "dateLabel": "February 1, 2026",
@@ -230,6 +253,80 @@
       "status": "researched"
     },
     {
+      "id": "feb-sierra-snow",
+      "date": "2026-02-19",
+      "dateLabel": "February 19–20, 2026",
+      "month": 2,
+      "category": "Weather",
+      "type": "event",
+      "title": "Sierra Nevada snow event",
+      "summary": "NOAA tracks a significant Sierra Nevada snow event.",
+      "detail": "Regional weather marker from the national storm archive.",
+      "tags": [
+        "snow",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-noreaster",
+      "date": "2026-02-23",
+      "dateLabel": "February 23–24, 2026",
+      "month": 2,
+      "category": "Weather",
+      "type": "event",
+      "title": "Late-February Nor’easter",
+      "summary": "A notable coastal winter storm is included in NOAA's 2026 summary archive.",
+      "detail": "Add local conditions and travel disruption if it affected the year personally.",
+      "tags": [
+        "Nor’easter",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-requiem",
+      "date": "2026-02-27",
+      "dateLabel": "February 27, 2026",
+      "month": 2,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil Requiem (RE9) launches",
+      "summary": "The ninth mainline Resident Evil game launches worldwide, returning players to Raccoon City with Grace Ashcroft and Leon S. Kennedy.",
+      "detail": "A major game-release marker. This is the title commonly referred to as RE9; Capcom's official title is Resident Evil Requiem.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "RE9",
+        "survival horror"
+      ],
+      "links": [
+        {
+          "label": "Capcom launch details",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        },
+        {
+          "label": "Official PlayStation listing",
+          "url": "https://www.playstation.com/en-us/games/resident-evil-requiem/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "feb-iran-war",
       "date": "2026-02-28",
       "dateLabel": "February 28, 2026",
@@ -280,6 +377,29 @@
       "status": "researched"
     },
     {
+      "id": "mar-requiem-sales",
+      "date": "2026-03-16",
+      "dateLabel": "March 16, 2026",
+      "month": 3,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil Requiem passes six million sales",
+      "summary": "Capcom reports that Requiem reaches six million units sold, the fastest title in the series to reach that milestone.",
+      "detail": "A second beat for the RE9 story: launch in February, then an early sales milestone in March.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "sales"
+      ],
+      "links": [
+        {
+          "label": "Capcom investor release",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "mar-norris",
       "date": "2026-03-19",
       "dateLabel": "March 19, 2026",
@@ -298,6 +418,29 @@
         {
           "label": "CBS notable deaths",
           "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "mar-re-anniversary",
+      "date": "2026-03-22",
+      "dateLabel": "March 22, 2026",
+      "month": 3,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil turns 30",
+      "summary": "The Resident Evil series marks its 30th anniversary.",
+      "detail": "A franchise milestone that pairs naturally with the release of Resident Evil Requiem earlier in the year.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "anniversary"
+      ],
+      "links": [
+        {
+          "label": "Capcom anniversary announcement",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
         }
       ],
       "status": "researched"
@@ -371,6 +514,33 @@
       "status": "researched"
     },
     {
+      "id": "jun-onimusha-date",
+      "date": "2026-06-02",
+      "dateLabel": "June 2, 2026",
+      "month": 6,
+      "category": "Games",
+      "type": "event",
+      "title": "Onimusha: Way of the Sword gets its release date",
+      "summary": "Capcom announces a September 25 release date and releases a playable demo; the date is later moved earlier to September 4.",
+      "detail": "Keep the announcement and the eventual launch as separate beats if the game becomes a personal highlight.",
+      "tags": [
+        "Capcom",
+        "Onimusha",
+        "release date"
+      ],
+      "links": [
+        {
+          "label": "PlayStation Blog",
+          "url": "https://blog.playstation.com/2026/06/02/onimusha-way-of-the-sword-out-september-25-ps5-demo-out-today/"
+        },
+        {
+          "label": "Updated release date",
+          "url": "https://www.gamespress.com/Onimusha-Way-of-the-Sword-Release-Date-Advances-to-September-4"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "jun-world-cup",
       "date": "2026-06-11",
       "dateLabel": "June 11 – July 19, 2026",
@@ -394,28 +564,47 @@
       "status": "researched"
     },
     {
-      "id": "jun-onimusha-date",
-      "date": "2026-06-02",
-      "dateLabel": "June 2, 2026",
+      "id": "jun-southeast-rain",
+      "date": "2026-06-15",
+      "dateLabel": "June 15–19, 2026",
       "month": 6,
-      "category": "Games",
+      "category": "Weather",
       "type": "event",
-      "title": "Onimusha: Way of the Sword gets its release date",
-      "summary": "Capcom announces a September 25 release date and releases a playable demo; the date is later moved earlier to September 4.",
-      "detail": "Keep the announcement and the eventual launch as separate beats if the game becomes a personal highlight.",
+      "title": "Bands of heavy rain across the Southeast",
+      "summary": "NOAA tracks multiple days of heavy rain moving across the southeastern United States.",
+      "detail": "A useful regional weather marker; add local effects or photos if relevant.",
       "tags": [
-        "Capcom",
-        "Onimusha",
-        "release date"
+        "heavy rain",
+        "NOAA",
+        "weather"
       ],
       "links": [
         {
-          "label": "PlayStation Blog",
-          "url": "https://blog.playstation.com/2026/06/02/onimusha-way-of-the-sword-out-september-25-ps5-demo-out-today/"
-        },
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jun-ohio-valley-rain",
+      "date": "2026-06-28",
+      "dateLabel": "June 28–29, 2026",
+      "month": 6,
+      "category": "Weather",
+      "type": "event",
+      "title": "Heavy rain in Indiana, Kentucky, and Tennessee",
+      "summary": "A late-June rainfall event is included in NOAA's national storm archive.",
+      "detail": "Potentially useful context for regional travel, flooding, or summer-weather memories.",
+      "tags": [
+        "heavy rain",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
         {
-          "label": "Updated release date",
-          "url": "https://www.gamespress.com/Onimusha-Way-of-the-Sword-Release-Date-Advances-to-September-4"
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
         }
       ],
       "status": "researched"
@@ -467,6 +656,29 @@
       "status": "needs-check"
     },
     {
+      "id": "aug-ohio-flooding",
+      "date": "2026-08-12",
+      "dateLabel": "August 12–17, 2026",
+      "month": 8,
+      "category": "Weather",
+      "type": "event",
+      "title": "Ohio Valley and Midwest heavy rain / flooding",
+      "summary": "A multi-day heavy-rain and flooding event is recorded by NOAA.",
+      "detail": "Especially worth checking for local Pittsburgh / western Pennsylvania impacts and any personal photos or travel disruption.",
+      "tags": [
+        "Ohio Valley",
+        "flooding",
+        "NOAA"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "aug-dolly",
       "date": "2026-08-25",
       "dateLabel": "August 25, 2026",
@@ -512,6 +724,30 @@
       "status": "researched"
     },
     {
+      "id": "oct-california-flooding",
+      "date": "2026-10-11",
+      "dateLabel": "October 11–23, 2026",
+      "month": 10,
+      "category": "Weather",
+      "type": "event",
+      "title": "California and Four Corners flooding",
+      "summary": "NOAA records an extended period of heavy rainfall and flooding across California and the Four Corners region.",
+      "detail": "A significant multi-day weather event for the national chronology.",
+      "tags": [
+        "California",
+        "Four Corners",
+        "flooding",
+        "NOAA"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "oct-france",
       "date": "2026-10-17",
       "dateLabel": "October 17, 2026",
@@ -530,6 +766,29 @@
         {
           "label": "2026 events overview",
           "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "nov-florida-flooding",
+      "date": "2026-11-03",
+      "dateLabel": "November 3–21, 2026",
+      "month": 11,
+      "category": "Weather",
+      "type": "event",
+      "title": "Florida multi-day heavy rainfall and flash flooding",
+      "summary": "NOAA tracks a prolonged heavy-rainfall and flash-flooding event in Florida.",
+      "detail": "A long-duration weather marker; add personal context if it affected travel, family, or plans.",
+      "tags": [
+        "Florida",
+        "flash flooding",
+        "NOAA"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
         }
       ],
       "status": "researched"
