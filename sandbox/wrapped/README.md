@@ -112,6 +112,9 @@ This is a starter chronology of notable events that could provide context around
 - **Jan 10 — Bob Weir dies.** Music remembrance marker. [AP year in review](https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5)
 
 ### February
+- **Feb 27 — Resident Evil Requiem (RE9) launches.** Capcom's ninth mainline Resident Evil entry releases worldwide. [Capcom launch announcement](https://www.gamespress.com/en-US/The-Wait-Is-Over-Resident-Evil-Requiem-Launches-Today) · [Capcom sales update](https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf)
+- **Mar 16 — Resident Evil Requiem passes six million units sold.** Capcom reports the fastest six-million sales milestone in the franchise. [Capcom](https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf)
+- **Mar 22 — Resident Evil turns 30.** The franchise marks its 30th anniversary. [Capcom](https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf)
 - **Feb 1 — Bad Bunny wins Grammy Album of the Year.** His Spanish-language album becomes the first to win the award. [HISTORY: 2026 events](https://www.history.com/articles/2026-events)
 - **Feb 6–22 — Milano Cortina Winter Olympics.** Major global sports and culture moment; Norway topped the gold-medal table. [HISTORY: 2026 events](https://www.history.com/articles/2026-events)
 - **Feb 17 — Jesse Jackson dies.** Civil-rights and public-life remembrance marker. [AP year in review](https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5)
