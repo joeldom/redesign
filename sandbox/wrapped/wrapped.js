@@ -60,7 +60,8 @@
         const query = $("#timeline-search").value.trim().toLowerCase();
         const category = activeChip || $("#timeline-category").value;
         const month = $("#timeline-month").value;
-        const visible = data.timeline.filter(item =>
+        const orderedTimeline = [...data.timeline].sort((a, b) => String(a.date || "9999").localeCompare(String(b.date || "9999")));
+        const visible = orderedTimeline.filter(item =>
             (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
             (!month || String(item.month) === month)
