@@ -274,3 +274,6 @@
 #wrapped .wrapped-media-image { display: block; width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; background: rgba(0,0,0,.22); }
 #wrapped .wrapped-media-item figcaption { margin-top: .45rem; color: #aeb9cc; font-size: .82rem; line-height: 1.4; }
 #wrapped .wrapped-media-source { display: inline-block; margin-top: .4rem; color: var(--cool-blue, #E0E9FE) !important; font-size: .78rem; }
+
+#wrapped .wrapped-media-tweet { min-height: 320px; }
+#wrapped .wrapped-media-tweet iframe { display: block; width: 100%; min-height: 320px; height: 550px; border: 0; background: transparent; }
