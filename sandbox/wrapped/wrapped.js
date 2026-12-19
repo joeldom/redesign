@@ -41,13 +41,13 @@
         ).join("") + '</div>';
     }
 
-    function timelineCard(item, index) {
+    function timelineCard(item, side) {
         const detailId = "wrapped-detail-" + escapeHTML(item.id);
         const tags = (item.tags || []).map(tag => '<span class="wrapped-tag">' + escapeHTML(tag) + '</span>').join("");
         const detail = item.detail ? '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
             detailId + '" data-detail="' + escapeHTML(item.id) + '">More context</button><div class="wrapped-detail" id="' +
             detailId + '" hidden>' + escapeHTML(item.detail) + linksMarkup(item.links) + '</div>' : linksMarkup(item.links);
-        const side = index % 2 === 0 ? "right" : "left";
+        side = side || "right";
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
             '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
             '<div class="grid-post"><p class="grid-post__date">' + escapeHTML(item.dateLabel) +
@@ -60,27 +60,49 @@
         const query = $("#timeline-search").value.trim().toLowerCase();
         const category = activeChip || $("#timeline-category").value;
         const month = $("#timeline-month").value;
-        const orderedTimeline = [...data.timeline].sort((a, b) => String(a.date || "9999").localeCompare(String(b.date || "9999")));
+        const orderedTimeline = [...data.timeline].sort((a, b) =>
+            String(a.date || "9999").localeCompare(String(b.date || "9999"))
+        );
         const visible = orderedTimeline.filter(item =>
             (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
             (!month || String(item.month) === month)
         );
+
         if (!visible.length) {
             $("#timeline-items").innerHTML = '<p class="timeline-empty">No moments match those filters. Try another category or clear the search.</p>';
             $("#timeline-filter-count").textContent = "0 shown";
             return;
         }
+
+        // Keep the Kickstarter rhythm: month markers, then paired left/right entries.
+        // The first chronological entry sits on the right, matching the Writing page.
         let html = "";
-        let lastMonth = 0;
-        visible.forEach((item, index) => {
-            if (item.month !== lastMonth) {
-                lastMonth = item.month;
-                html += '<div class="timeline__divider"><div class="timeline__divider_content">' +
-                    monthNames[item.month - 1] + ' 2026</div></div>';
+        let monthGroups = [];
+        visible.forEach(item => {
+            const key = item.month;
+            let group = monthGroups[monthGroups.length - 1];
+            if (!group || group.month !== key) {
+                group = { month: key, items: [] };
+                monthGroups.push(group);
             }
-            html += timelineCard(item, index);
+            group.items.push(item);
         });
+
+        monthGroups.forEach(group => {
+            html += '<div class="timeline__divider"><div class="timeline__divider_content">' +
+                monthNames[group.month - 1] + ' 2026</div></div>';
+
+            for (let i = 0; i < group.items.length; i += 2) {
+                const first = group.items[i];
+                const second = group.items[i + 1];
+                html += '<div class="timeline__row">';
+                html += timelineCard(first, "right");
+                if (second) html += timelineCard(second, "left");
+                html += '</div>';
+            }
+        });
+
         $("#timeline-items").innerHTML = html;
         $("#timeline-filter-count").textContent = visible.length + " of " + data.timeline.length + " shown";
     }
