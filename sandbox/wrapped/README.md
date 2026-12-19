@@ -133,6 +133,10 @@ Categories are intentionally broad. Add, merge, or split them as the archive dev
 - Space, science, and technology milestones
 - Notable deaths and cultural remembrance
 
+### Internet memes and viral moments
+- **August 21; viral in late September / early October — Knight Cat.** The AI-generated kitten in silver armour holding an oversized sword in a foggy, windswept field became a reaction meme about being small but holding your ground. It originated in @sickmanai's Kitten vs. Dragon series. [Creator account](https://www.instagram.com/sickmanai/) · [Trend background](https://renoise.ai/blog/knight-cat-meme-explained)
+- **Late October / November — Podcat.** A cat meowing into a microphone became a cat-podcast reaction template. The @MyPodcat account is a fan-made community account, not the original cat owner. [Podcat account](https://x.com/MyPodcat) · [X trend](https://x.com/i/trending/2115564813942497617)
+
 ### Legal and court cases
 - **July 27 – September 4 — Lindsay Clancy trial.** The Massachusetts murder trial ended in a mistrial after the jury could not reach a unanimous verdict. A mistrial is neither a conviction nor an acquittal; a retrial was scheduled for 2027. [2026 trial archive](https://clancy.courtdaemon.com/trial/)
 - **September 16 onward — Cornell Seven case.** A former Cornell student filed a civil lawsuit alleging sexual assault involving seven former students and the Chi Phi fraternity. The district attorney reopened the criminal review later in September, and a special prosecutor was appointed. The allegations remain disputed; no criminal charges had been filed as of December 19, 2026. [The Washington Post](https://www.washingtonpost.com/education/2026/10/12/defendants-lawyer-cornell-case-asks-judge-put-limits-public-statements/) · [People](https://people.com/da-reopens-alleged-cornell-gang-rape-case-says-office-never-saw-frat-group-chat-12145571)
