@@ -59,6 +59,13 @@ Media belongs inside an entry's `media` object. Keep the original source in `src
       "type": "gif",
       "src": "https://media.example.com/clip.gif",
       "alt": "Description of the GIF"
+    },
+    {
+      "type": "tweet",
+      "provider": "x",
+      "src": "https://x.com/ACCOUNT/status/POST_ID",
+      "title": "Original post",
+      "caption": "Why this post mattered"
     }
   ]
 }
@@ -67,6 +74,7 @@ Media belongs inside an entry's `media` object. Keep the original source in `src
 Supported media types in this renderer:
 - `youtube` / `video`: `src` is a YouTube watch, short, embed, or youtu.be URL. The renderer extracts the video ID and embeds it using YouTube's privacy-enhanced domain.
 - `emote`, `gif`, `image`: `src` is a direct HTTPS image URL. For 7TV, use the CDN image URL as `src` and keep the emote's 7TV page in `sourceUrl`.
+- `tweet`, `twitter`, `x`: `src` is the original X/Twitter post URL (for example, `https://x.com/account/status/POST_ID`). The renderer extracts the post ID and embeds the post; if `sourceUrl` is omitted, the original post URL is automatically shown below it.
 - Optional `title`, `alt`, `caption`, and `sourceUrl` provide accessible labels, context, and an original-source link.
 
 The container is intentionally provider-extensible: a future provider can add a renderer without changing the entry shape. Only HTTPS media sources are rendered; unsupported or malformed items are skipped. The current page is a public static prototype, so do not place private or account-restricted media URLs in the repository. Prefer stable, publicly accessible media URLs or locally hosted assets.
