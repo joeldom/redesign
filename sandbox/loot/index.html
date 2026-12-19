@@ -81,6 +81,45 @@
     .beam-dot {
       box-shadow: 0 0 8px currentColor, 0 0 14px currentColor;
     }
+
+    /* Hide native number input spinners for custom gold-themed steppers */
+    input.no-native-spin::-webkit-outer-spin-button,
+    input.no-native-spin::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input.no-native-spin {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Custom sleek stepper wrapper matching dark gold dropdowns */
+    .vol-stepper-wrap {
+      background-color: #1a1612;
+      border: 1px solid #3c3428;
+      border-radius: 0.375rem;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .vol-stepper-wrap:focus-within {
+      border-color: #9e824c;
+      box-shadow: 0 0 0 1px rgba(158, 130, 76, 0.35);
+    }
+    .vol-step-btn {
+      background-color: #1a1612;
+      color: #c8aa6e;
+      border-left: 1px solid #3c3428;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .vol-step-btn:hover {
+      background-color: #2a2219;
+      color: #f0d8a0;
+    }
+    .vol-step-btn:active {
+      background-color: #3a2e1f;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -176,6 +215,94 @@
 ### version: 2.7.10:34
 ### description: clean & juicy
 ### ====================
+
+### ====================
+### HIGH PRIORITY CURRENCY & KEYS
+### ====================
+
+Show # Divine Orbs
+    BaseType "Divine Orb"
+    SetFontSize 42
+    SetTextColor 11 135 255
+    SetBorderColor 199 111 255
+    SetBackgroundColor 244 244 244
+    PlayAlertSound 10 300  # Classic "tink" sound
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show # Item Class: Vault Keys
+	BaseType "Twilight Reliquary Key"
+    SetFontSize 46
+    SetTextColor 219 219 255
+    SetBorderColor 199 255 221
+    SetBackgroundColor 55 55 55
+    PlayAlertSound 10 300
+    PlayEffect Blue
+    MinimapIcon 2 Yellow Diamond
+
+Show # Perfect Jeweller's Orbs
+    BaseType "Perfect Jeweller's Orb"
+    SetFontSize 44
+    SetTextColor 88 88 88
+    SetBorderColor 199 155 255
+    SetBackgroundColor 222 255 222
+    PlayAlertSound 10 300
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show # "Greater Jeweller's Orb"
+    BaseType "Greater Jeweller's Orb"
+    SetFontSize 42
+    SetTextColor 55 166 199
+    SetBorderColor 55 166 199
+    SetBackgroundColor 55 66 55
+    PlayAlertSound 6 200
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+Show
+	BaseType "Lesser Jeweller's Orb"
+	SetFontSize 44
+	SetTextColor 255 215 0
+	SetBorderColor 255 215 0
+	SetBackgroundColor 0 55 0
+	PlayAlertSound 4 300
+	PlayEffect Yellow
+	MinimapIcon 2 Blue Diamond
+
+### ====================================
+### Forgemarks, Sanguar & Bloodvials
+### ====================================
+
+Show # Perfect Forgemarks & Bloodvials (High Tier)
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 44
+    SetTextColor 255 215 215 255
+    SetBorderColor 255 30 60 255
+    SetBackgroundColor 90 10 25 255
+    PlayAlertSound 10 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show # Greater Forgemarks & Sanguar Upgrades
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Sanguar Resin" "Sanguar Thread" "Sanguar Oil"
+    SetFontSize 40
+    SetTextColor 255 180 180 255
+    SetBorderColor 220 40 60 255
+    SetBackgroundColor 55 10 20 255
+    PlayAlertSound 2 300
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+
+Show # Standard Forgemarks & Raw Bloodstone
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold" "Raw Bloodstone"
+    SetFontSize 36
+    SetTextColor 235 160 160 255
+    SetBorderColor 160 40 50 255
+    SetBackgroundColor 35 10 15 230
+    PlayAlertSound 2 200
+    PlayEffect Orange
+    MinimapIcon 2 Orange Diamond
 
 ### ====================
 ### CURRENTLY HUNTING:
@@ -540,56 +667,6 @@ Show # Artificer's Orbs
     PlayAlertSound 8 25
     ## PlayEffect Cyan
     MinimapIcon 2 Cyan Circle
-
-Show # Divine Orbs
-    BaseType "Divine Orb"
-    SetFontSize 42
-    SetTextColor 11 135 255
-    SetBorderColor 199 111 255
-    SetBackgroundColor 244 244 244
-    PlayAlertSound 10 300  # Classic "tink" sound
-    PlayEffect Yellow
-    MinimapIcon 2 Yellow Diamond
-
-Show # Item Class: Vault Keys
-	BaseType "Twilight Reliquary Key"
-    SetFontSize 46
-    SetTextColor 219 219 255
-    SetBorderColor 199 255 221
-    SetBackgroundColor 55 55 55
-    PlayAlertSound 10 300
-    PlayEffect Blue
-    MinimapIcon 2 Yellow Diamond
-
-Show # Perfect Jeweller's Orbs
-    BaseType "Perfect Jeweller's Orb"
-    SetFontSize 44
-    SetTextColor 88 88 88
-    SetBorderColor 199 155 255
-    SetBackgroundColor 222 255 222
-    PlayAlertSound 10 300
-    PlayEffect Yellow
-    MinimapIcon 2 Yellow Diamond
-
-Show # "Greater Jeweller's Orb"
-    BaseType "Greater Jeweller's Orb"
-    SetFontSize 42
-    SetTextColor 55 166 199
-    SetBorderColor 55 166 199
-    SetBackgroundColor 55 66 55
-    PlayAlertSound 6 200
-    PlayEffect Yellow
-    MinimapIcon 2 Yellow Diamond
-
-Show
-	BaseType "Lesser Jeweller's Orb"
-	SetFontSize 44
-	SetTextColor 255 215 0
-	SetBorderColor 255 215 0
-	SetBackgroundColor 0 55 0
-	PlayAlertSound 4 300
-	PlayEffect Yellow
-	MinimapIcon 2 Blue Diamond
 
 Show # Orb of Annulment
     BaseType "Orb of Annulment"
@@ -2172,20 +2249,39 @@ SetFontSize 28
                       <select
                         data-block-id="${b.id}"
                         data-sound-id="true"
-                        class="flex-1 min-w-0 px-2 py-1 text-xs rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 focus:outline-none focus:border-[#c8aa6e]"
+                        class="flex-1 min-w-0 px-2 py-1 text-xs rounded bg-[#1a1612] border border-[#3c3428] text-zinc-200 focus:outline-none focus:border-[#9e824c]"
                       >
                         ${SOUND_OPTIONS.map((opt) => `<option value="${opt.id}" ${soundId === opt.id ? "selected" : ""}>${opt.label}</option>`).join("")}
                       </select>
-                      <input
-                        type="number"
-                        min="0"
-                        max="300"
-                        value="${soundVol}"
-                        title="Volume (0-300)"
-                        data-block-id="${b.id}"
-                        data-sound-vol="true"
-                        class="w-14 px-1.5 py-1 text-xs text-center rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 font-mono"
-                      />
+                      <div class="vol-stepper-wrap flex items-stretch shrink-0 h-[26px]">
+                        <input
+                          type="number"
+                          min="0"
+                          max="300"
+                          step="5"
+                          value="${soundVol}"
+                          title="Volume (0-300)"
+                          data-block-id="${b.id}"
+                          data-sound-vol="true"
+                          class="no-native-spin w-11 px-1 text-xs text-center bg-transparent text-zinc-200 font-mono focus:outline-none"
+                        />
+                        <div class="flex flex-col w-4">
+                          <button
+                            type="button"
+                            data-vol-step="1"
+                            data-block-id="${b.id}"
+                            title="Increase volume (+5)"
+                            class="vol-step-btn flex-1 flex items-center justify-center text-[7px] border-b border-[#3c3428]"
+                          >&#9650;</button>
+                          <button
+                            type="button"
+                            data-vol-step="-1"
+                            data-block-id="${b.id}"
+                            title="Decrease volume (-5)"
+                            class="vol-step-btn flex-1 flex items-center justify-center text-[7px]"
+                          >&#9660;</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -2373,6 +2469,24 @@ SetFontSize 28
     });
 
     rulesContainer.addEventListener("click", (e) => {
+      const stepBtn = e.target.closest("[data-vol-step]");
+      if (stepBtn) {
+        const block = getBlockById(stepBtn.dataset.blockId);
+        const card = stepBtn.closest("article");
+        const volInput = card && card.querySelector("[data-sound-vol]");
+        if (block && volInput) {
+          const delta = parseInt(stepBtn.dataset.volStep, 10) * 5;
+          const nextVol = clamp((parseInt(volInput.value, 10) || 0) + delta, 0, 300);
+          volInput.value = nextVol;
+          if (block.sound) {
+            block.sound.vol = nextVol;
+            setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${block.sound.id} ${block.sound.vol}`);
+            updateBlockPreview(block);
+          }
+        }
+        return;
+      }
+
       const btn = e.target.closest("[data-toggle-raw]");
       if (!btn) return;
       const pre = document.getElementById(`raw-pre-${btn.dataset.toggleRaw}`);
