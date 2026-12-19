@@ -1,6 +1,6 @@
 (function () {
     "use strict";
-    const DATA_URL = "data/2026.json";
+    const DATA_URL = "/redesign/sandbox/wrapped/data/2026.json";
     const $ = (selector, root = document) => root.querySelector(selector);
     const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -54,9 +54,9 @@
         try {
             const url = new URL(src);
             if (url.hostname === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
-            if (/(^|\\.)youtube\\.com$/.test(url.hostname)) {
+            if (/(^|\.)youtube\.com$/.test(url.hostname)) {
                 if (url.pathname === "/watch") return url.searchParams.get("v") || "";
-                const match = url.pathname.match(/^\\/(?:embed|shorts)\\/([\\w-]+)/);
+                const match = url.pathname.match(/^\/(?:embed|shorts)\/([\w-]+)/);
                 return match ? match[1] : "";
             }
         } catch (_) {}
@@ -66,8 +66,8 @@
     function tweetId(src) {
         try {
             const url = new URL(src);
-            if (!/(^|\\.)(x|twitter)\\.com$/.test(url.hostname)) return "";
-            const match = url.pathname.match(/\\/status\\/(\\d+)/);
+            if (!/(^|\.)(x|twitter)\.com$/.test(url.hostname)) return "";
+            const match = url.pathname.match(/\/status\/(\d+)/);
             return match ? match[1] : "";
         } catch (_) { return ""; }
     }
