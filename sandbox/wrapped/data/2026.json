@@ -323,7 +323,7 @@
       "origin": "curated",
       "title": "Silent Hill turns 27",
       "summary": "The original Silent Hill reaches its 27th anniversary, marking the PlayStation survival-horror game that introduced the fog-covered town and Team Silent's unsettling world.",
-      "detail": "Anniversary date follows the North American PlayStation release on February 23, 1999. Japan's release followed on March 4, 1999.",
+      "detail": "North American PlayStation release date: February 23, 1999, supported by Konami of America's contemporaneous shipping announcement. Japan's release followed March 4, 1999.",
       "tags": [
         "Silent Hill",
         "Konami",
@@ -530,7 +530,7 @@
       "origin": "curated",
       "title": "Super Smash Bros. turns 27",
       "summary": "The original Nintendo 64 Super Smash Bros. reaches its 27th anniversary in North America.",
-      "detail": "The game first launched in Japan on January 21, 1999; this entry uses the North American release date of April 26, 1999.",
+      "detail": "North American Nintendo 64 release date: April 26, 1999. The original Japanese release was January 21, 1999; this entry uses the North American date.",
       "tags": [
         "Super Smash Bros.",
         "Nintendo 64",
@@ -634,7 +634,7 @@
       "origin": "curated",
       "title": "Radiohead's Amnesiac turns 25",
       "summary": "Radiohead's fifth studio album reaches its 25th anniversary, revisiting the strange, atmospheric companion to Kid A.",
-      "detail": "Anniversary date follows the UK release on June 4, 2001; the US release followed on June 5.",
+      "detail": "The UK release anniversary is observed on June 4, 2001. Radiohead's official channel marked the album's 25th anniversary on June 4, 2026; release listings can vary by territory and format.",
       "tags": [
         "Radiohead",
         "Amnesiac",
@@ -974,7 +974,7 @@
       "origin": "curated",
       "title": "Radiohead's Kid A turns 26",
       "summary": "Radiohead's landmark fourth album reaches its 26th anniversary, a major turning point in the band's sound and in turn-of-the-century alternative music.",
-      "detail": "Anniversary date follows the album's UK release on October 2, 2000; the US release was October 3.",
+      "detail": "Radiohead's official Bandcamp album page lists October 2, 2000 as the release date.",
       "tags": [
         "Radiohead",
         "Kid A",
@@ -1171,6 +1171,66 @@
       ],
       "status": "needs-check",
       "origin": "generated"
+    },
+    {
+      "id": "dec-poe2-10-launch",
+      "date": "2026-12-11",
+      "dateLabel": "December 11, 2026",
+      "month": 12,
+      "category": "Games",
+      "type": "release",
+      "origin": "curated",
+      "title": "Path of Exile 2 leaves Early Access with its 1.0 release",
+      "summary": "Path of Exile 2 launches its full 1.0 version, leaves Early Access, and becomes free-to-play across PC and consoles.",
+      "detail": "Grinding Gear Games confirmed the full release for December 11, 2026 at 11:00 a.m. Pacific. The update completes the six-act campaign and adds the Duelist and Shadow classes.",
+      "tags": [
+        "Path of Exile 2",
+        "PoE2",
+        "1.0",
+        "full release",
+        "Grinding Gear Games"
+      ],
+      "links": [
+        {
+          "label": "Official 1.0 launch information",
+          "url": "https://pathofexile2.com/en/news/1425"
+        },
+        {
+          "label": "Official 1.0 full release FAQ",
+          "url": "https://pathofexile2.com/en/news/93"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "dec-poe2-958k-concurrent",
+      "date": "2026-12-13",
+      "dateLabel": "December 13–14, 2026 · 958,000 concurrent players",
+      "month": 12,
+      "category": "Games",
+      "type": "milestone",
+      "origin": "curated",
+      "title": "Path of Exile 2 reaches 958,000 concurrent players",
+      "summary": "Grinding Gear Games reports 958,000 players playing Path of Exile 2 simultaneously across all platforms during the 1.0 launch weekend.",
+      "detail": "The developer's post refers to 6:00 a.m. on December 14 in New Zealand. That corresponds to December 13 in North American time zones. This is the all-platform concurrent figure, not the Steam-only peak.",
+      "tags": [
+        "Path of Exile 2",
+        "PoE2",
+        "958000 concurrent",
+        "player milestone",
+        "1.0 launch"
+      ],
+      "links": [
+        {
+          "label": "Grinding Gear Games: 958,000 Concurrent Players",
+          "url": "https://pathofexile2.com/en/news/6727"
+        },
+        {
+          "label": "Steam community announcement archive",
+          "url": "https://steamcommunity.com/games/2694490/announcements"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "dec-epstein-act2",
