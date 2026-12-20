@@ -160,6 +160,15 @@ This is a starter chronology of notable events that could provide context around
 
 **Editorial rule:** public events are context, not a substitute for personal memories. The final Wrapped should give the most visual and narrative weight to the moments that mattered to the person whose year is being remembered.
 
+### Origin / curation
+
+Every timeline item has an `origin` value:
+
+- `curated` — explicitly requested or selected by Joel for inclusion.
+- `generated` — independently identified and suggested by the assistant, not specifically requested.
+
+This records how an item entered the list. It is separate from `type`, `category`, `tags`, and research `status`; the name and allowed values can evolve as the tagging model develops. The page displays the value as a small editorial marker.
+
 ### January
 - **Jan 3 — U.S. operation in Venezuela / Nicolás Maduro captured.** A major geopolitical story at the start of the year. [HISTORY: 2026 events](https://www.history.com/articles/2026-events)
 - **Jan 24–26 — Major January winter storm.** NOAA Weather Prediction Center storm summary; useful as a regional weather marker. [NOAA 2026 storm summaries](https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml)
@@ -275,6 +284,7 @@ A typical event:
   "month": 4,
   "category": "World",
   "type": "event",
+  "origin": "generated",
   "title": "Artemis II circles the Moon",
   "summary": "NASA's first crewed Artemis flight launches and completes a lunar flyby.",
   "detail": "A major spaceflight milestone for the year.",
