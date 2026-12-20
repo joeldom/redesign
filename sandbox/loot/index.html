@@ -177,6 +177,14 @@
           <input id="file-upload" type="file" accept=".filter,.txt" class="hidden" />
         </label>
 
+        <label class="cursor-pointer px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#8c6f3e]/60 text-[#e6cb8e] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
+          </svg>
+          Add Sounds <span id="sound-count" class="text-[10px] text-zinc-400">(0)</span>
+          <input id="sound-upload" type="file" accept=".ogg,.mp3,.wav,audio/ogg,audio/mpeg,audio/wav" multiple class="hidden" />
+        </label>
+
         <button id="btn-reset" class="px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#2f333e] text-zinc-300 transition">
           Reset
         </button>
@@ -197,6 +205,16 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5">
+    <section id="sound-library-panel" class="hidden mb-5 rounded-xl border border-[#8c6f3e]/50 bg-[#15130f] p-3 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div>
+          <h2 class="text-sm font-semibold text-[#e6cb8e]">Custom Sound Library</h2>
+          <p class="text-[11px] text-zinc-400">Choose these sounds from any rule's Alert Sound menu. Download each file into the same folder as your exported .filter.</p>
+        </div>
+        <span id="sound-library-count" class="text-[10px] font-mono text-zinc-500"></span>
+      </div>
+      <div id="sound-library-list" class="flex flex-wrap gap-2"></div>
+    </section>
     <div id="rules-container" class="flex flex-col gap-4"></div>
     <div id="empty-state" class="hidden text-center py-20 text-zinc-500">
       <p class="poe-font text-lg text-zinc-400">No filter rules match your search.</p>
@@ -1730,6 +1748,8 @@ SetFontSize 28
     let currentFilterMode = "all"; // 'all' | 'Show' | 'Hide'
     let currentSearch = "";
     let currentFilename = "poe2_custom.filter";
+    // Uploaded sound files are kept in this browser session and can be reused by any rule.
+    let customSounds = []; // Array<{ name: string, file: File }>
 
     // =========================================================
     // Color Conversion Helpers
@@ -1884,8 +1904,15 @@ SetFontSize 28
           block.borderColor = parseRgbaLine(m[1]);
         } else if ((m = codeOnly.match(/^SetBackgroundColor\s+(.+)$/i))) {
           block.bgColor = parseRgbaLine(m[1]);
+        } else if ((m = codeOnly.match(/^CustomAlertSound\s+"([^"]+)"(?:\s+(\d+))?/i))) {
+          block.sound = {
+            type: "custom",
+            file: m[1],
+            vol: m[2] !== undefined ? clamp(parseInt(m[2], 10), 0, 300) : 300
+          };
         } else if ((m = codeOnly.match(/^PlayAlertSound\s+(\d+)(?:\s+(\d+))?/i))) {
           block.sound = {
+            type: "builtin",
             id: m[1],
             vol: m[2] !== undefined ? clamp(parseInt(m[2], 10), 0, 300) : 300
           };
@@ -1976,6 +2003,19 @@ SetFontSize 28
       }
     }
 
+    function setBlockSound(block, sound) {
+      // A rule should use either the game's built-in alert or one custom file, never both.
+      block.lines = block.lines.filter((line) => !/^\s*(?:PlayAlertSound|CustomAlertSound)\b/i.test(line));
+      block.sound = sound ? { ...sound } : null;
+      if (!block.sound) return;
+
+      if (block.sound.type === "custom") {
+        setBlockDirective(block, "CustomAlertSound", `CustomAlertSound "${block.sound.file}" ${block.sound.vol}`);
+      } else {
+        setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${block.sound.id} ${block.sound.vol}`);
+      }
+    }
+
     function setBlockAction(block, newAction) {
       block.action = newAction;
       block.lines[0] = block.lines[0].replace(/^(\s*)(Show|Hide)\b/i, `$1${newAction}`);
@@ -2060,7 +2100,7 @@ SetFontSize 28
         if (block.sound) {
           parts.push(`
             <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-amber-200/90">
-              🔊 S${block.sound.id} (${block.sound.vol})
+              🔊 ${block.sound.type === "custom" ? escapeHtml(block.sound.file) : `S${block.sound.id}`} (${block.sound.vol})
             </span>
           `);
         }
@@ -2107,6 +2147,44 @@ SetFontSize 28
       `;
     }
 
+    function renderSoundLibrary() {
+      const panel = document.getElementById("sound-library-panel");
+      const list = document.getElementById("sound-library-list");
+      const count = document.getElementById("sound-library-count");
+      const toolbarCount = document.getElementById("sound-count");
+      if (!panel || !list) return;
+
+      if (toolbarCount) toolbarCount.textContent = `(${customSounds.length})`;
+      if (customSounds.length === 0) {
+        panel.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      if (count) count.textContent = `${customSounds.length} FILE${customSounds.length === 1 ? "" : "S"} AVAILABLE`;
+      list.innerHTML = customSounds.map((sound) => `
+        <div class="inline-flex items-center gap-2 rounded-lg border border-[#3c3428] bg-[#1a1612] px-2.5 py-1.5">
+          <span class="text-xs text-zinc-200 font-mono">${escapeHtml(sound.name)}</span>
+          <button type="button" data-download-sound="${escapeHtml(sound.name)}" class="text-[10px] text-[#e6cb8e] hover:text-white underline underline-offset-2">Download</button>
+        </div>
+      `).join("");
+    }
+
+    function downloadSoundFile(filename) {
+      const sound = customSounds.find((item) => item.name === filename);
+      if (!sound) return;
+      const url = URL.createObjectURL(sound.file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = sound.name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`Downloading ${sound.name}`);
+    }
+
     function renderRules() {
       const container = document.getElementById("rules-container");
       const emptyState = document.getElementById("empty-state");
@@ -2137,8 +2215,14 @@ SetFontSize 28
         const bgCss = b.bgColor ? rgbaToCss(b.bgColor) : "rgba(10,10,12,0.85)";
         const scaledSize = clamp(Math.round(fontSize * 0.56), 13, 30);
 
-        const soundId = b.sound ? b.sound.id : "None";
+        const soundId = !b.sound ? "None" : b.sound.type === "custom" ? `custom:${b.sound.file}` : `builtin:${b.sound.id}`;
         const soundVol = b.sound ? b.sound.vol : 300;
+        const customSoundOptions = customSounds.map((sound) =>
+          `<option value="custom:${escapeHtml(sound.name)}" ${soundId === `custom:${sound.name}` ? "selected" : ""}>Custom: ${escapeHtml(sound.name)}</option>`
+        ).join("");
+        const missingCustomSoundOption = b.sound && b.sound.type === "custom" && !customSounds.some((sound) => sound.name === b.sound.file)
+          ? `<option value="custom:${escapeHtml(b.sound.file)}" selected>Custom: ${escapeHtml(b.sound.file)} (not loaded)</option>`
+          : "";
         const effectColor = b.effect ? b.effect.color : "None";
         const iconEnabled = Boolean(b.minimapIcon);
         const iconSize = b.minimapIcon ? b.minimapIcon.size : "2";
@@ -2182,7 +2266,7 @@ SetFontSize 28
                     </span>` : ""}
                   ${b.sound ? `
                     <span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-[#111318] border border-[#2a2d36] text-amber-200/90">
-                      🔊 S${b.sound.id} (${b.sound.vol})
+                      🔊 ${b.sound.type === "custom" ? escapeHtml(b.sound.file) : `S${b.sound.id}`} (${b.sound.vol})
                     </span>` : ""}
                 </div>
               </div>
@@ -2251,7 +2335,12 @@ SetFontSize 28
                         data-sound-id="true"
                         class="flex-1 min-w-0 px-2 py-1 text-xs rounded bg-[#1a1612] border border-[#3c3428] text-zinc-200 focus:outline-none focus:border-[#9e824c]"
                       >
-                        ${SOUND_OPTIONS.map((opt) => `<option value="${opt.id}" ${soundId === opt.id ? "selected" : ""}>${opt.label}</option>`).join("")}
+                        ${SOUND_OPTIONS.map((opt) => {
+                          const value = opt.id === "None" ? "None" : `builtin:${opt.id}`;
+                          return `<option value="${value}" ${soundId === value ? "selected" : ""}>${opt.label}</option>`;
+                        }).join("")}
+                        ${customSoundOptions}
+                        ${missingCustomSoundOption}
                       </select>
                       <div class="vol-stepper-wrap flex items-stretch shrink-0 h-[26px]">
                         <input
@@ -2411,7 +2500,7 @@ SetFontSize 28
       if (t.dataset.soundVol) {
         if (!block.sound) return;
         block.sound.vol = clamp(parseInt(t.value, 10) || 0, 0, 300);
-        setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${block.sound.id} ${block.sound.vol}`);
+        setBlockSound(block, block.sound);
         updateBlockPreview(block);
       }
     });
@@ -2429,13 +2518,13 @@ SetFontSize 28
       }
 
       if (t.dataset.soundId) {
+        const vol = block.sound ? block.sound.vol : 300;
         if (t.value === "None") {
-          block.sound = null;
-          setBlockDirective(block, "PlayAlertSound", null);
-        } else {
-          const vol = block.sound ? block.sound.vol : 300;
-          block.sound = { id: t.value, vol };
-          setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${t.value} ${vol}`);
+          setBlockSound(block, null);
+        } else if (t.value.startsWith("builtin:")) {
+          setBlockSound(block, { type: "builtin", id: t.value.slice(8), vol });
+        } else if (t.value.startsWith("custom:")) {
+          setBlockSound(block, { type: "custom", file: t.value.slice(7), vol });
         }
         updateBlockPreview(block);
       }
@@ -2480,7 +2569,7 @@ SetFontSize 28
           volInput.value = nextVol;
           if (block.sound) {
             block.sound.vol = nextVol;
-            setBlockDirective(block, "PlayAlertSound", `PlayAlertSound ${block.sound.id} ${block.sound.vol}`);
+            setBlockSound(block, block.sound);
             updateBlockPreview(block);
           }
         }
@@ -2515,6 +2604,42 @@ SetFontSize 28
         currentFilterMode = pill.dataset.filter;
         renderRules();
       });
+    });
+
+    document.getElementById("sound-upload").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      let added = 0;
+      const rejected = [];
+      files.forEach((file) => {
+        const extension = (file.name.match(/\.([^.]+)$/) || [])[1]?.toLowerCase() || "";
+        if (!["ogg", "mp3", "wav"].includes(extension)) {
+          rejected.push(file.name);
+          return;
+        }
+
+        // Keep filter paths portable: plain Latin letters, numbers, hyphens and underscores.
+        const base = file.name.replace(/\.[^.]+$/, "").normalize("NFKD")
+          .replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "custom-sound";
+        const safeName = `${base}.${extension}`;
+        const existing = customSounds.findIndex((sound) => sound.name.toLowerCase() === safeName.toLowerCase());
+        const entry = { name: safeName, file };
+        if (existing >= 0) customSounds[existing] = entry;
+        else customSounds.push(entry);
+        added++;
+      });
+
+      renderSoundLibrary();
+      renderRules();
+      if (rejected.length) showToast(`Added ${added}; unsupported format: ${rejected.join(", ")}`);
+      else showToast(`Added ${added} custom sound${added === 1 ? "" : "s"}`);
+      e.target.value = "";
+    });
+
+    document.getElementById("sound-library-list").addEventListener("click", (e) => {
+      const button = e.target.closest("[data-download-sound]");
+      if (button) downloadSoundFile(button.dataset.downloadSound);
     });
 
     document.getElementById("file-upload").addEventListener("change", (e) => {
@@ -2576,6 +2701,7 @@ SetFontSize 28
     window.addEventListener("DOMContentLoaded", () => {
       const defaultText = document.getElementById("default-filter-data").textContent;
       parsedNodes = parseFilterText(defaultText);
+      renderSoundLibrary();
       renderRules();
     });
   </script>
