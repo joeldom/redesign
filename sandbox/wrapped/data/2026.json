@@ -314,6 +314,36 @@
       "origin": "generated"
     },
     {
+      "id": "feb-silent-hill-27",
+      "date": "2026-02-23",
+      "dateLabel": "February 23, 2026 · 27th anniversary",
+      "month": 2,
+      "category": "Games",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Silent Hill turns 27",
+      "summary": "The original Silent Hill reaches its 27th anniversary, marking the PlayStation survival-horror game that introduced the fog-covered town and Team Silent's unsettling world.",
+      "detail": "Anniversary date follows the North American PlayStation release on February 23, 1999. Japan's release followed on March 4, 1999.",
+      "tags": [
+        "Silent Hill",
+        "Konami",
+        "Team Silent",
+        "survival horror",
+        "27th anniversary"
+      ],
+      "links": [
+        {
+          "label": "Silent Hill Memories · release versions",
+          "url": "https://www.silenthillmemories.net/sh1/versions_en.htm"
+        },
+        {
+          "label": "Siliconera · 1999 Japanese game releases",
+          "url": "https://www.siliconera.com/a-look-back-at-the-heisei-eras-console-and-game-releases-part-2/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "feb-requiem",
       "date": "2026-02-27",
       "dateLabel": "February 27, 2026",
@@ -491,6 +521,35 @@
       "origin": "generated"
     },
     {
+      "id": "apr-smash-bros-27",
+      "date": "2026-04-26",
+      "dateLabel": "April 26, 2026 · 27th anniversary",
+      "month": 4,
+      "category": "Games",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Super Smash Bros. turns 27",
+      "summary": "The original Nintendo 64 Super Smash Bros. reaches its 27th anniversary in North America.",
+      "detail": "The game first launched in Japan on January 21, 1999; this entry uses the North American release date of April 26, 1999.",
+      "tags": [
+        "Super Smash Bros.",
+        "Nintendo 64",
+        "Nintendo",
+        "27th anniversary"
+      ],
+      "links": [
+        {
+          "label": "Release history",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Bros._(video_game)"
+        },
+        {
+          "label": "Siliconera · 1999 Japanese game releases",
+          "url": "https://www.siliconera.com/a-look-back-at-the-heisei-eras-console-and-game-releases-part-2/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "may-turner",
       "date": "2026-05-06",
       "dateLabel": "May 6, 2026",
@@ -564,6 +623,35 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "jun-radiohead-amnesiac-25",
+      "date": "2026-06-04",
+      "dateLabel": "June 4, 2026 · 25th anniversary",
+      "month": 6,
+      "category": "Music",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Radiohead's Amnesiac turns 25",
+      "summary": "Radiohead's fifth studio album reaches its 25th anniversary, revisiting the strange, atmospheric companion to Kid A.",
+      "detail": "Anniversary date follows the UK release on June 4, 2001; the US release followed on June 5.",
+      "tags": [
+        "Radiohead",
+        "Amnesiac",
+        "album anniversary",
+        "25th anniversary"
+      ],
+      "links": [
+        {
+          "label": "FMQB · contemporaneous 2001 release announcement",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/FMQB-Album/2001/FMQB-2001-03-16.pdf#page=25"
+        },
+        {
+          "label": "Radiohead discography",
+          "url": "https://en.wikipedia.org/wiki/Radiohead_discography"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "jun-world-cup",
@@ -875,6 +963,35 @@
       ],
       "status": "researched",
       "origin": "curated"
+    },
+    {
+      "id": "oct-radiohead-kid-a-26",
+      "date": "2026-10-02",
+      "dateLabel": "October 2, 2026 · 26th anniversary",
+      "month": 10,
+      "category": "Music",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Radiohead's Kid A turns 26",
+      "summary": "Radiohead's landmark fourth album reaches its 26th anniversary, a major turning point in the band's sound and in turn-of-the-century alternative music.",
+      "detail": "Anniversary date follows the album's UK release on October 2, 2000; the US release was October 3.",
+      "tags": [
+        "Radiohead",
+        "Kid A",
+        "album anniversary",
+        "26th anniversary"
+      ],
+      "links": [
+        {
+          "label": "Kid A · release and album history",
+          "url": "https://en.wikipedia.org/wiki/Kid_A"
+        },
+        {
+          "label": "Billboard · 2000 Kid A coverage",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/00s/2000/BB-2000-12-09.pdf#page=94"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "oct-california-flooding",
