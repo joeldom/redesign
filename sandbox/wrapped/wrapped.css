@@ -97,99 +97,104 @@
     background: rgba(26,58,204,.12); color: var(--cool-blue, #E0E9FE); cursor: pointer; font: inherit; font-size: .78rem;
 }
 .category-chip[aria-pressed="true"] { border-color: var(--pale-blue, #A6AAF4); background: rgba(26,58,204,.32); color: #fff; }
-/* Timeline — follows the Writing page's centered Kickstarter chronology. */
-#wrapped .timeline {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    isolation: isolate;
-}
-#wrapped .timeline::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 1px;
-    transform: translateX(-50%);
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(166,170,244,.58) 4%,
-        rgba(166,170,244,.25) 96%,
-        transparent
-    );
-}
-#wrapped .timeline__divider {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin: 26px 0 18px;
-}
-#wrapped .timeline__divider::before,
-#wrapped .timeline__divider::after {
-    content: "";
-    flex: 1 1 auto;
-    height: 1px;
-    background: rgba(166,170,244,.22);
-}
-#wrapped .timeline__divider_content {
-    flex: 0 0 auto;
-    margin: 0 14px;
-    padding: .38rem .9rem;
-    border: 1px solid rgba(166,170,244,.4);
-    border-radius: 2px;
-    background: var(--black, #0A0C0E);
-    color: var(--cool-blue, #E0E9FE);
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-#wrapped .timeline__row {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0;
-    padding: 0 0 18px;
-}
-#wrapped .timeline__item {
-    position: relative;
-    box-sizing: border-box;
-    min-width: 0;
-    width: auto;
-    padding: 0;
-}
-#wrapped .timeline__item--left {
-    grid-column: 1;
-    grid-row: 1;
-    padding-right: 24px;
-}
-#wrapped .timeline__item--right {
-    grid-column: 2;
-    grid-row: 1;
-    padding-left: 24px;
-}
-#wrapped .timeline__item::before {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: 23px;
-    width: 9px;
-    height: 9px;
-    box-sizing: content-box;
-    border: 2px solid var(--pale-blue, #A6AAF4);
-    border-radius: 50%;
-    background: var(--black, #0A0C0E);
-}
-#wrapped .timeline__item--left::before { right: -6px; }
-#wrapped .timeline__item--right::before { left: -6px; }
+/*
+ * Previous Wrapped-specific timeline layout, retained for reference.
+ * The Style Guide's timeline.css is now the layout source of truth.
+ * /* Timeline — follows the Writing page's centered Kickstarter chronology. * /
+ * #wrapped .timeline {
+ *     position: relative;
+ *     display: flex;
+ *     flex-direction: column;
+ *     gap: 0;
+ *     isolation: isolate;
+ * }
+ * #wrapped .timeline::before {
+ *     content: "";
+ *     position: absolute;
+ *     z-index: -1;
+ *     top: 0;
+ *     bottom: 0;
+ *     left: 50%;
+ *     width: 1px;
+ *     transform: translateX(-50%);
+ *     background: linear-gradient(
+ *         to bottom,
+ *         transparent,
+ *         rgba(166,170,244,.58) 4%,
+ *         rgba(166,170,244,.25) 96%,
+ *         transparent
+ *     );
+ * }
+ * #wrapped .timeline__divider {
+ *     position: relative;
+ *     z-index: 1;
+ *     display: flex;
+ *     align-items: center;
+ *     justify-content: center;
+ *     width: 100%;
+ *     margin: 26px 0 18px;
+ * }
+ * #wrapped .timeline__divider::before,
+ * #wrapped .timeline__divider::after {
+ *     content: "";
+ *     flex: 1 1 auto;
+ *     height: 1px;
+ *     background: rgba(166,170,244,.22);
+ * }
+ * #wrapped .timeline__divider_content {
+ *     flex: 0 0 auto;
+ *     margin: 0 14px;
+ *     padding: .38rem .9rem;
+ *     border: 1px solid rgba(166,170,244,.4);
+ *     border-radius: 2px;
+ *     background: var(--black, #0A0C0E);
+ *     color: var(--cool-blue, #E0E9FE);
+ *     font-size: .78rem;
+ *     font-weight: 600;
+ *     letter-spacing: .08em;
+ *     text-transform: uppercase;
+ * }
+ * #wrapped .timeline__row {
+ *     position: relative;
+ *     display: grid;
+ *     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+ *     align-items: stretch;
+ *     gap: 0;
+ *     padding: 0 0 18px;
+ * }
+ * #wrapped .timeline__item {
+ *     position: relative;
+ *     box-sizing: border-box;
+ *     min-width: 0;
+ *     width: auto;
+ *     padding: 0;
+ * }
+ * #wrapped .timeline__item--left {
+ *     grid-column: 1;
+ *     grid-row: 1;
+ *     padding-right: 24px;
+ * }
+ * #wrapped .timeline__item--right {
+ *     grid-column: 2;
+ *     grid-row: 1;
+ *     padding-left: 24px;
+ * }
+ * #wrapped .timeline__item::before {
+ *     content: "";
+ *     position: absolute;
+ *     z-index: 2;
+ *     top: 23px;
+ *     width: 9px;
+ *     height: 9px;
+ *     box-sizing: content-box;
+ *     border: 2px solid var(--pale-blue, #A6AAF4);
+ *     border-radius: 50%;
+ *     background: var(--black, #0A0C0E);
+ * }
+ * #wrapped .timeline__item--left::before { right: -6px; }
+ * #wrapped .timeline__item--right::before { left: -6px; }
+ * 
+ */
 .grid-post {
     display: block; height: 100%; padding: 19px 21px; border: 1px solid var(--line, rgba(224,233,254,.14));
     border-radius: 8px; background: linear-gradient(145deg, rgba(224,233,254,.065), rgba(224,233,254,.018));
@@ -234,20 +239,22 @@
     #wrapped .wrapped-hero-grid, .privacy-note { grid-template-columns: 1fr; }
     .hero-aside { max-width: 380px; }
     .wrapped-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    /* Previous custom timeline mobile positioning; Style Guide rules now apply.
     #wrapped .timeline::before { left: 8px; transform: none; }
-    #wrapped .timeline__divider { justify-content: flex-start; padding-left: 24px; }
-    #wrapped .timeline__divider::before { display: none; }
-    #wrapped .timeline__divider_content { margin: 0 12px 0 0; }
-    #wrapped .timeline__row { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 0 0 12px 24px; }
-    #wrapped .timeline__item--left, #wrapped .timeline__item--right {
-        grid-column: 1;
-        grid-row: auto;
-        padding: 0 0 0 14px;
-    }
-    #wrapped .timeline__item--left::before, #wrapped .timeline__item--right::before {
-        left: -22px;
-        right: auto;
-    }
+        #wrapped .timeline__divider { justify-content: flex-start; padding-left: 24px; }
+        #wrapped .timeline__divider::before { display: none; }
+        #wrapped .timeline__divider_content { margin: 0 12px 0 0; }
+        #wrapped .timeline__row { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 0 0 12px 24px; }
+        #wrapped .timeline__item--left, #wrapped .timeline__item--right {
+            grid-column: 1;
+            grid-row: auto;
+            padding: 0 0 0 14px;
+        }
+        #wrapped .timeline__item--left::before, #wrapped .timeline__item--right::before {
+            left: -22px;
+            right: auto;
+        }
+        */
     .collection-grid, .prompt-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .privacy-note>a { grid-column: 1; }
 }
