@@ -128,7 +128,9 @@
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
             '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
             '<div class="grid-post"><p class="grid-post__date">' + escapeHTML(item.dateLabel) +
-            '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span></p><h3 class="grid-post__title">' +
+            '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>' +
+            '<span class="wrapped-origin wrapped-origin--' + escapeHTML(item.origin || "generated") + '">' +
+            (item.origin === "curated" ? "Curated" : "Generated") + '</span></p><h3 class="grid-post__title">' +
             escapeHTML(item.title) + '</h3><div class="grid-post__content">' + escapeHTML(item.summary) +
             '</div><div class="grid-post__metadata">' + tags + '</div>' + detail + '</div></article>';
     }
@@ -152,32 +154,17 @@
             return;
         }
 
-        // Keep the Kickstarter rhythm: month markers, then paired left/right entries.
-        // The first chronological entry sits on the right, matching the Writing page.
+        // Use the Style Guide's native timeline structure: month divider, then
+        // sequential alternating items. The stylesheet owns the axis, dots and sides.
         let html = "";
-        let monthGroups = [];
-        visible.forEach(item => {
-            const key = item.month;
-            let group = monthGroups[monthGroups.length - 1];
-            if (!group || group.month !== key) {
-                group = { month: key, items: [] };
-                monthGroups.push(group);
+        let currentMonth = null;
+        visible.forEach((item, index) => {
+            if (item.month !== currentMonth) {
+                currentMonth = item.month;
+                html += '<div class="timeline__divider timeline__divider--month"><div class="timeline__divider_content">' +
+                    monthNames[currentMonth - 1] + ' 2026</div></div>';
             }
-            group.items.push(item);
-        });
-
-        monthGroups.forEach(group => {
-            html += '<div class="timeline__divider"><div class="timeline__divider_content">' +
-                monthNames[group.month - 1] + ' 2026</div></div>';
-
-            for (let i = 0; i < group.items.length; i += 2) {
-                const first = group.items[i];
-                const second = group.items[i + 1];
-                html += '<div class="timeline__row">';
-                html += timelineCard(first, "right");
-                if (second) html += timelineCard(second, "left");
-                html += '</div>';
-            }
+            html += timelineCard(item, index % 2 === 0 ? "right" : "left");
         });
 
         $("#timeline-items").innerHTML = html;
