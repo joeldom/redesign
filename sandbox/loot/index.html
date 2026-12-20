@@ -1749,7 +1749,51 @@ SetFontSize 28
     let currentSearch = "";
     let currentFilename = "poe2_custom.filter";
     // Uploaded sound files are kept in this browser session and can be reused by any rule.
-    let customSounds = []; // Array<{ name: string, file: File }>
+    let customSounds = []; // Array<{ name: string, file: Blob | File }>
+
+    // Keep the custom sound library between visits on this browser/device.
+    function openSoundDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("This browser does not support local sound storage."));
+          return;
+        }
+        const request = indexedDB.open("poe2-loot-filter-editor", 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains("custom-sounds")) {
+            db.createObjectStore("custom-sounds", { keyPath: "name" });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("Could not open sound storage."));
+      });
+    }
+
+    async function persistCustomSound(sound) {
+      const db = await openSoundDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = db.transaction("custom-sounds", "readwrite");
+        transaction.objectStore("custom-sounds").put({ name: sound.name, file: sound.file });
+        transaction.oncomplete = () => { db.close(); resolve(); };
+        transaction.onerror = () => { db.close(); reject(transaction.error); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
+      });
+    }
+
+    async function restoreCustomSounds() {
+      const db = await openSoundDatabase();
+      return new Promise((resolve, reject) => {
+        const transaction = db.transaction("custom-sounds", "readonly");
+        const request = transaction.objectStore("custom-sounds").getAll();
+        request.onsuccess = () => {
+          customSounds = request.result || [];
+          db.close();
+          resolve();
+        };
+        request.onerror = () => { db.close(); reject(request.error); };
+      });
+    }
 
     // =========================================================
     // Color Conversion Helpers
@@ -2627,6 +2671,9 @@ SetFontSize 28
         const entry = { name: safeName, file };
         if (existing >= 0) customSounds[existing] = entry;
         else customSounds.push(entry);
+        persistCustomSound(entry).catch(() => {
+          showToast("Sound added for this session, but browser storage was unavailable");
+        });
         added++;
       });
 
@@ -2698,9 +2745,16 @@ SetFontSize 28
     // =========================================================
     // Initialize on Load
     // =========================================================
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("DOMContentLoaded", async () => {
       const defaultText = document.getElementById("default-filter-data").textContent;
       parsedNodes = parseFilterText(defaultText);
+
+      try {
+        await restoreCustomSounds();
+      } catch (err) {
+        // The editor still works for this session when persistent browser storage is unavailable.
+      }
+
       renderSoundLibrary();
       renderRules();
     });
