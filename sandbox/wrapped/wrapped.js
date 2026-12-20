@@ -1,0 +1,234 @@
+(function () {
+    "use strict";
+    const DATA_URL = "/redesign/sandbox/wrapped/data/2026.json";
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    let data = null;
+    let activeChip = "";
+
+    function renderOverview() {
+        $("#event-total").textContent = data.timeline.length;
+        $("#prompt-total").textContent = data.prompts.length;
+        $("#timeline-count").textContent = data.timeline.length + " public markers";
+        $("#wrapped-stats").innerHTML = [
+            ["12","Months"],
+            [data.timeline.length,"Public markers"],
+            [data.categories.length,"Categories"],
+            [data.prompts.length,"Memory prompts"]
+        ].map(([value,label]) => '<div class="wrapped-stat"><span class="stat-value">' + value +
+            '</span><span class="stat-label">' + label + '</span></div>').join("");
+        $("#year").textContent = data.meta.year;
+    }
+
+    function renderCategoryControls() {
+        const select = $("#timeline-category");
+        const options = data.categories.map(category => '<option value="' + escapeHTML(category.label) + '">' +
+            escapeHTML(category.label) + '</option>').join("");
+        select.insertAdjacentHTML("beforeend", options);
+        $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
+            data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
+            '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("");
+    }
+
+    function linksMarkup(links) {
+        if (!links || !links.length) return "";
+        return '<div class="wrapped-links">' + links.map(link =>
+            '<a href="' + escapeHTML(link.url) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHTML(link.label) + ' ↗</a>'
+        ).join("") + '</div>';
+    }
+
+    function safeHttpsURL(value) {
+        try {
+            const url = new URL(value, window.location.href);
+            return url.protocol === "https:" ? url.href : "";
+        } catch (_) {
+            return "";
+        }
+    }
+
+    function youtubeVideoId(src) {
+        try {
+            const url = new URL(src);
+            if (url.hostname === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
+            if (/(^|\.)youtube\.com$/.test(url.hostname)) {
+                if (url.pathname === "/watch") return url.searchParams.get("v") || "";
+                const match = url.pathname.match(/^\/(?:embed|shorts)\/([\w-]+)/);
+                return match ? match[1] : "";
+            }
+        } catch (_) {}
+        return "";
+    }
+
+    function tweetId(src) {
+        try {
+            const url = new URL(src);
+            if (!/(^|\.)(x|twitter)\.com$/.test(url.hostname)) return "";
+            const match = url.pathname.match(/\/status\/(\d+)/);
+            return match ? match[1] : "";
+        } catch (_) { return ""; }
+    }
+
+    function mediaItemMarkup(media) {
+        const type = String(media.type || "").toLowerCase();
+        const src = safeHttpsURL(media.src);
+        if (!src) return "";
+        const caption = media.caption ? '<figcaption>' + escapeHTML(media.caption) + '</figcaption>' : "";
+        const alt = escapeHTML(media.alt || media.title || "Wrapped media");
+        let content = "";
+
+        if (type === "tweet" || type === "twitter" || type === "x") {
+            const id = tweetId(src);
+            if (!id) return "";
+            content = '<div class="wrapped-media-frame wrapped-media-tweet"><iframe src="https://platform.twitter.com/embed/Tweet.html?id=' +
+                encodeURIComponent(id) + '&theme=dark&dnt=true" title="' + escapeHTML(media.title || "Embedded post on X") +
+                '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+        } else if (type === "youtube" || type === "video") {
+            const id = youtubeVideoId(src);
+            if (!id) return "";
+            content = '<div class="wrapped-media-frame wrapped-media-video"><iframe src="https://www.youtube-nocookie.com/embed/' +
+                encodeURIComponent(id) + '" title="' + escapeHTML(media.title || "YouTube video") +
+                '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+        } else if (type === "image" || type === "gif" || type === "emote") {
+            content = '<img class="wrapped-media-image" src="' + escapeHTML(src) + '" alt="' + alt +
+                '" loading="lazy" decoding="async">';
+        } else {
+            return "";
+        }
+
+        const sourceLink = media.sourceUrl ? safeHttpsURL(media.sourceUrl) :
+            ((type === "tweet" || type === "twitter" || type === "x") ? src : "");
+        return '<figure class="wrapped-media-item">' + content + caption +
+            (sourceLink ? '<a class="wrapped-media-source" href="' + escapeHTML(sourceLink) +
+            '" target="_blank" rel="noopener noreferrer">Open original ↗</a>' : "") + '</figure>';
+    }
+
+    function mediaMarkup(media) {
+        if (!media || !Array.isArray(media.items)) return "";
+        const items = media.items.map(mediaItemMarkup).filter(Boolean);
+        if (!items.length) return "";
+        return '<div class="wrapped-media-grid">' + items.join("") + '</div>';
+    }
+
+    function timelineCard(item, side) {
+        const detailId = "wrapped-detail-" + escapeHTML(item.id);
+        const tags = (item.tags || []).map(tag => '<span class="wrapped-tag">' + escapeHTML(tag) + '</span>').join("");
+        const media = mediaMarkup(item.media);
+        const detailContent = (item.detail ? '<p>' + escapeHTML(item.detail) + '</p>' : '') +
+            media + linksMarkup(item.links);
+        const hasExpandableContent = Boolean(detailContent);
+        const detail = hasExpandableContent ? '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
+            detailId + '" data-detail="' + escapeHTML(item.id) + '">' +
+            (media ? 'Show details & media' : 'More context') + '</button><div class="wrapped-detail" id="' +
+            detailId + '" hidden>' + detailContent + '</div>' : '';
+        side = side || "right";
+        return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
+            '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
+            '<div class="grid-post"><p class="grid-post__date">' + escapeHTML(item.dateLabel) +
+            '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>' +
+            '<span class="wrapped-origin wrapped-origin--' + escapeHTML(item.origin || "generated") + '">' +
+            (item.origin === "curated" ? "Curated" : "Generated") + '</span></p><h3 class="grid-post__title">' +
+            escapeHTML(item.title) + '</h3><div class="grid-post__content">' + escapeHTML(item.summary) +
+            '</div><div class="grid-post__metadata">' + tags + '</div>' + detail + '</div></article>';
+    }
+
+    function renderTimeline() {
+        const query = $("#timeline-search").value.trim().toLowerCase();
+        const category = activeChip || $("#timeline-category").value;
+        const month = $("#timeline-month").value;
+        const orderedTimeline = [...data.timeline].sort((a, b) =>
+            String(a.date || "9999").localeCompare(String(b.date || "9999"))
+        );
+        const visible = orderedTimeline.filter(item =>
+            (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
+            (!category || item.category === category) &&
+            (!month || String(item.month) === month)
+        );
+
+        if (!visible.length) {
+            $("#timeline-items").innerHTML = '<p class="timeline-empty">No moments match those filters. Try another category or clear the search.</p>';
+            $("#timeline-filter-count").textContent = "0 shown";
+            return;
+        }
+
+        // Use the Style Guide's native timeline structure: month divider, then
+        // sequential alternating items. The stylesheet owns the axis, dots and sides.
+        let html = "";
+        let currentMonth = null;
+        visible.forEach((item, index) => {
+            if (item.month !== currentMonth) {
+                currentMonth = item.month;
+                html += '<div class="timeline__divider timeline__divider--month"><div class="timeline__divider_content">' +
+                    monthNames[currentMonth - 1] + ' 2026</div></div>';
+            }
+            html += timelineCard(item, index % 2 === 0 ? "right" : "left");
+        });
+
+        $("#timeline-items").innerHTML = html;
+        $("#timeline-filter-count").textContent = visible.length + " of " + data.timeline.length + " shown";
+    }
+
+    function renderCollections() {
+        $("#collection-grid").innerHTML = data.categories.map(category => {
+            const count = data.timeline.filter(item => item.category === category.label).length;
+            return '<article class="collection-card"><span class="collection-kicker">Collection / ' +
+                escapeHTML(category.id) + '</span><h3>' + escapeHTML(category.label) + '</h3><p>' +
+                escapeHTML(category.description) + '</p><span class="collection-count">' +
+                count + ' public markers · personal items to collect</span></article>';
+        }).join("");
+        $("#prompt-grid").innerHTML = data.prompts.map(prompt =>
+            '<article class="prompt-card"><span class="collection-kicker">' + escapeHTML(prompt.category) +
+            ' / ' + escapeHTML(prompt.type) + '</span><h3>' + escapeHTML(prompt.title) +
+            '</h3><p>' + escapeHTML(prompt.description) + '</p></article>'
+        ).join("");
+    }
+
+    $("#timeline-items").addEventListener("click", event => {
+        const button = event.target.closest("[data-detail]");
+        if (!button) return;
+        const panel = $("#" + button.getAttribute("aria-controls"));
+        const expanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+        button.textContent = expanded ? (panel.querySelector(".wrapped-media-grid") ? "Show details & media" : "More context") :
+            (panel.querySelector(".wrapped-media-grid") ? "Hide details & media" : "Less context");
+    });
+    $("#category-chips").addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        activeChip = button.dataset.category;
+        $("#timeline-category").value = activeChip;
+        $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
+            chip.setAttribute("aria-pressed", String(chip === button))
+        );
+        renderTimeline();
+    });
+    $("#timeline-category").addEventListener("change", () => {
+        activeChip = $("#timeline-category").value;
+        $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
+            chip.setAttribute("aria-pressed", String(chip.dataset.category === activeChip))
+        );
+        renderTimeline();
+    });
+    $("#timeline-search").addEventListener("input", renderTimeline);
+    $("#timeline-month").addEventListener("change", renderTimeline);
+
+    fetch(DATA_URL, { credentials: "same-origin" })
+        .then(response => { if (!response.ok) throw new Error("Wrapped data unavailable (" + response.status + ")"); return response.json(); })
+        .then(payload => {
+            data = payload;
+            renderOverview();
+            renderCategoryControls();
+            renderTimeline();
+            renderCollections();
+            document.documentElement.dataset.wrappedLoaded = "true";
+        })
+        .catch(error => {
+            console.error("2026 Wrapped:", error);
+            $("#timeline-items").innerHTML = '<p class="timeline-empty">The 2026 data could not be loaded. Check that data/2026.json is available beside this page.</p>';
+            $("#timeline-count").textContent = "Data unavailable";
+        });
+}());

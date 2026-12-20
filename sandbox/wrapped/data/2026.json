@@ -1,0 +1,1377 @@
+{
+  "meta": {
+    "year": 2026,
+    "title": "2026 Wrapped",
+    "label": "First pass · public context + personal collection prompts",
+    "privacy": "private-by-default-intent / public-static-prototype",
+    "note": "Public events are researched context. Personal memories are intentionally not fabricated."
+  },
+  "categories": [
+    {
+      "id": "personal",
+      "label": "Personal",
+      "description": "Milestones, people, places, routines, and moments."
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "description": "Songs, albums, artists, playlists, and live music."
+    },
+    {
+      "id": "games",
+      "label": "Games",
+      "description": "Releases, playthroughs, multiplayer, clips, and achievements."
+    },
+    {
+      "id": "film-tv",
+      "label": "Film & TV",
+      "description": "Movies, series, scenes, characters, and quotes."
+    },
+    {
+      "id": "internet",
+      "label": "Internet",
+      "description": "Memes, streams, creators, emotes, clips, and rabbit holes."
+    },
+    {
+      "id": "creative",
+      "label": "Creative & Work",
+      "description": "Projects, design, development, career, and experiments."
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "description": "Friends, family, creators, collaborators, and remembrance."
+    },
+    {
+      "id": "places",
+      "label": "Places",
+      "description": "Travel, local discoveries, venues, and memorable meals."
+    },
+    {
+      "id": "legal",
+      "label": "Legal & Courts",
+      "description": "Trials, major cases, court rulings, investigations, and public legal proceedings."
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "description": "News, politics, science, technology, and public events."
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "description": "Storms, unusual weather, and local environmental moments."
+    },
+    {
+      "id": "sports",
+      "label": "Sports",
+      "description": "Tournaments, teams, athletes, and records."
+    },
+    {
+      "id": "artifacts",
+      "label": "Artifacts",
+      "description": "Photos, screenshots, messages, videos, and saved links."
+    }
+  ],
+  "timeline": [
+    {
+      "id": "jan-maduro",
+      "date": "2026-01-03",
+      "dateLabel": "January 3, 2026",
+      "month": 1,
+      "category": "World",
+      "type": "event",
+      "title": "A major operation in Venezuela",
+      "summary": "U.S. forces capture Venezuelan President Nicolás Maduro, opening the year with a major geopolitical shock.",
+      "detail": "A headline event for the world chronology. Keep it as context; add personal reactions or where you encountered the news only if you want that memory represented.",
+      "tags": [
+        "Venezuela",
+        "world news",
+        "politics"
+      ],
+      "links": [
+        {
+          "label": "2026 year in review",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jan-storm",
+      "date": "2026-01-24",
+      "dateLabel": "January 24–26, 2026",
+      "month": 1,
+      "category": "Weather",
+      "type": "event",
+      "title": "A major January winter storm",
+      "summary": "A large winter storm affects the United States; a useful marker for weather, travel, and regional memories.",
+      "detail": "NOAA's Weather Prediction Center maintains a 2026 storm summary archive. Add local impacts or photos if this affected your area.",
+      "tags": [
+        "winter",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jan-epstein",
+      "date": "2026-01-30",
+      "dateLabel": "January 30, 2026",
+      "month": 1,
+      "category": "World",
+      "type": "event",
+      "title": "A major Epstein files release",
+      "summary": "The U.S. Department of Justice publishes more than three million additional responsive pages; the combined production reaches nearly 3.5 million pages.",
+      "detail": "This is a document-release milestone. The DOJ itself cautioned that responsive material could include unverified or false submissions, so publication should not be treated as validation of every claim inside the files.",
+      "tags": [
+        "Epstein files",
+        "DOJ",
+        "transparency"
+      ],
+      "links": [
+        {
+          "label": "DOJ release",
+          "url": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jan-ohara",
+      "date": "2026-01-30",
+      "dateLabel": "January 30, 2026",
+      "month": 1,
+      "category": "People",
+      "type": "event",
+      "title": "Catherine O’Hara",
+      "summary": "A major loss in film and television; a remembrance entry for an influential performer.",
+      "detail": "The year-end list of notable deaths is a starting point for a fuller month-by-month memorial section.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "television"
+      ],
+      "links": [
+        {
+          "label": "CBS notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jan-carolinas-storm",
+      "date": "2026-01-31",
+      "dateLabel": "January 31 – February 2, 2026",
+      "month": 1,
+      "category": "Weather",
+      "type": "event",
+      "title": "Southern Appalachians and Carolinas winter storm",
+      "summary": "A second major winter-weather system appears in NOAA's early-year storm archive.",
+      "detail": "Add local conditions, travel effects, or photos if this overlapped with personal plans.",
+      "tags": [
+        "winter",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-grammys",
+      "date": "2026-02-01",
+      "dateLabel": "February 1, 2026",
+      "month": 2,
+      "category": "Music",
+      "type": "event",
+      "title": "Bad Bunny makes Grammy history",
+      "summary": "Debí Tirar Más Fotos becomes the first Spanish-language album to win Album of the Year.",
+      "detail": "A standout music and culture moment of 2026. Could connect later to a personal favorite track, playlist, or listening phase.",
+      "tags": [
+        "Grammy Awards",
+        "Bad Bunny",
+        "music"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-olympics",
+      "date": "2026-02-06",
+      "dateLabel": "February 6–22, 2026",
+      "month": 2,
+      "category": "Sports",
+      "type": "event",
+      "title": "Milano Cortina Winter Olympics",
+      "summary": "The Winter Games bring a major international sports and culture moment, with Norway leading the gold-medal table.",
+      "detail": "Potential sub-entries: standout performances, U.S. hockey gold, Alysa Liu's figure-skating win, favorite moments, and personal viewing memories.",
+      "tags": [
+        "Olympics",
+        "Italy",
+        "winter sports"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-jesse-jackson",
+      "date": "2026-02-17",
+      "dateLabel": "February 17, 2026",
+      "month": 2,
+      "category": "People",
+      "type": "event",
+      "title": "Jesse Jackson",
+      "summary": "A remembrance marker for the civil-rights leader and public figure.",
+      "detail": "Part of a broader 2026 in-memoriam collection; additional people can be added as separate entries or grouped by field.",
+      "tags": [
+        "in memoriam",
+        "civil rights"
+      ],
+      "links": [
+        {
+          "label": "AP year in review",
+          "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-sierra-snow",
+      "date": "2026-02-19",
+      "dateLabel": "February 19–20, 2026",
+      "month": 2,
+      "category": "Weather",
+      "type": "event",
+      "title": "Sierra Nevada snow event",
+      "summary": "NOAA tracks a significant Sierra Nevada snow event.",
+      "detail": "Regional weather marker from the national storm archive.",
+      "tags": [
+        "snow",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-noreaster",
+      "date": "2026-02-23",
+      "dateLabel": "February 23–24, 2026",
+      "month": 2,
+      "category": "Weather",
+      "type": "event",
+      "title": "Late-February Nor’easter",
+      "summary": "A notable coastal winter storm is included in NOAA's 2026 summary archive.",
+      "detail": "Add local conditions and travel disruption if it affected the year personally.",
+      "tags": [
+        "Nor’easter",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-silent-hill-27",
+      "date": "2026-02-23",
+      "dateLabel": "February 23, 2026 · 27th anniversary",
+      "month": 2,
+      "category": "Games",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Silent Hill turns 27",
+      "summary": "The original Silent Hill reaches its 27th anniversary, marking the PlayStation survival-horror game that introduced the fog-covered town and Team Silent's unsettling world.",
+      "detail": "North American PlayStation release date: February 23, 1999, supported by Konami of America's contemporaneous shipping announcement. Japan's release followed March 4, 1999.",
+      "tags": [
+        "Silent Hill",
+        "Konami",
+        "Team Silent",
+        "survival horror",
+        "27th anniversary"
+      ],
+      "links": [
+        {
+          "label": "Silent Hill Memories · release versions",
+          "url": "https://www.silenthillmemories.net/sh1/versions_en.htm"
+        },
+        {
+          "label": "Siliconera · 1999 Japanese game releases",
+          "url": "https://www.siliconera.com/a-look-back-at-the-heisei-eras-console-and-game-releases-part-2/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "feb-requiem",
+      "date": "2026-02-27",
+      "dateLabel": "February 27, 2026",
+      "month": 2,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil Requiem (RE9) launches",
+      "summary": "The ninth mainline Resident Evil game launches worldwide, returning players to Raccoon City with Grace Ashcroft and Leon S. Kennedy.",
+      "detail": "A major game-release marker. This is the title commonly referred to as RE9; Capcom's official title is Resident Evil Requiem.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "RE9",
+        "survival horror"
+      ],
+      "links": [
+        {
+          "label": "Capcom launch details",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        },
+        {
+          "label": "Official PlayStation listing",
+          "url": "https://www.playstation.com/en-us/games/resident-evil-requiem/"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "feb-iran-war",
+      "date": "2026-02-28",
+      "dateLabel": "February 28, 2026",
+      "month": 2,
+      "category": "World",
+      "type": "event",
+      "title": "The Iran war begins",
+      "summary": "U.S. and Israeli strikes on Iran begin a new regional war.",
+      "detail": "This is the date interpreted from your note about “the day the war started.” Later ceasefire / pause / renewed-hostilities phases should be recorded separately rather than collapsed into the opening date.",
+      "tags": [
+        "Iran",
+        "war",
+        "geopolitics"
+      ],
+      "links": [
+        {
+          "label": "UK Parliament briefing",
+          "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11075/"
+        },
+        {
+          "label": "UN report",
+          "url": "https://digitallibrary.un.org/nanna/record/4129906/files/A_81_371-EN.pdf"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "mar-blizzard",
+      "date": "2026-03-15",
+      "dateLabel": "March 15–17, 2026",
+      "month": 3,
+      "category": "Weather",
+      "type": "event",
+      "title": "Mid-March blizzard",
+      "summary": "A High Plains to Great Lakes blizzard appears in NOAA's major-storm archive.",
+      "detail": "Add regional impacts, photos, closures, or travel stories if relevant.",
+      "tags": [
+        "blizzard",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "mar-requiem-sales",
+      "date": "2026-03-16",
+      "dateLabel": "March 16, 2026",
+      "month": 3,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil Requiem passes six million sales",
+      "summary": "Capcom reports that Requiem reaches six million units sold, the fastest title in the series to reach that milestone.",
+      "detail": "A second beat for the RE9 story: launch in February, then an early sales milestone in March.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "sales"
+      ],
+      "links": [
+        {
+          "label": "Capcom investor release",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "mar-norris",
+      "date": "2026-03-19",
+      "dateLabel": "March 19, 2026",
+      "month": 3,
+      "category": "People",
+      "type": "event",
+      "title": "Chuck Norris",
+      "summary": "A popular-culture and film remembrance marker.",
+      "detail": "A notable death to include in the year-end remembrance collection.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "pop culture"
+      ],
+      "links": [
+        {
+          "label": "CBS notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "mar-re-anniversary",
+      "date": "2026-03-22",
+      "dateLabel": "March 22, 2026",
+      "month": 3,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil turns 30",
+      "summary": "The Resident Evil series marks its 30th anniversary.",
+      "detail": "A franchise milestone that pairs naturally with the release of Resident Evil Requiem earlier in the year.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "anniversary"
+      ],
+      "links": [
+        {
+          "label": "Capcom anniversary announcement",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "apr-artemis",
+      "date": "2026-04-01",
+      "dateLabel": "April 1–10, 2026",
+      "month": 4,
+      "category": "World",
+      "type": "event",
+      "title": "Artemis II flies around the Moon",
+      "summary": "NASA launches the first crewed Artemis mission and completes a lunar flyby.",
+      "detail": "A major spaceflight milestone. The crewed mission launched April 1 and splashed down April 10.",
+      "tags": [
+        "NASA",
+        "space",
+        "science"
+      ],
+      "links": [
+        {
+          "label": "NASA Artemis II",
+          "url": "https://www.nasa.gov/mission/artemis-ii/"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "apr-smash-bros-27",
+      "date": "2026-04-26",
+      "dateLabel": "April 26, 2026 · 27th anniversary",
+      "month": 4,
+      "category": "Games",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Super Smash Bros. turns 27",
+      "summary": "The original Nintendo 64 Super Smash Bros. reaches its 27th anniversary in North America.",
+      "detail": "North American Nintendo 64 release date: April 26, 1999. The original Japanese release was January 21, 1999; this entry uses the North American date.",
+      "tags": [
+        "Super Smash Bros.",
+        "Nintendo 64",
+        "Nintendo",
+        "27th anniversary"
+      ],
+      "links": [
+        {
+          "label": "Release history",
+          "url": "https://en.wikipedia.org/wiki/Super_Smash_Bros._(video_game)"
+        },
+        {
+          "label": "Siliconera · 1999 Japanese game releases",
+          "url": "https://www.siliconera.com/a-look-back-at-the-heisei-eras-console-and-game-releases-part-2/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "may-turner",
+      "date": "2026-05-06",
+      "dateLabel": "May 6, 2026",
+      "month": 5,
+      "category": "People",
+      "type": "event",
+      "title": "Ted Turner",
+      "summary": "A remembrance marker for the media entrepreneur and broadcasting pioneer.",
+      "detail": "A major name in television and news history.",
+      "tags": [
+        "in memoriam",
+        "media"
+      ],
+      "links": [
+        {
+          "label": "AP year in review",
+          "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "may-ebola",
+      "date": "2026-05-17",
+      "dateLabel": "May 17, 2026",
+      "month": 5,
+      "category": "World",
+      "type": "event",
+      "title": "WHO declares an Ebola public-health emergency",
+      "summary": "WHO determines the Bundibugyo Ebola outbreak in the Democratic Republic of the Congo and Uganda is a public health emergency of international concern.",
+      "detail": "Use WHO's specific classification and avoid conflating it with a pandemic declaration.",
+      "tags": [
+        "WHO",
+        "Ebola",
+        "public health"
+      ],
+      "links": [
+        {
+          "label": "WHO statement",
+          "url": "https://www.who.int/news/item/17-05-2026-epidemic-of-ebola-disease-in-the-democratic-republic-of-the-congo-and-uganda-determined-a-public-health-emergency-of-international-concern"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jun-onimusha-date",
+      "date": "2026-06-02",
+      "dateLabel": "June 2, 2026",
+      "month": 6,
+      "category": "Games",
+      "type": "event",
+      "title": "Onimusha: Way of the Sword gets its release date",
+      "summary": "Capcom announces a September 25 release date and releases a playable demo; the date is later moved earlier to September 4.",
+      "detail": "Keep the announcement and the eventual launch as separate beats if the game becomes a personal highlight.",
+      "tags": [
+        "Capcom",
+        "Onimusha",
+        "release date"
+      ],
+      "links": [
+        {
+          "label": "PlayStation Blog",
+          "url": "https://blog.playstation.com/2026/06/02/onimusha-way-of-the-sword-out-september-25-ps5-demo-out-today/"
+        },
+        {
+          "label": "Updated release date",
+          "url": "https://www.gamespress.com/Onimusha-Way-of-the-Sword-Release-Date-Advances-to-September-4"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jun-radiohead-amnesiac-25",
+      "date": "2026-06-04",
+      "dateLabel": "June 4, 2026 · 25th anniversary",
+      "month": 6,
+      "category": "Music",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Radiohead's Amnesiac turns 25",
+      "summary": "Radiohead's fifth studio album reaches its 25th anniversary, revisiting the strange, atmospheric companion to Kid A.",
+      "detail": "The UK release anniversary is observed on June 4, 2001. Radiohead's official channel marked the album's 25th anniversary on June 4, 2026; release listings can vary by territory and format.",
+      "tags": [
+        "Radiohead",
+        "Amnesiac",
+        "album anniversary",
+        "25th anniversary"
+      ],
+      "links": [
+        {
+          "label": "FMQB · contemporaneous 2001 release announcement",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/FMQB-Album/2001/FMQB-2001-03-16.pdf#page=25"
+        },
+        {
+          "label": "Radiohead discography",
+          "url": "https://en.wikipedia.org/wiki/Radiohead_discography"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "jun-world-cup",
+      "date": "2026-06-11",
+      "dateLabel": "June 11 – July 19, 2026",
+      "month": 6,
+      "category": "Sports",
+      "type": "event",
+      "title": "The 2026 FIFA World Cup",
+      "summary": "The expanded 48-team tournament opens in Mexico City and is hosted across Canada, Mexico, and the United States.",
+      "detail": "Potential sub-entries: opening match, favorite teams, standout goals, final, and any personal viewing rituals.",
+      "tags": [
+        "FIFA",
+        "World Cup",
+        "soccer"
+      ],
+      "links": [
+        {
+          "label": "FIFA opening match",
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/estadio-azteca-mexico-city-host-opening-match-world-cup-2026"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jun-southeast-rain",
+      "date": "2026-06-15",
+      "dateLabel": "June 15–19, 2026",
+      "month": 6,
+      "category": "Weather",
+      "type": "event",
+      "title": "Bands of heavy rain across the Southeast",
+      "summary": "NOAA tracks multiple days of heavy rain moving across the southeastern United States.",
+      "detail": "A useful regional weather marker; add local effects or photos if relevant.",
+      "tags": [
+        "heavy rain",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jun-ohio-valley-rain",
+      "date": "2026-06-28",
+      "dateLabel": "June 28–29, 2026",
+      "month": 6,
+      "category": "Weather",
+      "type": "event",
+      "title": "Heavy rain in Indiana, Kentucky, and Tennessee",
+      "summary": "A late-June rainfall event is included in NOAA's national storm archive.",
+      "detail": "Potentially useful context for regional travel, flooding, or summer-weather memories.",
+      "tags": [
+        "heavy rain",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jul-america250",
+      "date": "2026-07-04",
+      "dateLabel": "July 4, 2026",
+      "month": 7,
+      "category": "World",
+      "type": "event",
+      "title": "America turns 250",
+      "summary": "The United States marks the 250th anniversary of the Declaration of Independence.",
+      "detail": "A major national anniversary, with celebrations and commemorations across the country.",
+      "tags": [
+        "America 250",
+        "anniversary",
+        "United States"
+      ],
+      "links": [
+        {
+          "label": "U.S. Census Bureau",
+          "url": "https://www.census.gov/about/freedom-250.html"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "jul-iran-resume",
+      "date": "2026-07-08",
+      "dateLabel": "July 8, 2026",
+      "month": 7,
+      "category": "World",
+      "type": "event",
+      "title": "Iran hostilities resume",
+      "summary": "The earlier pause in the Iran conflict breaks and strikes resume.",
+      "detail": "Keep this as a separate timeline event from the February 28 start; the conflict had several distinct phases.",
+      "tags": [
+        "Iran",
+        "war",
+        "geopolitics"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "needs-check",
+      "origin": "generated"
+    },
+    {
+      "id": "jul-clancy-trial",
+      "date": "2026-07-27",
+      "dateLabel": "July 27 – September 4, 2026",
+      "month": 7,
+      "category": "Legal & Courts",
+      "type": "event",
+      "title": "Lindsay Clancy murder trial ends in mistrial",
+      "summary": "The trial in Commonwealth v. Lindsay Clancy ended after jurors could not reach a unanimous verdict. The judge declared a mistrial; the charges were not resolved by a conviction or acquittal.",
+      "detail": "A retrial was later scheduled for March 29, 2027. Keep the distinction clear: a mistrial is not a finding of guilt or innocence. The case concerns the deaths of Clancy’s three children in 2023.",
+      "tags": [
+        "Massachusetts",
+        "criminal trial",
+        "mistrial",
+        "court"
+      ],
+      "links": [
+        {
+          "label": "2026 trial archive",
+          "url": "https://clancy.courtdaemon.com/trial/"
+        },
+        {
+          "label": "People: latest court filings",
+          "url": "https://people.com/lindsay-clancy-trial-defense-new-court-filings-demand-evidence-12393792"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "aug-ohio-flooding",
+      "date": "2026-08-12",
+      "dateLabel": "August 12–17, 2026",
+      "month": 8,
+      "category": "Weather",
+      "type": "event",
+      "title": "Ohio Valley and Midwest heavy rain / flooding",
+      "summary": "A multi-day heavy-rain and flooding event is recorded by NOAA.",
+      "detail": "Especially worth checking for local Pittsburgh / western Pennsylvania impacts and any personal photos or travel disruption.",
+      "tags": [
+        "Ohio Valley",
+        "flooding",
+        "NOAA"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "aug-knight-cat",
+      "date": "2026-08-21",
+      "dateLabel": "August 21, 2026 · Viral reaction meme in late September",
+      "month": 8,
+      "category": "Internet",
+      "type": "event",
+      "title": "Knight Cat: the kitten in armor against the wind",
+      "summary": "An AI-generated kitten in dented silver armor, holding an oversized sword on a foggy, windswept moor, becomes a widely reused reaction image and video.",
+      "detail": "The image comes from @sickmanai’s Kitten vs. Dragon series. The armored-wind scene appeared in the second installment; reaction posts spread in late September and early October. The meme is often used for the feeling of being small but holding your ground.",
+      "tags": [
+        "meme",
+        "AI video",
+        "cat",
+        "Knight Cat",
+        "kitten with sword"
+      ],
+      "links": [
+        {
+          "label": "Creator: @sickmanai on Instagram",
+          "url": "https://www.instagram.com/sickmanai/"
+        },
+        {
+          "label": "Knight Cat trend background",
+          "url": "https://renoise.ai/blog/knight-cat-meme-explained"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "aug-dolly",
+      "date": "2026-08-25",
+      "dateLabel": "August 25, 2026",
+      "month": 8,
+      "category": "People",
+      "type": "event",
+      "title": "Dolly Parton",
+      "summary": "A major loss in music and popular culture.",
+      "detail": "A year-end remembrance marker for a celebrated songwriter and philanthropist.",
+      "tags": [
+        "in memoriam",
+        "music"
+      ],
+      "links": [
+        {
+          "label": "Reuters remembrance",
+          "url": "https://www.reuters.com/obituary/notable-deaths-2026-2026-12-18/"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "sep-onimusha-launch",
+      "date": "2026-09-04",
+      "dateLabel": "September 4, 2026",
+      "month": 9,
+      "category": "Games",
+      "type": "event",
+      "title": "Onimusha: Way of the Sword launches",
+      "summary": "The long-awaited new Onimusha installment launches worldwide.",
+      "detail": "The release date was moved forward from September 25 to September 4. A likely personal Wrapped candidate if this was one of the year's defining games.",
+      "tags": [
+        "Capcom",
+        "Onimusha",
+        "game release"
+      ],
+      "links": [
+        {
+          "label": "Capcom launch announcement",
+          "url": "https://www.gamespress.com/en-US/Capcoms-Acclaimed-Action-Game-Onimusha-Way-of-the-Sword-Launches-World"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "sep-cornell-seven-case",
+      "date": "2026-09-16",
+      "dateLabel": "September 16, 2026 · Investigation reopened September 28",
+      "month": 9,
+      "category": "Legal & Courts",
+      "type": "event",
+      "title": "Cornell Seven case moves into civil court and renewed investigation",
+      "summary": "A former Cornell student identified as Jane Doe filed a civil lawsuit involving Cornell University, the Chi Phi fraternity, and seven former students over alleged sexual assault. The allegations are disputed; no criminal charges had been filed as of December 19, 2026.",
+      "detail": "The Tompkins County District Attorney reopened the criminal review on September 28, and New York later appointed a special prosecutor. Track the civil lawsuit and criminal investigation separately; the allegations have not been established as facts in a criminal trial.",
+      "tags": [
+        "Cornell",
+        "New York",
+        "civil lawsuit",
+        "investigation",
+        "court"
+      ],
+      "links": [
+        {
+          "label": "Washington Post: Cornell defendant seeks limits on public statements",
+          "url": "https://www.washingtonpost.com/education/2026/10/12/defendants-lawyer-cornell-case-asks-judge-put-limits-public-statements/"
+        },
+        {
+          "label": "People: DA reopens Cornell case",
+          "url": "https://people.com/da-reopens-alleged-cornell-gang-rape-case-says-office-never-saw-frat-group-chat-12145571"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "sep-crying-gun-pigeon",
+      "date": "2026-09-18",
+      "dateLabel": "September 18, 2026 · Viral trend roundup September 25",
+      "month": 9,
+      "category": "Internet",
+      "type": "event",
+      "title": "Crying Pigeon with a Gun",
+      "summary": "A pigeon holding a gun while crying becomes a reaction meme for being overwhelmed, upset, or pushed to the point of absurd frustration.",
+      "detail": "The meme was circulating on X by September 18 and was included in a September 25 trend roundup. It was described as a default response to sad posts, with users repurposing the image to express the feeling that things keep going wrong.",
+      "tags": [
+        "meme",
+        "pigeon",
+        "crying",
+        "gun",
+        "X",
+        "reaction image"
+      ],
+      "links": [
+        {
+          "label": "September 25 trend roundup",
+          "url": "https://www.socialketchup.in/whats-trending/trend-round-up-12575091"
+        },
+        {
+          "label": "Original X post cited in the roundup",
+          "url": "https://x.com/Kamoportal"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "oct-radiohead-kid-a-26",
+      "date": "2026-10-02",
+      "dateLabel": "October 2, 2026 · 26th anniversary",
+      "month": 10,
+      "category": "Music",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Radiohead's Kid A turns 26",
+      "summary": "Radiohead's landmark fourth album reaches its 26th anniversary, a major turning point in the band's sound and in turn-of-the-century alternative music.",
+      "detail": "Radiohead's official Bandcamp album page lists October 2, 2000 as the release date.",
+      "tags": [
+        "Radiohead",
+        "Kid A",
+        "album anniversary",
+        "26th anniversary"
+      ],
+      "links": [
+        {
+          "label": "Kid A · release and album history",
+          "url": "https://en.wikipedia.org/wiki/Kid_A"
+        },
+        {
+          "label": "Billboard · 2000 Kid A coverage",
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/00s/2000/BB-2000-12-09.pdf#page=94"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "oct-california-flooding",
+      "date": "2026-10-11",
+      "dateLabel": "October 11–23, 2026",
+      "month": 10,
+      "category": "Weather",
+      "type": "event",
+      "title": "California and Four Corners flooding",
+      "summary": "NOAA records an extended period of heavy rainfall and flooding across California and the Four Corners region.",
+      "detail": "A significant multi-day weather event for the national chronology.",
+      "tags": [
+        "California",
+        "Four Corners",
+        "flooding",
+        "NOAA"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "oct-france",
+      "date": "2026-10-17",
+      "dateLabel": "October 17, 2026",
+      "month": 10,
+      "category": "World",
+      "type": "event",
+      "title": "Major unrest in France",
+      "summary": "Cost-of-living protests escalate into riots and widespread unrest.",
+      "detail": "A notable social and political event in the year's global chronology.",
+      "tags": [
+        "France",
+        "protests",
+        "world news"
+      ],
+      "links": [
+        {
+          "label": "2026 events overview",
+          "url": "https://www.history.com/articles/2026-events"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "oct-podcat",
+      "date": "2026-10-31",
+      "dateLabel": "Late October – November 2026",
+      "month": 10,
+      "category": "Internet",
+      "type": "event",
+      "title": "Podcat: the cat podcast / microphone meme",
+      "summary": "A cat meowing into a microphone becomes a widely shared reaction template, often framed as the cat delivering commentary, advice, or a podcast episode.",
+      "detail": "The Podcat community account’s pinned post dates to October 31, 2026. The community account is fan-made and explicitly says it is not affiliated with the cat or its original owner; use it as a meme reference, not as the original creator credit.",
+      "tags": [
+        "meme",
+        "cat",
+        "podcast",
+        "microphone",
+        "X"
+      ],
+      "links": [
+        {
+          "label": "Podcat community account",
+          "url": "https://x.com/MyPodcat"
+        },
+        {
+          "label": "Podcat trend / original meme discussion",
+          "url": "https://x.com/i/trending/2115564813942497617"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "nov-florida-flooding",
+      "date": "2026-11-03",
+      "dateLabel": "November 3–21, 2026",
+      "month": 11,
+      "category": "Weather",
+      "type": "event",
+      "title": "Florida multi-day heavy rainfall and flash flooding",
+      "summary": "NOAA tracks a prolonged heavy-rainfall and flash-flooding event in Florida.",
+      "detail": "A long-duration weather marker; add personal context if it affected travel, family, or plans.",
+      "tags": [
+        "Florida",
+        "flash flooding",
+        "NOAA"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "nov-gta6",
+      "date": "2026-11-19",
+      "dateLabel": "November 19, 2026",
+      "month": 11,
+      "category": "Games",
+      "type": "event",
+      "title": "Grand Theft Auto VI launches",
+      "summary": "Rockstar releases Grand Theft Auto VI worldwide for PlayStation 5 and Xbox Series X|S.",
+      "detail": "Assuming your shorthand “GT6” meant GTA VI. If you meant Gran Turismo 6 or another game, this entry should be replaced.",
+      "tags": [
+        "Rockstar",
+        "GTA VI",
+        "game release"
+      ],
+      "links": [
+        {
+          "label": "Rockstar launch announcement",
+          "url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "nov-storm",
+      "date": "2026-11-25",
+      "dateLabel": "November 25–27, 2026",
+      "month": 11,
+      "category": "Weather",
+      "type": "event",
+      "title": "Thanksgiving storm",
+      "summary": "A Midwest-to-eastern U.S. storm is tracked in NOAA's 2026 archive.",
+      "detail": "Potentially relevant to travel, holiday gatherings, power outages, and local weather memories.",
+      "tags": [
+        "Thanksgiving",
+        "NOAA",
+        "weather"
+      ],
+      "links": [
+        {
+          "label": "NOAA storm summaries",
+          "url": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm_summaries.shtml"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "dec-game-awards",
+      "date": "2026-12-10",
+      "dateLabel": "December 10, 2026",
+      "month": 12,
+      "category": "Games",
+      "type": "event",
+      "title": "The Game Awards 2026",
+      "summary": "The annual games ceremony and major reveal showcase takes place in Los Angeles.",
+      "detail": "The Game of the Year result is intentionally flagged for verification: an official category page and a third-party recap currently disagree. Add the winner only after checking the final official results.",
+      "tags": [
+        "The Game Awards",
+        "gaming",
+        "awards"
+      ],
+      "links": [
+        {
+          "label": "Official Game Awards category",
+          "url": "https://thegameawards.com/categories/game-of-the-year"
+        },
+        {
+          "label": "Game Informer recap",
+          "url": "https://gameinformer.com/the-game-awards-2026/2026/12/10/every-winner-at-the-game-awards-2026"
+        }
+      ],
+      "status": "needs-check",
+      "origin": "generated"
+    },
+    {
+      "id": "dec-poe2-10-launch",
+      "date": "2026-12-11",
+      "dateLabel": "December 11, 2026",
+      "month": 12,
+      "category": "Games",
+      "type": "release",
+      "origin": "curated",
+      "title": "Path of Exile 2 leaves Early Access with its 1.0 release",
+      "summary": "Path of Exile 2 launches its full 1.0 version, leaves Early Access, and becomes free-to-play across PC and consoles.",
+      "detail": "Grinding Gear Games confirmed the full release for December 11, 2026 at 11:00 a.m. Pacific. The update completes the six-act campaign and adds the Duelist and Shadow classes.",
+      "tags": [
+        "Path of Exile 2",
+        "PoE2",
+        "1.0",
+        "full release",
+        "Grinding Gear Games"
+      ],
+      "links": [
+        {
+          "label": "Official 1.0 launch information",
+          "url": "https://pathofexile2.com/en/news/1425"
+        },
+        {
+          "label": "Official 1.0 full release FAQ",
+          "url": "https://pathofexile2.com/en/news/93"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "dec-poe2-958k-concurrent",
+      "date": "2026-12-13",
+      "dateLabel": "December 13–14, 2026 · 958,000 concurrent players",
+      "month": 12,
+      "category": "Games",
+      "type": "milestone",
+      "origin": "curated",
+      "title": "Path of Exile 2 reaches 958,000 concurrent players",
+      "summary": "Grinding Gear Games reports 958,000 players playing Path of Exile 2 simultaneously across all platforms during the 1.0 launch weekend.",
+      "detail": "The developer's post refers to 6:00 a.m. on December 14 in New Zealand. That corresponds to December 13 in North American time zones. This is the all-platform concurrent figure, not the Steam-only peak.",
+      "tags": [
+        "Path of Exile 2",
+        "PoE2",
+        "958000 concurrent",
+        "player milestone",
+        "1.0 launch"
+      ],
+      "links": [
+        {
+          "label": "Grinding Gear Games: 958,000 Concurrent Players",
+          "url": "https://pathofexile2.com/en/news/6727"
+        },
+        {
+          "label": "Steam community announcement archive",
+          "url": "https://steamcommunity.com/games/2694490/announcements"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "dec-epstein-act2",
+      "date": "2026-12-17",
+      "dateLabel": "December 17, 2026",
+      "month": 12,
+      "category": "World",
+      "type": "event",
+      "title": "A second Epstein-files disclosure law",
+      "summary": "Congress overrides a presidential veto, enacting a new transparency law requiring further access to Epstein-related records.",
+      "detail": "This is a legal / disclosure milestone, not a new file drop. As of the current reporting, no new public batch has been given a confirmed release date.",
+      "tags": [
+        "Epstein files",
+        "Congress",
+        "transparency"
+      ],
+      "links": [
+        {
+          "label": "AP explainer",
+          "url": "https://apnews.com/article/b5d77102b2837956e3499536f892725f"
+        },
+        {
+          "label": "AP veto override report",
+          "url": "https://apnews.com/article/14fa6bd167f3d963478b39b570112299"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    },
+    {
+      "id": "dec-deaths",
+      "date": "2026-12-18",
+      "dateLabel": "Year-long remembrance · updated December 18",
+      "month": 12,
+      "category": "People",
+      "type": "event",
+      "title": "Remembering the people lost in 2026",
+      "summary": "A year-end remembrance spanning music, film, television, sports, public life, science, and technology.",
+      "detail": "Names highlighted across the year include Bob Weir, Catherine O’Hara, Robert Duvall, Jesse Jackson, Chuck Norris, Ted Turner, Dolly Parton, Michael Caine, Warren Buffett, and Lee Majors. This should grow as a curated memorial index rather than a wall of names.",
+      "tags": [
+        "in memoriam",
+        "year in review"
+      ],
+      "links": [
+        {
+          "label": "Reuters notable deaths",
+          "url": "https://www.reuters.com/obituary/notable-deaths-2026-2026-12-18/"
+        },
+        {
+          "label": "AP year in review",
+          "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "music-favorites",
+      "category": "Music",
+      "title": "The soundtrack",
+      "description": "Top song, album, artist, playlist, concert, discovery, and the track that became attached to a specific memory.",
+      "type": "selection"
+    },
+    {
+      "id": "game-favorites",
+      "category": "Games",
+      "title": "The games that owned the year",
+      "description": "Most played, best finished, favorite release, multiplayer memory, biggest surprise, best character, and funniest clip.",
+      "type": "selection"
+    },
+    {
+      "id": "clips-emotes",
+      "category": "Internet",
+      "title": "Clips, emotes & chat lore",
+      "description": "The clip that kept getting reposted, most-used emote, funniest chat moment, stream you always returned to, and running jokes.",
+      "type": "artifact"
+    },
+    {
+      "id": "memes",
+      "category": "Internet",
+      "title": "The meme archive",
+      "description": "Memes that defined a month, reaction images, phrases that escaped their original context, and screenshots that still make sense only to the people involved.",
+      "type": "artifact"
+    },
+    {
+      "id": "film-tv",
+      "category": "Film & TV",
+      "title": "What stayed on screen",
+      "description": "Favorite movie, series, episode, scene, character, quote, comfort rewatch, and unexpected recommendation.",
+      "type": "selection"
+    },
+    {
+      "id": "people",
+      "category": "People",
+      "title": "People & conversations",
+      "description": "New connections, reunions, collaborations, messages worth keeping, and the conversations that changed the direction of a day.",
+      "type": "event"
+    },
+    {
+      "id": "places",
+      "category": "Places",
+      "title": "Places and little rituals",
+      "description": "Trips, restaurants, venues, local discoveries, favorite meals, repeated routes, and places that became part of the year.",
+      "type": "event"
+    },
+    {
+      "id": "creative",
+      "category": "Creative & Work",
+      "title": "Things made and moved forward",
+      "description": "Projects shipped, experiments, career moments, skills learned, website milestones, and ideas that took on a life of their own.",
+      "type": "event"
+    },
+    {
+      "id": "personal",
+      "category": "Personal",
+      "title": "The personal timeline",
+      "description": "Milestones, turning points, small wins, difficult chapters, firsts, endings, routines, and the ordinary days worth remembering.",
+      "type": "event"
+    },
+    {
+      "id": "numbers",
+      "category": "Artifacts",
+      "title": "Numbers with a story",
+      "description": "Listening minutes, game hours, books, shows, photos, posts, miles, purchases, or other counts only when the source is available.",
+      "type": "statistic"
+    },
+    {
+      "id": "screenshots",
+      "category": "Artifacts",
+      "title": "The artifact shelf",
+      "description": "Photos, screenshots, voice notes, saved posts, messages, playlists, videos, receipts, and links that make the year tangible.",
+      "type": "artifact"
+    },
+    {
+      "id": "year-title",
+      "category": "Personal",
+      "title": "If 2026 had a title",
+      "description": "One title, one color, one song, one character, one phrase, and one thing to tell your future self.",
+      "type": "theme"
+    }
+  ]
+}
