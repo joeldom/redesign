@@ -107,7 +107,7 @@
       accent-color: var(--gold);
     }
 
-    .theme-text { color: var(--accent) !important; } .theme-text-strong { color: var(--accent-bright) !important; } .theme-border { border-color: var(--accent-border) !important; }
+    .theme-text { color: var(--accent) !important; } .theme-text-hover:hover { color: var(--accent-bright) !important; } .theme-text-strong { color: var(--accent-bright) !important; } .theme-border { border-color: var(--accent-border) !important; }
     .theme-fill { background: var(--accent) !important; color: var(--accent-ink) !important; }
     .theme-primary-button { background: linear-gradient(to bottom,var(--accent-bright),var(--accent-dark)) !important; border-color: var(--accent-bright) !important; color: var(--accent-ink) !important; box-shadow: 0 10px 24px var(--accent-soft) !important; }
     .theme-primary-button:hover { filter: brightness(1.12); } .theme-focus:focus { border-color: var(--accent) !important; }
@@ -171,7 +171,7 @@
       <!-- Brand / Title -->
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#c8aa6e] to-[#6b5328] flex items-center justify-center shadow-lg border border-[#e6cb8e]/40">
+          <div class="w-9 h-9 rounded-lg theme-fill flex items-center justify-center shadow-lg border border-[#e6cb8e]/40">
             <svg class="w-5 h-5 text-[#0b0c0f]" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.3L18 8v8l-6 3.7L6 16V8l6-3.7zM12 7l-4 5 4 5 4-5-4-5z"/>
             </svg>
@@ -2352,7 +2352,7 @@ SetFontSize 28
                       <select
                         data-block-id="${b.id}"
                         data-sound-id="true"
-                        class="flex-1 min-w-0 px-2 py-1 text-xs rounded bg-[#1a1612] border border-[#3c3428] text-zinc-200 focus:outline-none focus:border-[#9e824c]"
+                        class="flex-1 min-w-0 px-2 py-1 text-xs rounded bg-[#1a1612] border border-[#3c3428] text-zinc-200 focus:outline-none theme-focus"
                       >
                         ${SOUND_OPTIONS.map((opt) => {
                           const value = opt.id === "None" ? "None" : `builtin:${opt.id}`;
@@ -2399,7 +2399,7 @@ SetFontSize 28
                     <select
                       data-block-id="${b.id}"
                       data-effect-color="true"
-                      class="w-full px-2 py-1 text-xs rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 focus:outline-none focus:border-[#c8aa6e]"
+                      class="w-full px-2 py-1 text-xs rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-200 focus:outline-none theme-focus"
                     >
                       ${EFFECT_COLORS.map((col) => `<option value="${col}" ${effectColor === col ? "selected" : ""}>${col}</option>`).join("")}
                     </select>
