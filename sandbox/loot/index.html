@@ -1,9 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" prefix="og: https://ogp.me/ns#">
 <head>
+<!--==============================================================================================================================
+
+
+
+           @@@  @@@@@@  @@@@@@@@ @@@       @@@@@@@   @@@@@@  @@@@@@@@@@  @@@@@@@  @@@@@@@@ @@@  @@@       @@@@@@@  @@@@@@  @@@@@@@@@@
+           @@@ @@@@@@@@ @@@@@@@@ @@@       @@@@@@@@ @@@@@@@@ @@@@@@@@@@@ @@@@@@@@ @@@@@@@@ @@@  @@@      @@@@@@@@ @@@@@@@@ @@@@@@@@@@@
+           @@! @@!  @@@ @@!      @@!       @@!  @@@ @@!  @@@ @@! @@! @@! @@!  @@@ @@!      @@!  !@@      !@@      @@!  @@@ @@! @@! @@!
+           !@! !@!  @!@ !@!      !@!       !@!  @!@ !@!  @!@ !@! !@! !@! !@   @!@ !@!      !@!  @!!      !@!      !@!  @!@ !@! !@! !@!
+           !!@ @!@  !@! @!!!:!   @!!       @!@  !@! @!@  !@! @!! !!@ @!@ @!@!@!@  @!!!:!   @!@@!@!       !@!      @!@  !@! @!! !!@ @!@
+           !!! !@!  !!! !!!!!:   !!!       !@!  !!! !@!  !!! !@!   ! !@! !!!@!!!! !!!!!:   !!@!!!        !!!      !@!  !!! !@!   ! !@!
+           !!: !!:  !!! !!:      !!:       !!:  !!! !!:  !!! !!:     !!: !!:  !!! !!:      !!: :!!       :!!      !!:  !!! !!:     !!:
+      !!:  :!: :!:  !:! :!:       :!:      :!:  !:! :!:  !:! :!:     :!: :!:  !:! :!:      :!:  !:! :!:  :!:      :!:  !:! :!:     :!:
+      ::: : :: ::::: ::  :: ::::  :: ::::   :::: :: ::::: :: :::     ::   :: ::::  :: :::: :::  ::: :::   ::: ::: ::::: :: :::     ::
+       : :::    : :  :  : :: ::  : :: : :  :: :  :   : :  :   :      :   :: : ::  : :: ::   :   ::  :::   :: :: :  : :  :   :      :
+
+                                                    ~ ~ ~ ~ ~ ~ v5 ~ ~ ~ ~ ~ ~
+
+     =====================================  Hi, there! Taking a look at my code I see. Nice!  =======================================-->
+  <meta name="description" content="A free Path of Exile 2 loot filter editor. Customize item rules, alert sounds, colors, minimap icons, and visual effects. Import, edit, and export PoE2 .filter files with a lossless browser-based editor." />
+  <meta name="keywords" content="Path of Exile 2, PoE2, loot filter, loot filter editor, PoE2 filter editor, filter customization, item filter, alert sounds, Wraeclast" />
+  <meta name="author" content="Joel Dombek" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://joeldom.github.io/redesign/sandbox/loot/" />
+  <meta property="og:site_name" content="Joel Dombek" /><meta property="og:type" content="website" /><meta property="og:url" content="https://joeldom.github.io/redesign/sandbox/loot/" />
+  <meta property="og:title" content="PoE2 Loot Filter Editor — Customize Your Path of Exile 2 Filter" />
+  <meta property="og:description" content="Build and tune your Path of Exile 2 loot filter. Edit item rules, alert sounds, colors, minimap icons, and effects — then export a clean .filter file." />
+  <meta property="og:image" content="https://joeldom.github.io/redesign/sandbox/loot/poe2-loot-filter-social.svg" /><meta property="og:image:type" content="image/svg+xml" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Path of Exile 2 Loot Filter Editor — customize item drops, alert sounds, colors, and effects." />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="PoE2 Loot Filter Editor" /><meta name="twitter:description" content="A browser-based Path of Exile 2 loot filter editor. Customize rules, sounds, colors, icons, and effects." /><meta name="twitter:image" content="https://joeldom.github.io/redesign/sandbox/loot/poe2-loot-filter-social.svg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PoE2 Loot Filter Editor","url":"https://joeldom.github.io/redesign/sandbox/loot/","applicationCategory":"GameApplication","operatingSystem":"Any","description":"A free browser-based Path of Exile 2 loot filter editor for customizing item rules, alert sounds, colors, minimap icons, and effects, with .filter import and export.","author":{"@type":"Person","name":"Joel Dombek","url":"https://joeldom.github.io/redesign/"}}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoE2 Loot Filter Theme Editor</title>
+  <title>PoE2 Loot Filter Editor | Path of Exile 2 Filter Customizer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +47,7 @@
       --border-gold: #8c6f3e;
       --gold: #c8aa6e;
       --gold-bright: #e6cb8e;
+      --accent: #c8aa6e; --accent-bright: #e6cb8e; --accent-dark: #a98344; --accent-border: #8c6f3e; --accent-soft: rgba(200,170,110,.16); --accent-ink: #0b0c0f;
     }
 
     body {
@@ -77,6 +107,17 @@
       accent-color: var(--gold);
     }
 
+    .theme-text { color: var(--accent) !important; } .theme-text-strong { color: var(--accent-bright) !important; } .theme-border { border-color: var(--accent-border) !important; }
+    .theme-fill { background: var(--accent) !important; color: var(--accent-ink) !important; }
+    .theme-primary-button { background: linear-gradient(to bottom,var(--accent-bright),var(--accent-dark)) !important; border-color: var(--accent-bright) !important; color: var(--accent-ink) !important; box-shadow: 0 10px 24px var(--accent-soft) !important; }
+    .theme-primary-button:hover { filter: brightness(1.12); } .theme-focus:focus { border-color: var(--accent) !important; }
+    .vol-stepper-wrap:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 1px var(--accent-soft) !important; }
+    .vol-step-btn { color: var(--accent) !important; } .vol-step-btn:hover { color: var(--accent-bright) !important; }
+    input[type="range"] { accent-color: var(--accent) !important; }
+    .filter-pill.is-active { background: var(--accent) !important; color: var(--accent-ink) !important; }
+    .settings-swatch { width:2rem;height:2rem;border-radius:999px;border:2px solid #697080;box-shadow:0 0 0 2px transparent; }
+    .settings-swatch[aria-pressed="true"] { border-color:#fff;box-shadow:0 0 0 2px var(--accent); }
+    #settings-modal[hidden] { display:none; }
     /* Beam glow indicator */
     .beam-dot {
       box-shadow: 0 0 8px currentColor, 0 0 14px currentColor;
@@ -102,12 +143,12 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .vol-stepper-wrap:focus-within {
-      border-color: #9e824c;
-      box-shadow: 0 0 0 1px rgba(158, 130, 76, 0.35);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft);
     }
     .vol-step-btn {
       background-color: #1a1612;
-      color: #c8aa6e;
+      color: var(--accent);
       border-left: 1px solid #3c3428;
       transition: background-color 0.12s ease, color 0.12s ease;
       line-height: 1;
@@ -115,7 +156,7 @@
     }
     .vol-step-btn:hover {
       background-color: #2a2219;
-      color: #f0d8a0;
+      color: var(--accent-bright);
     }
     .vol-step-btn:active {
       background-color: #3a2e1f;
@@ -128,7 +169,7 @@
   <header class="sticky top-0 z-40 border-b border-[#2a2d36] bg-[#0e1014]/95 backdrop-blur-md shadow-xl">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center gap-3">
       <!-- Brand / Title -->
-      <div class="flex items-center justify-between lg:justify-start gap-3">
+      <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#c8aa6e] to-[#6b5328] flex items-center justify-center shadow-lg border border-[#e6cb8e]/40">
             <svg class="w-5 h-5 text-[#0b0c0f]" viewBox="0 0 24 24" fill="currentColor">
@@ -136,14 +177,15 @@
             </svg>
           </div>
           <div>
-            <h1 class="poe-font text-base sm:text-lg font-bold text-[#e6cb8e] leading-tight">
+            <h1 class="poe-font text-base sm:text-lg font-bold theme-text-strong leading-tight">
               PoE2 Filter Theme Editor
             </h1>
             <p class="text-[11px] text-zinc-400">
-              <span id="block-stats">Loading rules...</span> &bull; Lossless <code class="text-[#c8aa6e]">.filter</code> Editor
+              <span id="block-stats">Loading rules...</span> &bull; Lossless <code class="theme-text">.filter</code> Editor
             </p>
           </div>
         </div>
+        <button id="settings-open" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="settings-modal" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#2f333e] bg-[#161920] text-zinc-200 hover:text-white hover:border-[#697080] transition" title="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
 
       <!-- Search & Filter Pills -->
@@ -156,12 +198,12 @@
             id="search-input"
             type="text"
             placeholder="Search item, class, comment..."
-            class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[#161920] border border-[#2a2d36] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#c8aa6e] transition"
+            class="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[#161920] border border-[#2a2d36] text-zinc-100 placeholder-zinc-500 focus:outline-none theme-focus transition"
           />
         </div>
 
         <div class="flex items-center rounded-lg bg-[#161920] border border-[#2a2d36] p-0.5 text-xs font-medium">
-          <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-md bg-[#c8aa6e] text-[#0b0c0f] transition">All</button>
+          <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-md theme-fill transition">All</button>
           <button data-filter="Show" class="filter-pill px-3 py-1.5 rounded-md text-zinc-300 hover:text-white transition">Show</button>
           <button data-filter="Hide" class="filter-pill px-3 py-1.5 rounded-md text-zinc-300 hover:text-white transition">Hide</button>
         </div>
@@ -170,7 +212,7 @@
       <!-- Actions -->
       <div class="flex flex-wrap items-center gap-2">
         <label class="cursor-pointer px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#2f333e] text-zinc-200 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-[#c8aa6e]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 theme-text" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4"/>
           </svg>
           Upload .filter
@@ -182,11 +224,11 @@
           Reset
         </button>
 
-        <button id="btn-copy" class="px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] border border-[#8c6f3e]/60 text-[#e6cb8e] transition">
+        <button id="btn-copy" class="px-3 py-2 rounded-lg text-xs font-medium bg-[#1a1d24] hover:bg-[#232730] theme-border theme-text-strong transition">
           Copy Output
         </button>
 
-        <button id="btn-output" class="px-4 py-2 rounded-lg text-xs font-bold tracking-wide bg-gradient-to-b from-[#d8ba7c] to-[#a98344] hover:from-[#e6cb8e] hover:to-[#b89150] text-[#0b0c0f] shadow-lg shadow-[#c8aa6e]/15 border border-[#f0d8a0]/50 transition flex items-center gap-1.5">
+        <button id="btn-output" class="px-4 py-2 rounded-lg text-xs font-bold tracking-wide bg-gradient-to-b theme-primary-button transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
           </svg>
@@ -205,8 +247,20 @@
     </div>
   </main>
 
+  <div id="settings-modal" hidden class="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <button type="button" data-settings-close class="absolute inset-0 bg-black/75 backdrop-blur-sm" aria-label="Close settings"></button>
+    <section class="relative z-10 w-full max-w-md rounded-2xl border border-[#343945] bg-[#14171e] shadow-2xl overflow-hidden">
+      <header class="flex items-center justify-between px-5 py-4 border-b border-[#2b303b]"><div><p class="text-[10px] tracking-[.22em] uppercase text-zinc-500">Application</p><h2 id="settings-title" class="poe-font text-lg font-semibold text-zinc-100">Settings</h2></div><button type="button" data-settings-close class="w-8 h-8 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5" aria-label="Close settings">✕</button></header>
+      <div class="p-5 space-y-5"><div><h3 class="text-sm font-semibold text-zinc-100">Accent theme</h3><p class="mt-1 text-xs leading-relaxed text-zinc-400">Change the interface accent used by primary actions, selected filters, sliders, sound controls, and highlights. Your filter colors are not changed.</p>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <button type="button" class="flex items-center gap-3 rounded-xl border border-[#3a3f4a] bg-[#1b1f28] p-3 text-left hover:border-zinc-500 transition" data-theme-choice="tan" aria-pressed="true"><span class="settings-swatch" style="background:#c8aa6e"></span><span><strong class="block text-sm text-zinc-100">Wraeclast Tan</strong><small class="text-[10px] text-zinc-500">Default</small></span></button>
+          <button type="button" class="flex items-center gap-3 rounded-xl border border-[#3a3f4a] bg-[#1b1f28] p-3 text-left hover:border-zinc-500 transition" data-theme-choice="red" aria-pressed="false"><span class="settings-swatch" style="background:#8f2635"></span><span><strong class="block text-sm text-zinc-100">Blood Red</strong><small class="text-[10px] text-zinc-500">Deep crimson</small></span></button>
+        </div></div><p class="text-[10px] text-zinc-500">Theme preference is saved in this browser and restored on your next visit.</p></div>
+    </section>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-[#181b22] border border-[#c8aa6e]/70 text-[#e6cb8e] text-xs font-medium px-4 py-2.5 rounded-lg shadow-2xl">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-[#181b22] border theme-border theme-text-strong text-xs font-medium px-4 py-2.5 rounded-lg shadow-2xl">
     Ready
   </div>
 
@@ -2244,7 +2298,7 @@ SetFontSize 28
                     <select
                       data-block-id="${b.id}"
                       data-action-select="true"
-                      class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[#121419] border border-[#2f333e] text-zinc-100 focus:outline-none focus:border-[#c8aa6e]"
+                      class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-[#121419] border border-[#2f333e] text-zinc-100 focus:outline-none theme-focus"
                     >
                       <option value="Show" ${b.action === "Show" ? "selected" : ""}>Show</option>
                       <option value="Hide" ${b.action === "Hide" ? "selected" : ""}>Hide</option>
@@ -2276,7 +2330,7 @@ SetFontSize 28
                   <button
                     type="button"
                     data-toggle-raw="${b.id}"
-                    class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#121419] hover:bg-[#1e222b] border border-[#2a2d36] text-zinc-400 hover:text-[#e6cb8e] transition"
+                    class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#121419] hover:bg-[#1e222b] border border-[#2a2d36] text-zinc-400 theme-text-hover transition"
                   >
                     Inspect Raw Rule
                   </button>
@@ -2307,7 +2361,7 @@ SetFontSize 28
                         ${customSoundOptions}
                         ${customFileOption}
                       </select>
-                      <div class="vol-stepper-wrap flex items-stretch shrink-0 h-[26px]">
+                      <div class="vol-stepper-wrap theme-vol-stepper flex items-stretch shrink-0 h-[26px]">
                         <input
                           type="number"
                           min="0"
@@ -2563,12 +2617,13 @@ SetFontSize 28
     });
 
     document.querySelectorAll(".filter-pill").forEach((pill) => {
+      if (pill.dataset.filter === "all") pill.classList.add("is-active");
       pill.addEventListener("click", () => {
         document.querySelectorAll(".filter-pill").forEach((p) => {
-          p.classList.remove("bg-[#c8aa6e]", "text-[#0b0c0f]");
+          p.classList.remove("is-active");
           p.classList.add("text-zinc-300");
         });
-        pill.classList.add("bg-[#c8aa6e]", "text-[#0b0c0f]");
+        pill.classList.add("is-active");
         pill.classList.remove("text-zinc-300");
         currentFilterMode = pill.dataset.filter;
         renderRules();
@@ -2656,6 +2711,28 @@ SetFontSize 28
       URL.revokeObjectURL(url);
       showToast(`Downloaded ${a.download}`);
     });
+
+    // =========================================================
+    // App theme and settings modal
+    // =========================================================
+    const themePalettes = {
+      tan: { accent:"#c8aa6e", bright:"#e6cb8e", dark:"#a98344", border:"#8c6f3e", soft:"rgba(200,170,110,.16)", ink:"#0b0c0f" },
+      red: { accent:"#8f2635", bright:"#e16b78", dark:"#641522", border:"#a83b4b", soft:"rgba(143,38,53,.22)", ink:"#ffffff" }
+    };
+    function applyTheme(name, persist = true) {
+      const key = themePalettes[name] ? name : "tan", p = themePalettes[key], root = document.documentElement;
+      root.style.setProperty("--accent",p.accent); root.style.setProperty("--accent-bright",p.bright); root.style.setProperty("--accent-dark",p.dark);
+      root.style.setProperty("--accent-border",p.border); root.style.setProperty("--accent-soft",p.soft); root.style.setProperty("--accent-ink",p.ink);
+      document.querySelectorAll("[data-theme-choice]").forEach((b)=>b.setAttribute("aria-pressed",String(b.dataset.themeChoice===key)));
+      if(persist){try{localStorage.setItem("poe2-loot-editor-theme",key)}catch(error){}}
+    }
+    const settingsModal=document.getElementById("settings-modal"), settingsOpen=document.getElementById("settings-open");
+    function closeSettings(){settingsModal.hidden=true;settingsOpen.focus()}
+    settingsOpen.addEventListener("click",()=>{settingsModal.hidden=false;settingsModal.querySelector("[data-theme-choice]").focus()});
+    settingsModal.querySelectorAll("[data-settings-close]").forEach((b)=>b.addEventListener("click",closeSettings));
+    settingsModal.querySelectorAll("[data-theme-choice]").forEach((b)=>b.addEventListener("click",()=>applyTheme(b.dataset.themeChoice)));
+    document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&!settingsModal.hidden)closeSettings()});
+    try{applyTheme(localStorage.getItem("poe2-loot-editor-theme")||"tan",false)}catch(error){applyTheme("tan",false)}
 
     // =========================================================
     // Initialize on Load
