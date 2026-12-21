@@ -35,12 +35,12 @@
 }
 
 #wrapped .eyebrow {
-    margin: 0 0 .8rem;
-    color: #8f9bb4;
-    font-size: .78rem;
+    font-size: 1.1rem;
     font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
+    letter-spacing: .1em;
+    text-transform: capitalize;
+    color: #adc2f9;
+    margin: 0 0 .7rem;
 }
 
 #wrapped h1,
@@ -152,7 +152,7 @@
 
 .count {
     color: #8996b0;
-    font-size: .82rem;
+    font-size: 1.25rem;
     font-weight: 400;
     white-space: nowrap;
 }
@@ -211,7 +211,7 @@
     background: #111722;
     color: #e0e9fe;
     font: inherit;
-    font-size: .95rem;
+    font-size: 1.25rem;
 }
 
 .timeline-toolbar input {
@@ -225,7 +225,7 @@
 
 #timeline-filter-count {
     color: #8996b0;
-    font-size: .85rem;
+    font-size: 1.25rem;
 }
 
 .category-chips {
@@ -408,6 +408,14 @@
     margin-top: .8rem;
 }
 
+.timeline__item--left .grid-post__metadata {
+    justify-content: end;
+}
+
+.timeline__item--right .grid-post__metadata {
+    justify-content: start;
+}
+
 .wrapped-tag {
     display: inline-flex;
     padding: .16rem .5rem;
@@ -521,7 +529,7 @@
 .collection-card .collection-kicker,
 .prompt-card .collection-kicker {
     color: #91a0c7;
-    font-size: .72rem;
+    font-size: .94rem;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -538,14 +546,14 @@
 .prompt-card p {
     margin: 0;
     color: #aeb9cc;
-    font-size: .92rem;
+    font-size: 1.25rem;
 }
 
 .collection-card .collection-count {
     margin-top: auto;
     padding-top: 1rem;
     color: var(--safety-green, #BBFF32);
-    font-size: .78rem;
+    font-size: 1.1rem;
 }
 
 .privacy-note {
