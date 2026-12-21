@@ -626,6 +626,34 @@ body.dark-mode #wrapped .grid-post:hover {
     border: 0;
 }
 
+@media screen and (min-width: 640px) {
+    #wrapped .timeline__item:hover:before {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 1);
+        margin-top: -5px;
+    }
+    #wrapped .timeline__item:before {
+        content: "";
+        position: absolute;
+        /* background-color: #1a3acc; */
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        top: 36px;
+        z-index: 9;
+        border: 3px solid #fff;
+    }
+    #wrapped .timeline__item:after {
+        content: "";
+        position: absolute;
+        height: 2px;
+        width: 50px;
+        background-color: #fff;
+        top: 52px;
+    }
+}
+
 @media (max-width: 760px) {
     #wrapped .wrapped-hero-grid,
     .privacy-note {
