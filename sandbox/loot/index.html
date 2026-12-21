@@ -19,20 +19,20 @@
                                                     ~ ~ ~ ~ ~ ~ v5 ~ ~ ~ ~ ~ ~
 
      =====================================  Hi, there! Taking a look at my code I see. Nice!  =======================================-->
-  <meta name="description" content="A free Path of Exile 2 loot filter editor. Customize item rules, alert sounds, colors, minimap icons, and visual effects. Import, edit, and export PoE2 .filter files with a lossless browser-based editor." />
-  <meta name="keywords" content="Path of Exile 2, PoE2, loot filter, loot filter editor, PoE2 filter editor, filter customization, item filter, alert sounds, Wraeclast" />
+  <meta name="description" content="Divine Filter Editor is a browser-based Path of Exile 2 loot filter editor. Customize item rules, alert sounds, colors, minimap icons, and visual effects. Import, edit, and export .filter files." />
+  <meta name="keywords" content="Divine Filter Editor, Path of Exile 2, PoE2 loot filter, loot filter editor, item filter customizer, alert sounds, Wraeclast" />
   <meta name="author" content="Joel Dombek" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://joeldom.github.io/redesign/sandbox/loot/" />
   <meta property="og:site_name" content="Joel Dombek" /><meta property="og:type" content="website" /><meta property="og:url" content="https://joeldom.github.io/redesign/sandbox/loot/" />
-  <meta property="og:title" content="PoE2 Loot Filter Editor — Customize Your Path of Exile 2 Filter" />
-  <meta property="og:description" content="Build and tune your Path of Exile 2 loot filter. Edit item rules, alert sounds, colors, minimap icons, and effects — then export a clean .filter file." />
+  <meta property="og:title" content="Divine Filter Editor — Path of Exile 2 Loot Filter Customizer" />
+  <meta property="og:description" content="Build and tune your Path of Exile 2 loot filter with Divine Filter Editor. Customize item rules, alert sounds, colors, minimap icons, and effects — then export your .filter file." />
   <meta property="og:image" content="https://joeldom.github.io/redesign/sandbox/loot/poe2-loot-filter-social.svg" /><meta property="og:image:type" content="image/svg+xml" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Path of Exile 2 Loot Filter Editor — customize item drops, alert sounds, colors, and effects." />
-  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="PoE2 Loot Filter Editor" /><meta name="twitter:description" content="A browser-based Path of Exile 2 loot filter editor. Customize rules, sounds, colors, icons, and effects." /><meta name="twitter:image" content="https://joeldom.github.io/redesign/sandbox/loot/poe2-loot-filter-social.svg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PoE2 Loot Filter Editor","url":"https://joeldom.github.io/redesign/sandbox/loot/","applicationCategory":"GameApplication","operatingSystem":"Any","description":"A free browser-based Path of Exile 2 loot filter editor for customizing item rules, alert sounds, colors, minimap icons, and effects, with .filter import and export.","author":{"@type":"Person","name":"Joel Dombek","url":"https://joeldom.github.io/redesign/"}}</script>
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Divine Filter Editor" /><meta name="twitter:description" content="A browser-based Path of Exile 2 loot filter editor. Customize rules, sounds, colors, icons, and effects with Divine Filter Editor." /><meta name="twitter:image" content="https://joeldom.github.io/redesign/sandbox/loot/poe2-loot-filter-social.svg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Divine Filter Editor","url":"https://joeldom.github.io/redesign/sandbox/loot/","applicationCategory":"GameApplication","operatingSystem":"Any","description":"Divine Filter Editor is a browser-based Path of Exile 2 loot filter editor for customizing item rules, alert sounds, colors, minimap icons, and effects, with .filter import and export.","author":{"@type":"Person","name":"Joel Dombek","url":"https://joeldom.github.io/redesign/"}}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoE2 Loot Filter Editor | Path of Exile 2 Filter Customizer</title>
+  <title>Divine Filter Editor | Path of Exile 2 Loot Filter Customizer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -172,13 +172,11 @@
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-lg theme-fill flex items-center justify-center shadow-lg border border-[#e6cb8e]/40">
-            <svg class="w-5 h-5 text-[#0b0c0f]" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.3L18 8v8l-6 3.7L6 16V8l6-3.7zM12 7l-4 5 4 5 4-5-4-5z"/>
-            </svg>
+            <img class="w-8 h-8 object-contain" src="https://raw.githubusercontent.com/joeldom/asset/main/Path%20of%20Exile/divine-filter-editor-mark.svg" alt="" />
           </div>
           <div>
             <h1 class="poe-font text-base sm:text-lg font-bold theme-text-strong leading-tight">
-              PoE2 Filter Theme Editor
+              Divine Filter Editor
             </h1>
             <p class="text-[11px] text-zinc-400">
               <span id="block-stats">Loading rules...</span> &bull; Lossless <code class="theme-text">.filter</code> Editor
@@ -251,7 +249,13 @@
     <button type="button" data-settings-close class="absolute inset-0 bg-black/75 backdrop-blur-sm" aria-label="Close settings"></button>
     <section class="relative z-10 w-full max-w-md rounded-2xl border border-[#343945] bg-[#14171e] shadow-2xl overflow-hidden">
       <header class="flex items-center justify-between px-5 py-4 border-b border-[#2b303b]"><div><p class="text-[10px] tracking-[.22em] uppercase text-zinc-500">Application</p><h2 id="settings-title" class="poe-font text-lg font-semibold text-zinc-100">Settings</h2></div><button type="button" data-settings-close class="w-8 h-8 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5" aria-label="Close settings">✕</button></header>
-      <div class="p-5 space-y-5"><div><h3 class="text-sm font-semibold text-zinc-100">Accent theme</h3><p class="mt-1 text-xs leading-relaxed text-zinc-400">Change the interface accent used by primary actions, selected filters, sliders, sound controls, and highlights. Your filter colors are not changed.</p>
+      <div class="px-5 pt-4"><nav class="grid grid-cols-4 gap-1 rounded-lg bg-[#0d1015] p-1" aria-label="Settings sections">
+        <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-300 bg-[#292d37]" data-settings-tab="new" aria-selected="true">New</button>
+        <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="coming">Coming Soon</button>
+        <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="issues">Issues</button>
+        <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="history">History (10)</button>
+      </nav></div>
+      <div class="p-5 space-y-5 settings-panel" data-settings-panel="new"><div class="rounded-lg border border-emerald-900/60 bg-emerald-950/20 p-3"><p class="text-[10px] uppercase tracking-widest text-emerald-400">New feature</p><h3 class="mt-1 text-sm font-semibold text-zinc-100">App accent themes</h3><p class="mt-1 text-xs leading-relaxed text-zinc-400">Switch between Wraeclast Tan and Blood Red. The chosen accent carries across primary actions, filters, sliders, sound controls, and focus states. Saved in this browser.</p></div><div><h3 class="text-sm font-semibold text-zinc-100">Accent theme</h3><p class="mt-1 text-xs leading-relaxed text-zinc-400">Change the interface accent used by primary actions, selected filters, sliders, sound controls, and highlights. Your filter colors are not changed.</p>
         <div class="mt-4 grid grid-cols-2 gap-3">
           <button type="button" class="flex items-center gap-3 rounded-xl border border-[#3a3f4a] bg-[#1b1f28] p-3 text-left hover:border-zinc-500 transition" data-theme-choice="tan" aria-pressed="true"><span class="settings-swatch" style="background:#c8aa6e"></span><span><strong class="block text-sm text-zinc-100">Wraeclast Tan</strong><small class="text-[10px] text-zinc-500">Default</small></span></button>
           <button type="button" class="flex items-center gap-3 rounded-xl border border-[#3a3f4a] bg-[#1b1f28] p-3 text-left hover:border-zinc-500 transition" data-theme-choice="red" aria-pressed="false"><span class="settings-swatch" style="background:#8f2635"></span><span><strong class="block text-sm text-zinc-100">Blood Red</strong><small class="text-[10px] text-zinc-500">Deep crimson</small></span></button>
@@ -2727,6 +2731,10 @@ SetFontSize 28
       if(persist){try{localStorage.setItem("poe2-loot-editor-theme",key)}catch(error){}}
     }
     const settingsModal=document.getElementById("settings-modal"), settingsOpen=document.getElementById("settings-open");
+    settingsModal.querySelectorAll("[data-settings-tab]").forEach((tab)=>tab.addEventListener("click",()=>{
+      settingsModal.querySelectorAll("[data-settings-tab]").forEach((item)=>{const active=item===tab;item.setAttribute("aria-selected",String(active));item.classList.toggle("bg-[#292d37]",active);item.classList.toggle("text-zinc-300",active);item.classList.toggle("text-zinc-400",!active)});
+      settingsModal.querySelectorAll("[data-settings-panel]").forEach((panel)=>panel.hidden=panel.dataset.settingsPanel!==tab.dataset.settingsTab);
+    }));
     function closeSettings(){settingsModal.hidden=true;settingsOpen.focus()}
     settingsOpen.addEventListener("click",()=>{settingsModal.hidden=false;settingsModal.querySelector("[data-theme-choice]").focus()});
     settingsModal.querySelectorAll("[data-settings-close]").forEach((b)=>b.addEventListener("click",closeSettings));
