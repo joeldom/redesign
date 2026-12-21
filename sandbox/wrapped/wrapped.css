@@ -371,7 +371,7 @@
     transition: border-color .18s ease, transform .18s ease, background .18s ease;
 }
 
-#warpped .grid-post:hover {
+body.dark-mode #wrapped .grid-post:hover {
     border-color: rgba(130, 153, 255, .65);
     background: rgba(224, 233, 254, .075);
     transform: translateY(-2px);
