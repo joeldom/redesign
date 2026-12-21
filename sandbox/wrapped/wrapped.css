@@ -372,6 +372,7 @@
 }
 
 body.dark-mode #wrapped .grid-post:hover {
+    border: 2px solid;
     border-color: rgba(130, 153, 255, .65);
     background: rgba(224, 233, 254, .075);
     transform: translateY(-2px);
