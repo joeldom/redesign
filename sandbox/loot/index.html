@@ -247,7 +247,7 @@
 
   <div id="settings-modal" hidden class="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <button type="button" data-settings-close class="absolute inset-0 bg-black/75 backdrop-blur-sm" aria-label="Close settings"></button>
-    <section class="relative z-10 w-full max-w-md rounded-2xl border border-[#343945] bg-[#14171e] shadow-2xl overflow-hidden">
+    <section class="relative z-10 w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl border border-[#343945] bg-[#14171e] shadow-2xl">
       <header class="flex items-center justify-between px-5 py-4 border-b border-[#2b303b]"><div><p class="text-[10px] tracking-[.22em] uppercase text-zinc-500">Application</p><h2 id="settings-title" class="poe-font text-lg font-semibold text-zinc-100">Settings</h2></div><button type="button" data-settings-close class="w-8 h-8 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5" aria-label="Close settings">✕</button></header>
       <div class="px-5 pt-4"><nav class="grid grid-cols-4 gap-1 rounded-lg bg-[#0d1015] p-1" aria-label="Settings sections">
         <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-300 bg-[#292d37]" data-settings-tab="new" aria-selected="true">New</button>
@@ -260,6 +260,34 @@
           <button type="button" class="flex items-center gap-3 rounded-xl border border-[#3a3f4a] bg-[#1b1f28] p-3 text-left hover:border-zinc-500 transition" data-theme-choice="tan" aria-pressed="true"><span class="settings-swatch" style="background:#c8aa6e"></span><span><strong class="block text-sm text-zinc-100">Wraeclast Tan</strong><small class="text-[10px] text-zinc-500">Default</small></span></button>
           <button type="button" class="flex items-center gap-3 rounded-xl border border-[#3a3f4a] bg-[#1b1f28] p-3 text-left hover:border-zinc-500 transition" data-theme-choice="red" aria-pressed="false"><span class="settings-swatch" style="background:#8f2635"></span><span><strong class="block text-sm text-zinc-100">Blood Red</strong><small class="text-[10px] text-zinc-500">Deep crimson</small></span></button>
         </div></div><p class="text-[10px] text-zinc-500">Theme preference is saved in this browser and restored on your next visit.</p></div>
+      <div class="p-5 pt-0 space-y-3 settings-panel" data-settings-panel="coming" hidden>
+        <div class="rounded-lg border border-[#71303b] bg-[#260d13] p-3">
+          <p class="text-[10px] uppercase tracking-widest text-rose-300">Planned feature</p>
+          <h3 class="mt-1 text-sm font-semibold text-zinc-100">Hunting targets from clipboard</h3>
+          <p class="mt-1 text-xs leading-relaxed text-zinc-300">Paste an item copy or base type directly from Path of Exile 2 to create a dedicated Hunting rule. The editor will extract the item/base name and class where available.</p>
+          <div class="mt-3 flex items-center gap-3 rounded-md border border-rose-900/60 bg-[#280000] p-3"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#3b080d] text-rose-300">★</span><span class="text-xs text-rose-100">Minimap: small red star</span></div>
+          <p class="mt-2 text-[11px] text-zinc-400">Planned styling: <code class="text-rose-300">SetBackgroundColor 40 0 0</code> · shard / soft alert sound.</p>
+        </div>
+      </div>
+      <div class="p-5 pt-0 space-y-3 settings-panel" data-settings-panel="issues" hidden>
+        <div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-zinc-100">Discord social preview</h3><span class="text-[10px] text-amber-300">Open</span></div><p class="mt-1 text-xs leading-relaxed text-zinc-400">The current social card is SVG. Discord does not consistently display SVG Open Graph images; a branded PNG/JPG replacement is still needed.</p></div>
+        <p class="text-[11px] text-zinc-500">No other confirmed app issues are currently tracked here.</p>
+      </div>
+      <div class="p-5 pt-0 space-y-3 settings-panel" data-settings-panel="history" hidden>
+        <p class="text-[10px] uppercase tracking-widest text-zinc-500">Release history · 10 milestones</p>
+        <ol class="space-y-3 border-l border-[#343945] pl-4 text-xs">
+          <li><strong class="text-zinc-100">Divine Filter Editor identity</strong><p class="text-zinc-500">Renamed the tool and introduced its own isometric flame-cube mark.</p></li>
+          <li><strong class="text-zinc-100">App accent themes</strong><p class="text-zinc-500">Added persistent Wraeclast Tan and Blood Red themes.</p></li>
+          <li><strong class="text-zinc-100">Per-rule custom alert sounds</strong><p class="text-zinc-500">Choose a local audio file from an individual rule.</p></li>
+          <li><strong class="text-zinc-100">Reusable custom sound choices</strong><p class="text-zinc-500">Imported custom sound references appear in rule dropdowns.</p></li>
+          <li><strong class="text-zinc-100">Lossless filter output</strong><p class="text-zinc-500">Preserve original filter formatting while editing and exporting.</p></li>
+          <li><strong class="text-zinc-100">Filter import</strong><p class="text-zinc-500">Load existing .filter files into the editor.</p></li>
+          <li><strong class="text-zinc-100">Rule search</strong><p class="text-zinc-500">Find rules by item, class, and comment.</p></li>
+          <li><strong class="text-zinc-100">Show / Hide filtering</strong><p class="text-zinc-500">Narrow the editor view by rule action.</p></li>
+          <li><strong class="text-zinc-100">Visual item styling</strong><p class="text-zinc-500">Edit text, border, and background colors, font size, and effects.</p></li>
+          <li><strong class="text-zinc-100">Alert and minimap controls</strong><p class="text-zinc-500">Configure alert sounds, volume, effects, and minimap icons.</p></li>
+        </ol>
+      </div>
     </section>
   </div>
 
