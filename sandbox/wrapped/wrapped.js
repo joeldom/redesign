@@ -8,6 +8,7 @@
     const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     let data = null;
     let activeChip = "";
+    const ACTUAL_ALL = "__actual_all__";
 
     function renderOverview() {
         $("#event-total").textContent = data.timeline.length;
@@ -29,6 +30,7 @@
             escapeHTML(category.label) + '</option>').join("");
         select.insertAdjacentHTML("beforeend", options);
         $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
+            '<button class="category-chip" type="button" data-category="' + ACTUAL_ALL + '" aria-pressed="false">Actual All</button>' +
             data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
             '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("");
     }
@@ -137,12 +139,14 @@
 
     function renderTimeline() {
         const query = $("#timeline-search").value.trim().toLowerCase();
-        const category = activeChip || $("#timeline-category").value;
+        const actualAll = activeChip === ACTUAL_ALL;
+        const category = actualAll ? "" : (activeChip || $("#timeline-category").value);
         const month = $("#timeline-month").value;
         const orderedTimeline = [...data.timeline].sort((a, b) =>
             String(a.date || "9999").localeCompare(String(b.date || "9999"))
         );
         const visible = orderedTimeline.filter(item =>
+            (actualAll || !(item.tags || []).some(tag => String(tag).toLowerCase() === "nsfw")) &&
             (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
             (!month || String(item.month) === month)
@@ -200,7 +204,7 @@
         const button = event.target.closest("[data-category]");
         if (!button) return;
         activeChip = button.dataset.category;
-        $("#timeline-category").value = activeChip;
+        $("#timeline-category").value = activeChip === ACTUAL_ALL ? "" : activeChip;
         $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
             chip.setAttribute("aria-pressed", String(chip === button))
         );
