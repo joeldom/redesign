@@ -19,7 +19,7 @@
           "type": "feature",
           "priority": 1,
           "stage": "active",
-          "description": "Develop the Player experience: media selection, idle/active behavior, visibility and lock controls, and the next generative or night-vision direction. Reconcile the current version before promoting a snapshot.",
+          "description": "Develop the Player experience: media selection, idle/active behavior, visibility and lock controls, and the next generative or night-vision direction.",
           "versions": [
             "v8",
             "v9",
@@ -49,7 +49,10 @@
             "url": "https://joeldom.github.io/redesign/sandbox/uxbg/v9/index-v9.4.html",
             "title": "Player — UXBG v9.4",
             "mode": "iframe"
-          }
+          },
+          "details": [
+            "Reconcile the current version before promoting a snapshot"
+          ]
         },
         {
           "id": "viewer-work",
@@ -57,7 +60,7 @@
           "type": "feature",
           "priority": 1,
           "stage": "planned",
-          "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces. Support page, media, document/Markdown, code inspection, and composed experiences without conflating the Viewer with the Player. Consider responsive presentation modes, including a large-screen context / central-viewer / context composition (approximately 20% / 60% / 20%), plus full-viewport, mobile, and padded modes. Keep experiment code isolated where appropriate through iframe previews and restrictive permissions.",
+          "description": "Build the Viewer as the presentation layer used to open a Work item and to open a deeper, focused experience around one item or a group of related pieces.",
           "tags": [
             "viewer",
             "work",
@@ -82,7 +85,12 @@
             "url": "https://joeldom.github.io/redesign/sandbox/viewer/",
             "title": "Viewer — Sandbox",
             "mode": "iframe"
-          }
+          },
+          "details": [
+            "Support page, media, document/Markdown, code inspection, and composed experiences without conflating the Viewer with the Player",
+            "Consider responsive presentation modes, including a large-screen context / central-viewer / context composition (approximately 20% / 60% / 20%), plus full-viewport, mobile, and padded modes",
+            "Keep experiment code isolated where appropriate through iframe previews and restrictive permissions"
+          ]
         },
         {
           "id": "viewer-integration",
@@ -90,7 +98,7 @@
           "type": "enhancement",
           "priority": 2,
           "stage": "planned",
-          "description": "Define how a Work item or Sandbox entry declares its viewer type and presentation mode through metadata. Support iframe, document/Markdown, code, media, page, and custom presentation types; keep iframe permissions restrictive by default. Keep the current Work gallery hand-authored until a deliberate data migration is justified.",
+          "description": "Define how a Work item or Sandbox entry declares its viewer type and presentation mode through metadata.",
           "tags": [
             "metadata",
             "integration"
@@ -100,6 +108,10 @@
               "label": "ALL_WORK guidance",
               "url": "https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"
             }
+          ],
+          "details": [
+            "Support iframe, document/Markdown, code, media, page, and custom presentation types; keep iframe permissions restrictive by default",
+            "Keep the current Work gallery hand-authored until a deliberate data migration is justified"
           ]
         }
       ]
@@ -117,7 +129,7 @@
           "type": "enhancement",
           "priority": 1,
           "stage": "active",
-          "description": "Continue refining the current object-driven resume content and reconcile the HTML experience with the printable/PDF versions. Preserve accurate titles and experience details.",
+          "description": "Continue refining the current object-driven resume content and reconcile the HTML experience with the printable/PDF versions.",
           "tags": [
             "resume",
             "content"
@@ -142,7 +154,10 @@
             "url": "https://joeldom.github.io/resume/",
             "title": "Current Resume",
             "mode": "iframe"
-          }
+          },
+          "details": [
+            "Preserve accurate titles and experience details"
+          ]
         },
         {
           "id": "main-2027",
@@ -202,7 +217,7 @@
           "type": "enhancement",
           "priority": 2,
           "stage": "planned",
-          "description": "Make the Contact page reliably usable and verify the actual submission path, including responsive and failure states. Treat the form as one consumer of shared submission infrastructure: retain a distinct contact endpoint and private handling path, capture the originating page, validate on both client and server, protect against spam/rate abuse, and provide clear success/failure feedback.",
+          "description": "Make the Contact page reliably usable and verify the actual submission path, including responsive and failure states.",
           "tags": [
             "contact",
             "functionality"
@@ -212,6 +227,9 @@
               "label": "Contact page",
               "url": "https://joeldom.github.io/redesign/contact/"
             }
+          ],
+          "details": [
+            "Treat the form as one consumer of shared submission infrastructure: retain a distinct contact endpoint and private handling path, capture the originating page, validate on both client and server, protect against spam/rate abuse, and provide clear success/failure feedback"
           ]
         },
         {
@@ -220,7 +238,7 @@
           "type": "enhancement",
           "priority": 3,
           "stage": "backlog",
-          "description": "Refine the structure and presentation of Writing and About. Build on existing site patterns rather than treating either as a large standalone feature prematurely.",
+          "description": "Refine the structure and presentation of Writing and About.",
           "tags": [
             "writing",
             "about",
@@ -235,6 +253,9 @@
               "label": "About",
               "url": "https://www.joeldombek.com/about/"
             }
+          ],
+          "details": [
+            "Build on existing site patterns rather than treating either as a large standalone feature prematurely"
           ]
         },
         {
@@ -243,7 +264,7 @@
           "type": "feature",
           "priority": 3,
           "stage": "active",
-          "description": "Develop the Wrapped experience as a curated, media-rich year-in-review and personal time capsule. Continue expanding the timeline with verified events and memorable internet / culture moments, while keeping curated entries distinct from generated suggestions. Treat the timeline as the spine of the experience, with editorial interruptions and thematic recap sections around it. Keep the page private in intent and avoid adding sensitive personal material to the public GitHub Pages repository.",
+          "description": "Develop the Wrapped experience as a curated, media-rich year-in-review and personal time capsule.",
           "tags": [
             "wrapped",
             "2026",
@@ -277,7 +298,12 @@
             "url": "https://joeldom.github.io/redesign/sandbox/wrapped/",
             "title": "2026 Wrapped — Live experience",
             "mode": "iframe"
-          }
+          },
+          "details": [
+            "Continue expanding the timeline with verified events and memorable internet / culture moments, while keeping curated entries distinct from generated suggestions",
+            "Treat the timeline as the spine of the experience, with editorial interruptions and thematic recap sections around it",
+            "Keep the page private in intent and avoid adding sensitive personal material to the public GitHub Pages repository"
+          ]
         }
       ]
     },
@@ -294,7 +320,7 @@
           "type": "feature",
           "priority": 2,
           "stage": "active",
-          "description": "Reconcile the Stable and Discreet versions of the shared Nav component—the top-of-site navigation and its compact mobile presentation—without losing working collapse behavior or useful content outside the collapsed area. Compare their navigation behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline.",
+          "description": "Reconcile the Stable and Discreet versions of the shared Nav component—the top-of-site navigation and its compact mobile presentation—without losing working collapse behavior or useful content outside the collapsed area.",
           "versions": [
             "Stable v1",
             "Discreet v1"
@@ -313,6 +339,9 @@
               "label": "Discreet v1",
               "url": "https://joeldom.github.io/redesign/sandbox/nav/v1/"
             }
+          ],
+          "details": [
+            "Compare their navigation behavior, keep the lowercase /nav/ paths, and preserve a clear rollback/reference baseline"
           ]
         },
         {
@@ -321,7 +350,7 @@
           "type": "enhancement",
           "priority": 2,
           "stage": "planned",
-          "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy. Preserve the distinction between directory hierarchy and intended visitor journeys. Keep the catalog portable across the GitHub Pages root and /redesign/, with shared JSON data as the eventual source of truth; maintain page-specific canonical/social metadata, structured data, no-JavaScript fallbacks, and verified external profile links. Consider sitemap.xml and robots.txt once the canonical taxonomy is settled. Keep the v3 snapshot available while identifying stale or duplicate destinations.",
+          "description": "Promote the v3 directory to the primary Index, then maintain its data, descriptions, links, and hierarchy.",
           "versions": [
             "v3 → main"
           ],
@@ -344,6 +373,12 @@
               "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/index/index.json",
               "external": true
             }
+          ],
+          "details": [
+            "Preserve the distinction between directory hierarchy and intended visitor journeys",
+            "Keep the catalog portable across the GitHub Pages root and /redesign/, with shared JSON data as the eventual source of truth; maintain page-specific canonical/social metadata, structured data, no-JavaScript fallbacks, and verified external profile links",
+            "Consider sitemap.xml and robots.txt once the canonical taxonomy is settled",
+            "Keep the v3 snapshot available while identifying stale or duplicate destinations"
           ]
         },
         {
@@ -352,7 +387,7 @@
           "type": "enhancement",
           "priority": 2,
           "stage": "planned",
-          "description": "Review the Sandbox inventory, preserve useful version history, clarify support directories versus experiments, and prune or archive items only after their purpose is understood. Keep primary experiments as parent entries and represent version folders as subordinate entries; develop half-width / quarter-width version tiles so iterations do not overwhelm the directory. Maintain clear parent navigation and the distinction between Sandbox experiments and recognized Work.",
+          "description": "Review the Sandbox inventory, preserve useful version history, clarify support directories versus experiments, and prune or archive items only after their purpose is understood.",
           "tags": [
             "sandbox",
             "inventory",
@@ -367,6 +402,10 @@
               "label": "Sandbox README",
               "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"
             }
+          ],
+          "details": [
+            "Keep primary experiments as parent entries and represent version folders as subordinate entries; develop half-width / quarter-width version tiles so iterations do not overwhelm the directory",
+            "Maintain clear parent navigation and the distinction between Sandbox experiments and recognized Work"
           ]
         },
         {
@@ -376,7 +415,7 @@
           "priority": 2,
           "stage": "planned",
           "severity": "S2 · High",
-          "description": "The mobile navigation can present a white/light treatment where the dark-mode context needs a corresponding dark treatment. Verify the exact trigger, viewport, and user path before deciding whether the fix belongs in Nav, shared CSS, or theme logic.",
+          "description": "The mobile navigation can present a white/light treatment where the dark-mode context needs a corresponding dark treatment.",
           "tags": [
             "mobile",
             "dark mode",
@@ -388,6 +427,9 @@
               "label": "Nav sandbox",
               "url": "https://joeldom.github.io/redesign/sandbox/nav/"
             }
+          ],
+          "details": [
+            "Verify the exact trigger, viewport, and user path before deciding whether the fix belongs in Nav, shared CSS, or theme logic"
           ]
         }
       ]
@@ -405,7 +447,7 @@
           "type": "experiment",
           "priority": 4,
           "stage": "backlog",
-          "description": "Keep the Kronos experiment available as a tangible sandbox exploration and proof-of-concept example. Revisit it only when there is a specific interaction or utility to develop.",
+          "description": "Keep the Kronos experiment available as a tangible sandbox exploration and proof-of-concept example.",
           "tags": [
             "kronos",
             "prototype",
@@ -416,6 +458,9 @@
               "label": "Kronos",
               "url": "https://joeldom.github.io/redesign/sandbox/kronos/"
             }
+          ],
+          "details": [
+            "Revisit it only when there is a specific interaction or utility to develop"
           ]
         },
         {
@@ -424,7 +469,7 @@
           "type": "experiment",
           "priority": 4,
           "stage": "backlog",
-          "description": "Keep the Calendar experiment available as a tangible sandbox exploration and proof-of-concept example. Revisit it only when there is a specific interaction or utility to develop.",
+          "description": "Keep the Calendar experiment available as a tangible sandbox exploration and proof-of-concept example.",
           "tags": [
             "calendar",
             "prototype",
@@ -435,6 +480,9 @@
               "label": "Calendar",
               "url": "https://joeldom.github.io/redesign/sandbox/cal/"
             }
+          ],
+          "details": [
+            "Revisit it only when there is a specific interaction or utility to develop"
           ]
         }
       ]
@@ -452,7 +500,7 @@
           "type": "enhancement",
           "priority": 3,
           "stage": "planned",
-          "description": "Map the responsibilities and overlap between the Beyond Style-guide, Coma.css, Tao.css, and Theme.css. Reuse existing tokens and components; avoid a broad rewrite until dependencies are clear.",
+          "description": "Map the responsibilities and overlap between the Beyond Style-guide, Coma.css, Tao.css, and Theme.css.",
           "tags": [
             "css",
             "design system",
@@ -476,6 +524,9 @@
               "url": "https://github.com/joeldom/style-guide/blob/master/css/theme.css",
               "external": true
             }
+          ],
+          "details": [
+            "Reuse existing tokens and components; avoid a broad rewrite until dependencies are clear"
           ]
         },
         {
@@ -525,7 +576,7 @@
           "type": "enhancement",
           "priority": 3,
           "stage": "planned",
-          "description": "Develop the KUMO-CHI visual language into a reusable theme treatment as it begins appearing across site interfaces. Preserve the established deep-blue, dark-olive, and white-panel/nav character; make the treatment consistent with the shared theme system rather than creating a disconnected second theme engine. The Nav page is the current working example. A dedicated showcase page can follow once the style has propagated further.",
+          "description": "Develop the KUMO-CHI visual language into a reusable theme treatment as it begins appearing across site interfaces.",
           "tags": [
             "KUMO-CHI",
             "theme",
@@ -542,7 +593,12 @@
             "summary": "The Nav page is the current working example of the KUMO-CHI visual language in use.",
             "rationale": "Keeping the example embedded in the issue makes it easy to inspect alongside the intended theme work without leaving the Issues & Work register.",
             "desiredOutcome": "A reusable KUMO-CHI theme treatment that remains consistent with the shared theme system."
-          }
+          },
+          "details": [
+            "Preserve the established deep-blue, dark-olive, and white-panel/nav character; make the treatment consistent with the shared theme system rather than creating a disconnected second theme engine",
+            "The Nav page is the current working example",
+            "A dedicated showcase page can follow once the style has propagated further"
+          ]
         },
         {
           "id": "page-style-reconciliation",
@@ -603,7 +659,7 @@
           "type": "concept",
           "priority": 4,
           "stage": "backlog",
-          "description": "Explore a playful discovery portal centered on a recognizable Resident Evil 1–inspired door interaction. Activating the door selects a destination at random from a curated collection of site destinations—projects, experiments, collections, or other useful pages. The door is the memorable entry point, not a replacement for navigation: visitors should also be able to inspect or browse the available destinations and optionally choose a destination deliberately. The experience should make wandering through the portfolio feel intentional and surprising without hiding where a link leads. Confirm appropriate sprite/art assets and usage before implementation.",
+          "description": "Explore a playful discovery portal centered on a recognizable Resident Evil 1–inspired door interaction.",
           "tags": [
             "navigation",
             "discovery",
@@ -622,7 +678,13 @@
             "rationale": "The door turns browsing into a small moment of exploration. Random routing can surface work visitors might otherwise miss, while a visible browse/inspect path preserves orientation, choice, and accessibility.",
             "desiredOutcome": "A curated, accessible discovery portal where opening the door leads to a randomly selected destination, with optional curated routes and a conventional directory or destination list as a fallback."
           },
-          "conceptPrompt": "Create a standalone visual concept mockup for a portfolio navigation feature called “The Door” or “Door Index.” The central visual is a dramatic, atmospheric, classic survival-horror-game-inspired wooden door, slightly open with warm light spilling through, evoking the memorable door-transition feeling of Resident Evil 1 without copying a specific game screenshot or logo. The interface explains that opening the door takes the visitor to a randomly selected destination across a personal portfolio: a project, experiment, collection, or surprise page. Include a clear primary “Open the Door” action and a secondary way to browse or inspect the curated destinations before choosing. Dark, cinematic environment, restrained orange/amber light, polished web UI, accessible readable controls. One polished UI concept image, no implementation code."
+          "conceptPrompt": "Create a standalone visual concept mockup for a portfolio navigation feature called “The Door” or “Door Index.” The central visual is a dramatic, atmospheric, classic survival-horror-game-inspired wooden door, slightly open with warm light spilling through, evoking the memorable door-transition feeling of Resident Evil 1 without copying a specific game screenshot or logo. The interface explains that opening the door takes the visitor to a randomly selected destination across a personal portfolio: a project, experiment, collection, or surprise page. Include a clear primary “Open the Door” action and a secondary way to browse or inspect the curated destinations before choosing. Dark, cinematic environment, restrained orange/amber light, polished web UI, accessible readable controls. One polished UI concept image, no implementation code.",
+          "details": [
+            "Activating the door selects a destination at random from a curated collection of site destinations—projects, experiments, collections, or other useful pages",
+            "The door is the memorable entry point, not a replacement for navigation: visitors should also be able to inspect or browse the available destinations and optionally choose a destination deliberately",
+            "The experience should make wandering through the portfolio feel intentional and surprising without hiding where a link leads",
+            "Confirm appropriate sprite/art assets and usage before implementation"
+          ]
         },
         {
           "id": "influence-library",
@@ -630,7 +692,7 @@
           "type": "concept",
           "priority": 4,
           "stage": "backlog",
-          "description": "Explore a dense, Steam-library-inspired collection of creative influences, references, and inspirations. This is intended as a browsable archive of the things that inform the work—not just a gallery of finished projects. Potential entries include games, films, artists, designers, studios, architecture, interfaces, technology, visual movements, music, and other references. Use compact, recognizable image tiles, useful categories and tags, search, and filters that update the visible collection. A later evolution could reveal relationships between references and projects or styles, but begin with a clear, browsable library. Consider restrained white/black reveal transitions on initial load and filter changes; keep motion fast, accessible, and reduced when requested by motion preferences.",
+          "description": "Explore a dense, Steam-library-inspired collection of creative influences, references, and inspirations.",
           "tags": [
             "references",
             "influences",
@@ -649,7 +711,14 @@
             "rationale": "References currently risk living as scattered links, saved images, or disconnected moodboards. A unified library makes them easier to revisit, categorize, compare, and connect to the work they influence. The Steam-library inspiration is primarily about the compact, image-led, filterable browsing experience.",
             "desiredOutcome": "A dense but legible visual library with recognizable tiles, search, category/tag filters, and detail views. Over time, entries may connect to related projects, design masks, and other references, revealing relationships without making a complex graph mandatory for the first version."
           },
-          "conceptPrompt": "Create a standalone visual concept mockup for a portfolio feature called “Influence Library” or “Inspiration Matrix.” Show a dense, image-led collection inspired by the browsing layout and compact visual organization of a Steam game library, but used to catalog creative influences rather than games alone. Include recognizable visual tiles for varied reference types such as games, films, art, architecture, design, technology, artists, studios, and visual movements. Add a clear category/filter bar, search, compact labels or tags, and a selected reference detail panel. Hint at connections between selected influences and related projects or design styles, but keep the main experience a practical browsable library rather than an abstract node graph. Refined dark interface, strong imagery, orderly grid, subtle blue/purple accents, polished portfolio UI. One polished UI concept image, no implementation code."
+          "conceptPrompt": "Create a standalone visual concept mockup for a portfolio feature called “Influence Library” or “Inspiration Matrix.” Show a dense, image-led collection inspired by the browsing layout and compact visual organization of a Steam game library, but used to catalog creative influences rather than games alone. Include recognizable visual tiles for varied reference types such as games, films, art, architecture, design, technology, artists, studios, and visual movements. Add a clear category/filter bar, search, compact labels or tags, and a selected reference detail panel. Hint at connections between selected influences and related projects or design styles, but keep the main experience a practical browsable library rather than an abstract node graph. Refined dark interface, strong imagery, orderly grid, subtle blue/purple accents, polished portfolio UI. One polished UI concept image, no implementation code.",
+          "details": [
+            "This is intended as a browsable archive of the things that inform the work—not just a gallery of finished projects",
+            "Potential entries include games, films, artists, designers, studios, architecture, interfaces, technology, visual movements, music, and other references",
+            "Use compact, recognizable image tiles, useful categories and tags, search, and filters that update the visible collection",
+            "A later evolution could reveal relationships between references and projects or styles, but begin with a clear, browsable library",
+            "Consider restrained white/black reveal transitions on initial load and filter changes; keep motion fast, accessible, and reduced when requested by motion preferences"
+          ]
         },
         {
           "id": "masks-ethos-grid",
@@ -657,7 +726,7 @@
           "type": "concept",
           "priority": 4,
           "stage": "backlog",
-          "description": "Explore a collection of 20 masks arranged as a 5 × 4 desktop grid. Each mask represents a distinct design ethos, aesthetic sensibility, or creative mode—not merely a color palette. The collection reflects the different visual languages you move between across projects: for example, cyberpunk, minimal, retro, technical, expressive, editorial, or other modes that emerge from the work. Selecting a mask could reveal its defining principles, visual traits, and examples of projects where that mode appears. A later stage can determine whether masks are descriptive archetypes, selectable site-wide themes, project-level labels, or a combination; avoid assuming every mask must globally reskin the site.",
+          "description": "Explore a collection of 20 masks arranged as a 5 × 4 desktop grid.",
           "tags": [
             "design ethos",
             "identity",
@@ -676,7 +745,13 @@
             "rationale": "Your projects move between distinct design languages and aesthetic modes. Giving those recurring approaches a recognizable identity makes the creative range legible, while connecting each mask to principles and real project examples keeps the idea from becoming a superficial palette picker.",
             "desiredOutcome": "Twenty distinct, cohesive design identities, each with a name, concise ethos, visual characteristics, and relevant project examples. The collection should work as an exploratory index first; selectable theme behavior can be evaluated separately."
           },
-          "conceptPrompt": "Create a standalone visual concept mockup for a portfolio feature called “Masks”: a 5 × 4 grid of 20 distinct visual masks or identity tiles, each representing a different design ethos or aesthetic mode rather than only a color scheme. Show a few examples such as cyberpunk, minimal, retro, technical/interface-driven, editorial, expressive, and architectural, while making the full collection feel varied and cohesive. Use a refined dark portfolio interface, clear labels, strong visual differentiation, and a selected-mask detail area that briefly communicates its ethos and links it to example projects. The image should communicate an exploratory design-identity index, not a generic theme toggle. One polished UI concept image, no implementation code."
+          "conceptPrompt": "Create a standalone visual concept mockup for a portfolio feature called “Masks”: a 5 × 4 grid of 20 distinct visual masks or identity tiles, each representing a different design ethos or aesthetic mode rather than only a color scheme. Show a few examples such as cyberpunk, minimal, retro, technical/interface-driven, editorial, expressive, and architectural, while making the full collection feel varied and cohesive. Use a refined dark portfolio interface, clear labels, strong visual differentiation, and a selected-mask detail area that briefly communicates its ethos and links it to example projects. The image should communicate an exploratory design-identity index, not a generic theme toggle. One polished UI concept image, no implementation code.",
+          "details": [
+            "Each mask represents a distinct design ethos, aesthetic sensibility, or creative mode—not merely a color palette",
+            "The collection reflects the different visual languages you move between across projects: for example, cyberpunk, minimal, retro, technical, expressive, editorial, or other modes that emerge from the work",
+            "Selecting a mask could reveal its defining principles, visual traits, and examples of projects where that mode appears",
+            "A later stage can determine whether masks are descriptive archetypes, selectable site-wide themes, project-level labels, or a combination; avoid assuming every mask must globally reskin the site"
+          ]
         }
       ]
     },
@@ -693,7 +768,7 @@
           "type": "feature",
           "priority": 3,
           "stage": "planned",
-          "description": "Develop a Discord bot or agent that echoes relevant repository and agent activity into a private Discord space. Use it for maintainer notifications and agent-to-agent visibility: commits, pushes, issue changes, deployment status, meaningful updates, alerts, and failures. Define event selection, channel routing, message format, permissions, deduplication, and safeguards against noisy notifications. This is an internal notification channel, not the public release-announcement channel.",
+          "description": "Develop a Discord bot or agent that echoes relevant repository and agent activity into a private Discord space.",
           "tags": [
             "ops",
             "discord",
@@ -712,7 +787,12 @@
             "summary": "A private operational notification layer that makes repository and agent activity visible without requiring constant manual monitoring.",
             "rationale": "Agents and maintainers need a shared, low-friction way to see meaningful changes and operational events.",
             "desiredOutcome": "A permissioned Discord integration that reliably reports selected repository/agent events with useful context and minimal noise."
-          }
+          },
+          "details": [
+            "Use it for maintainer notifications and agent-to-agent visibility: commits, pushes, issue changes, deployment status, meaningful updates, alerts, and failures",
+            "Define event selection, channel routing, message format, permissions, deduplication, and safeguards against noisy notifications",
+            "This is an internal notification channel, not the public release-announcement channel"
+          ]
         },
         {
           "id": "exo-x-publishing",
@@ -720,7 +800,7 @@
           "type": "feature",
           "priority": 3,
           "stage": "planned",
-          "description": "Develop the EXO integration for outward-facing X / Twitter publishing. Treat this as a public communications workflow for major releases and noteworthy updates, distinct from Discord's private operational notifications. Define what qualifies for publication, how release content is prepared and approved, what repository/release metadata can be reused, and how publishing results or failures are reported. Keep credentials and API access server-side and require an explicit approval step before public posting unless a narrower automation policy is later agreed.",
+          "description": "Develop the EXO integration for outward-facing X / Twitter publishing.",
           "tags": [
             "ops",
             "EXO",
@@ -740,7 +820,12 @@
             "summary": "A controlled path for turning approved repository milestones into public release announcements.",
             "rationale": "Public announcements should be deliberate and accurate, not a mirror of every private commit or agent action.",
             "desiredOutcome": "An EXO publishing workflow that prepares, approves, publishes, and records major updates to X / Twitter."
-          }
+          },
+          "details": [
+            "Treat this as a public communications workflow for major releases and noteworthy updates, distinct from Discord's private operational notifications",
+            "Define what qualifies for publication, how release content is prepared and approved, what repository/release metadata can be reused, and how publishing results or failures are reported",
+            "Keep credentials and API access server-side and require an explicit approval step before public posting unless a narrower automation policy is later agreed"
+          ]
         },
         {
           "id": "shared-form-backend",
@@ -748,7 +833,7 @@
           "type": "feature",
           "priority": 3,
           "stage": "planned",
-          "description": "Build the reusable backend foundation for page-level Contact and Issue forms on shared hosting. Keep their endpoints and review paths distinct while sharing appropriate validation and protection: capture the originating page, validate and normalize input server-side, enforce request-size limits, rate-limit and apply bot protection, store submissions in a private review queue, and provide clear notification and failure handling. Public submissions must not write directly into the approved issues register. Keep secrets and any future OAuth credentials server-side; provider verification is optional future scope, not a first-release requirement.",
+          "description": "Build the reusable backend foundation for page-level Contact and Issue forms on shared hosting.",
           "tags": [
             "ops",
             "forms",
@@ -771,7 +856,12 @@
             "summary": "A shared backend foundation for receiving page-specific submissions safely across the site.",
             "rationale": "Contact and issue intake need consistent security and operational handling without collapsing into one generic endpoint or bypassing human triage.",
             "desiredOutcome": "Distinct, reliable form endpoints backed by reusable server-side validation, private storage, spam controls, originating-page capture, and maintainer notification."
-          }
+          },
+          "details": [
+            "Keep their endpoints and review paths distinct while sharing appropriate validation and protection: capture the originating page, validate and normalize input server-side, enforce request-size limits, rate-limit and apply bot protection, store submissions in a private review queue, and provide clear notification and failure handling",
+            "Public submissions must not write directly into the approved issues register",
+            "Keep secrets and any future OAuth credentials server-side; provider verification is optional future scope, not a first-release requirement"
+          ]
         },
         {
           "id": "github-pages-domain-source",
@@ -779,7 +869,7 @@
           "type": "enhancement",
           "priority": 1,
           "stage": "planned",
-          "description": "Move the public joeldombek.com website from Bluehost's FTP-published web root to GitHub Pages, using the joeldom/joeldom.github.io user-site repository as the top-level domain entry point and joeldom/redesign as the maintained development/site system. The intended public result is a clean joeldombek.com profile URL served directly by GitHub Pages; the current /redesign/ site remains a project path unless the site architecture is deliberately changed. Keep Bluehost as the domain registrar/DNS provider and retain its shared hosting for PHP services where needed, but remove the routine manual FTP publishing step and the requirement to mirror homepage changes into index_portable.html. Treat the existing joeldom/joeldom.github.io repository as the target user-site repository, not an empty destination: it already has a legacy root index.html, uses the master branch, has GitHub Pages enabled, and currently has no root CNAME file. Before cutover, audit that existing page and its dependencies, current Bluehost DNS and hosting assignments, email-related DNS records, asset paths, redirects, and the existing PHP form POCs. Configure and verify the GitHub Pages custom domain and HTTPS first, then update apex/www DNS while preserving unrelated MX/TXT and service records. If the Contact and Issue PHP endpoints remain on Bluehost, give them a dedicated Bluehost-hosted subdomain (for example api.joeldombek.com) with its own DNS record and update the frontend endpoint URLs and CORS allowlist; do not assume the apex domain can simultaneously serve GitHub Pages and the Bluehost PHP document root. Stage the change with a recoverable DNS snapshot and rollback plan, verify root/www redirects, HTTPS, canonical/social metadata, all critical routes and assets, form submissions, and the existing /redesign/ and /resume/ project URLs. Retire the portable FTP copy only after the GitHub-hosted root is verified in production.",
+          "description": "Move the public joeldombek.com website from Bluehost's FTP-published web root to GitHub Pages, using the joeldom/joeldom.github.io user-site repository as the top-level domain entry point and joeldom/redesign as the maintained development/site system.",
           "tags": [
             "github-pages",
             "custom-domain",
@@ -824,7 +914,17 @@
             "summary": "Make GitHub the source of truth for the public static site and remove the duplicate FTP publishing workflow while preserving Bluehost services that still have a job.",
             "rationale": "The current workflow requires changes to the main index to be copied into an absolute-path portable file and manually uploaded to Bluehost. That creates two public homepage artifacts and a recurring synchronization risk. GitHub Pages can serve the apex domain directly while Bluehost remains responsible for DNS and separately routed shared-hosting services.",
             "desiredOutcome": "joeldombek.com and its www variant resolve to the verified GitHub Pages user site over HTTPS; normal site updates are committed and published through GitHub, with no routine portable-file FTP upload. Bluehost PHP form services, if retained, remain reachable through a dedicated subdomain and existing email/DNS services are not disrupted."
-          }
+          },
+          "details": [
+            "The intended public result is a clean joeldombek.com profile URL served directly by GitHub Pages; the current /redesign/ site remains a project path unless the site architecture is deliberately changed",
+            "Keep Bluehost as the domain registrar/DNS provider and retain its shared hosting for PHP services where needed, but remove the routine manual FTP publishing step and the requirement to mirror homepage changes into index_portable.html",
+            "Treat the existing joeldom/joeldom.github.io repository as the target user-site repository, not an empty destination: it already has a legacy root index.html, uses the master branch, has GitHub Pages enabled, and currently has no root CNAME file",
+            "Before cutover, audit that existing page and its dependencies, current Bluehost DNS and hosting assignments, email-related DNS records, asset paths, redirects, and the existing PHP form POCs",
+            "Configure and verify the GitHub Pages custom domain and HTTPS first, then update apex/www DNS while preserving unrelated MX/TXT and service records",
+            "If the Contact and Issue PHP endpoints remain on Bluehost, give them a dedicated Bluehost-hosted subdomain (for example api.joeldombek.com) with its own DNS record and update the frontend endpoint URLs and CORS allowlist; do not assume the apex domain can simultaneously serve GitHub Pages and the Bluehost PHP document root",
+            "Stage the change with a recoverable DNS snapshot and rollback plan, verify root/www redirects, HTTPS, canonical/social metadata, all critical routes and assets, form submissions, and the existing /redesign/ and /resume/ project URLs",
+            "Retire the portable FTP copy only after the GitHub-hosted root is verified in production"
+          ]
         }
       ]
     }
