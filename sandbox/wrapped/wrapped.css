@@ -666,8 +666,11 @@
         position: absolute;
         height: 2px;
         width: 50px;
-        background-color: #fff;
+        background-color: #343434;
         top: 52px;
+    }
+    #wrapped .timeline__item:hover:after {
+        background-color: #fff;
     }
 }
 
