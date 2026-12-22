@@ -319,6 +319,22 @@ sandbox/wrapped/
 
 The page is a static HTML/CSS/JS experiment, reusing the Issues page's visual system and filtering / detail patterns while adapting the timeline structure from Writing. Keep the data separate from presentation so another year can be added without duplicating the page.
 
+## Presentation and responsive reconciliation
+
+The Wrapped page is based on the Issues page, but the shared visual language has drifted between the two implementations. Treat this as part of the broader page-style reconciliation tracked in [Issues & Work — issue #56](https://github.com/joeldom/redesign/issues/56).
+
+The reconciliation pass should:
+
+- Compare Wrapped, Issues, and the main Index against the shared Style Guide and existing site CSS.
+- Normalize typography, especially font sizing and hierarchy across page titles, section headings, card titles, body copy, metadata, labels, and controls. Use the established type scale rather than introducing another set of page-specific sizes.
+- Reconcile related spacing, colors, borders, radii, buttons, pills, filters, and card treatments. Reuse existing variables and patterns where practical; retain intentional differences in each page's layout and purpose.
+- Review the Wrapped timeline cards and other entry items at mobile widths. Fix overflow, cramped or inconsistent spacing, awkward text wrapping, media sizing, and controls that become difficult to use on narrow screens.
+- Check expanded details and embedded media as well as the collapsed card state; responsive behavior must hold in both.
+- Test representative narrow, medium, and desktop widths after the changes.
+
+This is a focused consistency and responsive-quality pass, not a request to flatten the three pages into identical layouts or rebuild the Wrapped experience.
+
+
 ## Open questions for the next pass
 
 1. Does “GT6” mean **GTA VI**, or did you mean another title?
