@@ -35,9 +35,10 @@
         const links = linkMarkup(item.links);
         const tags = (item.tags || []).map(tag => '<span class="work-tag">' + escapeHTML(tag) + '</span>').join("");
         const searchable = [item.title,item.description,item.type,item.stage,...(item.tags || [])].join(" ").toLowerCase();
-        const hasDetail = Boolean(item.context || item.preview);
+        const hasDetail = Boolean(item.details?.length || item.context || item.conceptPrompt || item.preview);
         const detailButton = hasDetail ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">View Issue</button>' : "";
         const detailPanel = hasDetail ? '<div class="work-item-detail" id="detail-' + escapeHTML(item.id) + '" hidden>' +
+            (item.details?.length ? '<h5>Work items</h5><ul class="work-item-detail-list">' + item.details.map(detail => '<li>' + escapeHTML(detail) + '</li>').join("") + '</ul>' : '') +
             (item.context ? '<h5>Context</h5><p>' + escapeHTML(item.context.summary) + '</p><h5>Why it matters</h5><p>' + escapeHTML(item.context.rationale) + '</p><h5>Desired outcome</h5><p>' + escapeHTML(item.context.desiredOutcome) + '</p>' : '') +
             (item.conceptPrompt ? '<h5>Concept image prompt</h5><p>Use this prompt to generate a standalone visual exploration for this issue. It is a reference brief, not an implementation specification.</p><pre class="concept-prompt"><code>' + escapeHTML(item.conceptPrompt) + '</code></pre>' : '') +
             (item.preview ? '<h5>Live experience preview</h5><p>The preview is supporting context. The issue record remains the source of its purpose, decisions, and history.</p><iframe class="issue-preview-frame" src="' + escapeHTML(item.preview.url) + '" title="' + escapeHTML(item.preview.title || item.title) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : '') +
