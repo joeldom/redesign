@@ -191,7 +191,7 @@
     max-width: 850px;
     margin: 1rem 0 1.5rem;
     color: #9daac0;
-    font-size: 1rem;
+    font-size: 1.25rem;
 }
 
 .timeline-toolbar {
@@ -243,7 +243,7 @@
     color: var(--cool-blue, #E0E9FE);
     cursor: pointer;
     font: inherit;
-    font-size: .78rem;
+    font-size: 1.1rem;
 }
 
 .category-chip[aria-pressed="true"] {
