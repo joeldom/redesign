@@ -26,7 +26,7 @@
 
 #wrapped .wrapped-hero,
 #wrapped .wrapped-section {
-    width: min(1120px, calc(100% - 48px));
+    /* width: min(1120px, calc(100% - 48px)); */
     margin-inline: auto;
 }
 
@@ -59,7 +59,8 @@
 
 #wrapped .wrapped-hero h1 {
     margin: 0 0 1.3rem;
-    color: #e0e9fe;
+    /* color: #e0e9fe; */
+    color: #B0F4A6;
     font-size: clamp(4rem, 12vw, 9rem);
     font-weight: 200;
     letter-spacing: -.075em;
