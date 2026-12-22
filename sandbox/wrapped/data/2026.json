@@ -486,17 +486,23 @@
       "category": "People",
       "type": "event",
       "title": "Chuck Norris",
-      "summary": "A popular-culture and film remembrance marker.",
-      "detail": "A notable death to include in the year-end remembrance collection.",
+      "summary": "The martial artist and action star known for The Way of the Dragon, Missing in Action, and Walker, Texas Ranger dies at 86.",
+      "detail": "Norris's family announced his sudden passing the following day, asking for privacy about the circumstances. His tough-guy screen persona also became enduring internet folklore through the Chuck Norris Facts meme.",
       "tags": [
         "in memoriam",
         "film",
-        "pop culture"
+        "martial arts",
+        "Walker, Texas Ranger",
+        "Chuck Norris Facts"
       ],
       "links": [
         {
-          "label": "CBS notable deaths",
-          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+          "label": "Associated Press obituary",
+          "url": "https://apnews.com/article/b92804d43c6eee0d9e3fb31583d7f877"
+        },
+        {
+          "label": "Reuters obituary",
+          "url": "https://www.reuters.com/world/action-star-chuck-norris-passed-away-family-statement-instagram-2026-03-20/"
         }
       ],
       "status": "researched",
@@ -1316,6 +1322,36 @@
       "origin": "curated"
     },
     {
+      "id": "oct-patrick-stewart",
+      "date": "2026-10-28",
+      "dateLabel": "October 28, 2026",
+      "month": 10,
+      "category": "People",
+      "type": "event",
+      "origin": "curated",
+      "title": "Patrick Stewart",
+      "summary": "The acclaimed stage and screen actor known as Captain Jean-Luc Picard in Star Trek and Professor Charles Xavier in X-Men dies at 86.",
+      "detail": "Stewart's career bridged decades of classical theatre, the Royal Shakespeare Company, science-fiction television, and major film franchises. His family announced that he died at home in Los Angeles.",
+      "tags": [
+        "in memoriam",
+        "acting",
+        "Star Trek",
+        "X-Men",
+        "theatre"
+      ],
+      "links": [
+        {
+          "label": "Associated Press obituary",
+          "url": "https://apnews.com/article/8b38054ff74d4187a32158d78e345ad7"
+        },
+        {
+          "label": "CBS News · notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "oct-binance-heist",
       "date": "2026-10-29",
       "dateLabel": "October 29–30, 2026",
@@ -1546,6 +1582,36 @@
       "origin": "generated"
     },
     {
+      "id": "dec-michael-caine",
+      "date": "2026-12-01",
+      "dateLabel": "December 1, 2026",
+      "month": 12,
+      "category": "People",
+      "type": "event",
+      "origin": "curated",
+      "title": "Michael Caine",
+      "summary": "The two-time Academy Award-winning British actor, known for Alfie, The Italian Job, Hannah and Her Sisters, and his role as Alfred in The Dark Knight trilogy, dies at 93.",
+      "detail": "Caine's career spanned nearly seven decades and more than 100 films. His family announced that he died peacefully at home, surrounded by his family.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "acting",
+        "Academy Awards",
+        "The Dark Knight"
+      ],
+      "links": [
+        {
+          "label": "Reuters obituary",
+          "url": "https://www.reuters.com/world/uk/british-film-actor-michael-caine-dies-93-independent-reports-2026-12-01/"
+        },
+        {
+          "label": "CBS News obituary",
+          "url": "https://www.cbsnews.com/news/michael-caine-dies-age-93-oscar-actor/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "dec-game-awards",
       "date": "2026-12-10",
       "dateLabel": "December 10, 2026",
@@ -1664,13 +1730,13 @@
     {
       "id": "dec-deaths",
       "date": "2026-12-18",
-      "dateLabel": "Year-long remembrance · updated December 18",
+      "dateLabel": "Year-long remembrance · updated December 22",
       "month": 12,
       "category": "People",
       "type": "event",
       "title": "Remembering the people lost in 2026",
       "summary": "A year-end remembrance spanning music, film, television, sports, public life, science, and technology.",
-      "detail": "Names highlighted across the year include Bob Weir, Catherine O’Hara, Robert Duvall, Jesse Jackson, Chuck Norris, Ted Turner, Dolly Parton, Michael Caine, Warren Buffett, and Lee Majors. This should grow as a curated memorial index rather than a wall of names.",
+      "detail": "Names highlighted across the year include Bob Weir, Catherine O’Hara, Robert Duvall, Jesse Jackson, Chuck Norris, Patrick Stewart, Ted Turner, Dolly Parton, Michael Caine, Warren Buffett, and Lee Majors. This should grow as a curated memorial index rather than a wall of names.",
       "tags": [
         "in memoriam",
         "year in review"
@@ -1679,6 +1745,10 @@
         {
           "label": "Reuters notable deaths",
           "url": "https://www.reuters.com/obituary/notable-deaths-2026-2026-12-18/"
+        },
+        {
+          "label": "CBS News · notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
         },
         {
           "label": "AP year in review",
