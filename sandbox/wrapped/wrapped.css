@@ -381,7 +381,7 @@
 .grid-post__date {
     margin: 0 0 .55rem;
     color: #91a0c7;
-    font-size: .75rem;
+    font-size: .92rem;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -397,7 +397,7 @@
 .grid-post__content {
     margin-top: .55rem;
     color: #aeb9cc;
-    font-size: .93rem;
+    font-size: 1.2rem;
     line-height: 1.55;
 }
 
@@ -467,7 +467,7 @@
     color: var(--cool-blue, #E0E9FE);
     cursor: pointer;
     font: inherit;
-    font-size: .85rem;
+    font-size: 1.1rem;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -489,7 +489,7 @@
     flex-wrap: wrap;
     gap: .7rem 1rem;
     margin-top: .65rem;
-    font-size: .82rem;
+    font-size: 1.1rem;
 }
 
 .wrapped-links a {
