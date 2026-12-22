@@ -99,6 +99,36 @@
       "origin": "generated"
     },
     {
+      "id": "jan-frieren-season-2",
+      "date": "2026-01-16",
+      "dateLabel": "January 16, 2026",
+      "month": 1,
+      "category": "Film & TV",
+      "type": "release",
+      "origin": "curated",
+      "title": "Frieren: Beyond Journey's End returns for Season 2",
+      "summary": "Frieren, Fern, and Stark return as their journey north toward Ende continues. Season 2 premieres on Crunchyroll, bringing back MADHOUSE's adaptation of the beloved fantasy series.",
+      "detail": "The Japanese broadcast and Crunchyroll's international simulcast began January 16, 2026. The English dub began February 6, following a short delay due to winter storms.",
+      "tags": [
+        "Frieren",
+        "anime",
+        "Madhouse",
+        "Crunchyroll",
+        "Season 2"
+      ],
+      "links": [
+        {
+          "label": "Crunchyroll · exact premiere date and time",
+          "url": "https://www.crunchyroll.com/hi/news/announcements/2026/1/14/frieren-beyond-journeys-end-season-2-release-date-time"
+        },
+        {
+          "label": "Crunchyroll · Season 2 watch guide",
+          "url": "https://www.crunchyroll.com/news/guides/2026/1/16/frieren-season-2-watch-guide"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "jan-storm",
       "date": "2026-01-24",
       "dateLabel": "January 24–26, 2026",
