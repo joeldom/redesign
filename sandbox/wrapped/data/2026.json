@@ -1413,7 +1413,7 @@
       "origin": "curated",
       "title": "Resident Evil characters at a Chinese dance show",
       "summary": "An AI-generated Resident Evil dance-show clip brings together characters from across the series, including Devil May Cry characters, Tofu, Lady Dimitrescu, Ada, and Leon.",
-      "detail": "A saved clip from PANDA_NAYMA. This entry is marked NSFW and stays hidden unless the NSFW filter is explicitly selected.",
+      "detail": "A saved clip from PANDA_NAYMA. The NSFW tag identifies the content; it does not change timeline visibility.",
       "tags": [
         "NSFW",
         "Resident Evil",
