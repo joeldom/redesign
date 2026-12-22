@@ -375,13 +375,13 @@
     border: 1px solid rgba(130, 153, 255, .65) !important;
     /* border-color: rgba(130, 153, 255, .65); */
     background: rgba(224, 233, 254, .075);
-    transform: translateY(-2px);
+    /* transform: translateY(-2px); */
 }
 
 .grid-post__date {
     margin: 0 0 .55rem;
     color: #91a0c7;
-    font-size: .92rem;
+    font-size: 1.1em;
     letter-spacing: .06em;
     text-transform: uppercase;
 }
@@ -422,7 +422,7 @@
     border: 1px solid rgba(130, 153, 255, .22);
     border-radius: 3px;
     color: var(--cool-blue, #E0E9FE);
-    font-size: .68rem;
+    font-size: .92rem;
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -430,7 +430,7 @@
 .wrapped-kind {
     margin-left: .45rem;
     color: var(--safety-green, #BBFF32);
-    font-size: .68rem;
+    font-size: .92rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -443,7 +443,7 @@
     border: 1px solid rgba(224, 233, 254, .2);
     border-radius: 3px;
     color: #8996b0;
-    font-size: .62rem;
+    font-size: .92rem;
     font-weight: 600;
     letter-spacing: .06em;
     text-transform: uppercase;
