@@ -1566,6 +1566,36 @@
       ]
     },
     {
+      "id": "nov-jensen-huang-leaves-nvidia",
+      "date": "2026-11-12",
+      "dateLabel": "November 12, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Jensen Huang leaves NVIDIA",
+      "summary": "After more than three decades at the company he co-founded, Jensen Huang resigns as NVIDIA's CEO and leaves its board. The AI industry briefly has to imagine a world without its leather-jacketed overlord.",
+      "detail": "NVIDIA announced that Huang's resignation was effective immediately. CFO Colette Kress was appointed interim CEO while the board began searching for a permanent successor. This was a departure from the company's leadership—not a quiet retirement from the GPU business. The plot twist would arrive less than two weeks later.",
+      "tags": [
+        "Jensen Huang",
+        "NVIDIA",
+        "CEO resignation",
+        "AI",
+        "tech news"
+      ],
+      "links": [
+        {
+          "label": "NVIDIA · resignation announcement (November 12, 2026)",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition/"
+        },
+        {
+          "label": "CBS News · timeline of the resignation and return",
+          "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "nov-microsoft-365-outage",
       "date": "2026-11-12",
       "dateLabel": "November 12–13, 2026",
@@ -1645,6 +1675,36 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "nov-jensen-huang-returns-nvidia",
+      "date": "2026-11-23",
+      "dateLabel": "November 23, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Jensen Huang returns to NVIDIA",
+      "summary": "Eleven days after leaving, Jensen Huang is reinstated as NVIDIA's CEO. The leather jacket is apparently still in the building.",
+      "detail": "NVIDIA's board unanimously reinstated Huang as president, CEO, and a board member, effective immediately. The reversal came after the board had initially said it did not intend to reinstate him. Colette Kress returned to her ongoing CFO role after serving as interim CEO. Huang called it a return; the timeline calls it an unusually short sabbatical.",
+      "tags": [
+        "Jensen Huang",
+        "NVIDIA",
+        "CEO reinstatement",
+        "AI",
+        "comeback"
+      ],
+      "links": [
+        {
+          "label": "NVIDIA · reinstatement announcement (November 23, 2026)",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/"
+        },
+        {
+          "label": "CBS News · timeline of the resignation and return",
+          "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "nov-storm",
