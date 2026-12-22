@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Wrapped — V1 / Year in Numbers</title>
+  <meta name="description" content="An analytical companion to 2026 Wrapped, charting timeline activity by month, category, and event type.">
+  <meta name="theme-color" content="#0a0c0e">
+  <link rel="canonical" href="https://joeldom.github.io/redesign/sandbox/wrapped/v1/">
+  <link rel="icon" href="https://joeldom.github.io/asset/favicon/64x64.png" sizes="64x64">
+  <link rel="stylesheet" href="../../wrapped.css">
+  <link rel="stylesheet" href="v1.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="v1.js" defer></script>
+</head>
+<body id="wrapped" class="dark-mode wrapped-v1">
+  <div class="v1-shell">
+    <header class="v1-header">
+      <a class="v1-back" href="../">← Back to 2026 Wrapped</a>
+      <p class="eyebrow">2026 / Wrapped / V1</p>
+      <h1>The year, <em>in numbers.</em></h1>
+      <p class="v1-lede">A small data view of the timeline: when the year got busy, which subjects appeared most, and how the archive is distributed.</p>
+      <div class="v1-meta"><span id="v1-total">Loading timeline…</span><span>Source: Wrapped timeline</span></div>
+    </header>
+
+    <main>
+      <section class="v1-intro">
+        <div><p class="eyebrow">01 / Monthly volume</p><h2>When did the timeline get busy?</h2></div>
+        <p>Both charts use the same monthly event count. The line emphasizes the rhythm across the year; the bars make month-to-month volume easier to compare.</p>
+      </section>
+      <section class="v1-chart-grid">
+        <article class="v1-chart-card v1-chart-card--wide">
+          <div class="v1-card-heading"><div><span class="v1-index">01A</span><h3>Events over time</h3></div><span class="v1-unit">Entries / month</span></div>
+          <div class="v1-chart-wrap"><canvas id="monthly-line" role="img" aria-label="Line chart showing Wrapped timeline entries per month"></canvas></div>
+        </article>
+        <article class="v1-chart-card v1-chart-card--wide">
+          <div class="v1-card-heading"><div><span class="v1-index">01B</span><h3>Monthly volume</h3></div><span class="v1-unit">Entries / month</span></div>
+          <div class="v1-chart-wrap"><canvas id="monthly-bar" role="img" aria-label="Bar chart showing Wrapped timeline entries per month"></canvas></div>
+        </article>
+      </section>
+
+      <section class="v1-intro v1-intro--second">
+        <div><p class="eyebrow">02 / What made the archive?</p><h2>What did the year contain?</h2></div>
+        <p>The category breakdown gives a quick read on the subjects represented in the current timeline. It reflects the archive as it exists now, not a measure of importance.</p>
+      </section>
+      <section class="v1-chart-grid v1-chart-grid--bottom">
+        <article class="v1-chart-card">
+          <div class="v1-card-heading"><div><span class="v1-index">02A</span><h3>Entries by category</h3></div><span class="v1-unit">Share of timeline</span></div>
+          <div class="v1-chart-wrap v1-chart-wrap--donut"><canvas id="category-doughnut" role="img" aria-label="Doughnut chart showing timeline entries by category"></canvas></div>
+          <div id="category-legend" class="v1-legend" aria-label="Category counts"></div>
+        </article>
+        <article class="v1-chart-card v1-notes-card">
+          <p class="eyebrow">03 / Reading the data</p>
+          <h3>A living archive, not a leaderboard.</h3>
+          <p>Counts change as entries are added, merged, or refined. A busy month may reflect a cluster of public events or a particularly active research pass; it does not automatically mean that month mattered more.</p>
+          <div class="v1-callout"><strong id="busiest-month">—</strong><span>Most active month</span></div>
+          <div class="v1-callout"><strong id="top-category">—</strong><span>Largest category</span></div>
+          <a href="../">Return to the full timeline ↗</a>
+        </article>
+      </section>
+
+      <section class="v1-data-section">
+        <div class="v1-intro"><div><p class="eyebrow">04 / Source table</p><h2>Entries per month</h2></div><p>Exact counts used in the line and bar charts.</p></div>
+        <div class="v1-table-scroll"><table><thead><tr><th scope="col">Month</th><th scope="col">Entries</th></tr></thead><tbody id="monthly-table"><tr><td colspan="2">Loading…</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td id="monthly-total">—</td></tr></tfoot></table></div>
+      </section>
+    </main>
+    <footer class="v1-footer"><span>JOEL<strong>DOMBEK</strong> / 2026 WRAPPED</span><a href="../">Main Wrapped page ↑</a></footer>
+  </div>
+</body>
+</html>
