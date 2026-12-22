@@ -820,3 +820,8 @@
     border: 0;
     background: transparent;
 }
+
+#wrapped .wrapped-tag--nsfw {
+    border-color: rgba(255, 111, 63, .55);
+    color: #ff9a7b;
+}
