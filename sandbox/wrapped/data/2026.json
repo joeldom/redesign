@@ -1404,6 +1404,44 @@
       "origin": "generated"
     },
     {
+      "id": "nov-resident-evil-dance-clip",
+      "date": "2026-11-05",
+      "dateLabel": "November 5, 2026",
+      "month": 11,
+      "category": "Internet",
+      "type": "artifact",
+      "origin": "curated",
+      "title": "Resident Evil characters at a Chinese dance show",
+      "summary": "An AI-generated Resident Evil dance-show clip brings together characters from across the series, including Devil May Cry characters, Tofu, Lady Dimitrescu, Ada, and Leon.",
+      "detail": "A saved clip from PANDA_NAYMA. This entry is marked NSFW and stays hidden unless the NSFW filter is explicitly selected.",
+      "tags": [
+        "NSFW",
+        "Resident Evil",
+        "AI",
+        "meme",
+        "Devil May Cry"
+      ],
+      "media": {
+        "items": [
+          {
+            "type": "tweet",
+            "provider": "x",
+            "src": "https://x.com/PANDA_NAYMA/status/2118396937284337820",
+            "title": "Resident Evil AI dance-show clip",
+            "caption": "Original X post by @PANDA_NAYMA.",
+            "sourceUrl": "https://x.com/PANDA_NAYMA/status/2118396937284337820"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Original post on X",
+          "url": "https://x.com/PANDA_NAYMA/status/2118396937284337820"
+        }
+      ],
+      "status": "curated"
+    },
+    {
       "id": "nov-microsoft-365-outage",
       "date": "2026-11-12",
       "dateLabel": "November 12–13, 2026",
