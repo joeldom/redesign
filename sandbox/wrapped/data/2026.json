@@ -1582,6 +1582,40 @@
       "origin": "generated"
     },
     {
+      "id": "nov-final-fantasy-xv-10",
+      "date": "2026-11-29",
+      "dateLabel": "November 29, 2026 · 10th anniversary",
+      "month": 11,
+      "category": "Games",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Final Fantasy XV turns 10",
+      "summary": "Final Fantasy XV reaches its 10th anniversary, a decade after its worldwide launch on PlayStation 4 and Xbox One.",
+      "detail": "Square Enix's official launch announcement confirms the worldwide release date as November 29, 2016. The original September 30 date was postponed; November 29 is the correct date for the 10th anniversary.",
+      "tags": [
+        "Final Fantasy XV",
+        "FFXV",
+        "Square Enix",
+        "10th anniversary",
+        "JRPG"
+      ],
+      "links": [
+        {
+          "label": "Square Enix · worldwide launch announcement (November 29, 2016)",
+          "url": "https://press.na.square-enix.com/FINAL-FANTASY-XV-NOW-AVAILABLE-WORLDWIDE"
+        },
+        {
+          "label": "Square Enix · official release-date change announcement",
+          "url": "https://www.hd.square-enix.com/eng/ir/pdf/e3e7cca9f086a5b816bc8c35e457a4fa.pdf"
+        },
+        {
+          "label": "Official FFXV 10th anniversary video",
+          "url": "https://www.youtube.com/watch?v=AHammdm9x1U"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "dec-michael-caine",
       "date": "2026-12-01",
       "dateLabel": "December 1, 2026",
