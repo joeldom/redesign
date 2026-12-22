@@ -571,6 +571,21 @@
               "label": "Style Guide",
               "url": "https://joeldom.github.io/style-guide/"
             }
+          ],
+          "details": [
+            "Review /index, /issues, and /wrapped side by side against the Style Guide and shared CSS; identify existing styles/components to reuse before changing page-specific code.",
+            "Normalize typography across all three pages: page titles, section headings, card titles, body copy, metadata, labels, inputs, selects, and buttons. Reuse the established type scale.",
+            "Reconcile spacing, colors, borders, radii, cards, pills, buttons, filters, and interaction states while preserving intentional page-specific layouts.",
+            "Add a deliberate mobile breakpoint to the search/filter area on all three pages.",
+            "At the mobile breakpoint, move the search input to its own row and make it full width.",
+            "Place the Type select and Stage select below the search input, sharing the lower filter area with the results count/numbers. Keep all three elements balanced and usable, with no horizontal overflow or cramped select widths.",
+            "Retain the existing desktop filter arrangement where it works; treat the mobile change as a responsive reflow rather than a new filter design.",
+            "Review Wrapped timeline cards and entry items on narrow screens: fix overflow, text wrapping, spacing, media sizing, controls, and expanded details.",
+            "Adjust timeline layering so the vertical connector/spine runs behind the timeline items and cards, never over or through their surfaces. Verify stacking at desktop and mobile widths.",
+            "Show the year at the month-divider level only. Do not repeat the year in the month label or on individual timeline entries.",
+            "Format each individual timeline item's date as month and day only (for example, Jan 12).",
+            "Test all three pages at representative narrow, medium, and desktop widths, including collapsed and expanded Wrapped timeline states.",
+            "Record intentional exceptions and prioritize the highest-impact inconsistencies for a later implementation pass."
           ]
         }
       ]
