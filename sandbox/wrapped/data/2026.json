@@ -684,6 +684,41 @@
       "status": "researched"
     },
     {
+      "id": "jun-world-cup-internet-takeover",
+      "date": "2026-06-08",
+      "dateLabel": "June 8 – July 19, 2026",
+      "month": 6,
+      "category": "Internet",
+      "type": "event",
+      "title": "The World Cup takes over the internet",
+      "summary": "The 48-team World Cup turns into a global internet event, with fan reactions, travel stories, food discoveries, and the unexpected international ranch-dressing craze.",
+      "detail": "The tournament ran June 11 through July 19 across Canada, Mexico, and the United States. One of the strangest side stories began circulating just before kickoff: European visitors discovering American ranch dressing, a viral post on June 8, and the TSA joining in with jokes and reminders about carrying full-size bottles through airport security. Brands quickly joined the conversation with TSA-friendly ranch packets and promotions. This entry captures the wider online takeover as well as its wonderfully specific ranch subplot.",
+      "tags": [
+        "FIFA World Cup",
+        "World Cup 2026",
+        "ranch dressing",
+        "TSA",
+        "memes",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "FIFA · official tournament dates and schedule",
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/fifa-world-cup-26-match-schedule-revealed"
+        },
+        {
+          "label": "BBC · the World Cup ranch-dressing craze",
+          "url": "https://bbc.com.im/travel/article/20260630-the-truth-about-the-world-cup-ranch-dressing-craze"
+        },
+        {
+          "label": "Kraft Heinz · TSA-compliant ranch activation",
+          "url": "https://news.kraftheinzcompany.com/stories-details/2026/How-Kraft-Heinz-Turned-Soccers-Biggest-Tournament-into-a-Global-Moment--2026-fMdq6RW4ft/default.aspx"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
       "id": "jun-world-cup",
       "date": "2026-06-11",
       "dateLabel": "June 11 – July 19, 2026",
@@ -1007,6 +1042,37 @@
       "origin": "curated"
     },
     {
+      "id": "sep-why-would-i-deceive-you-meme",
+      "date": "2026-09-06",
+      "dateLabel": "September 6, 2026",
+      "month": 9,
+      "category": "Internet",
+      "type": "meme",
+      "title": "“Why would I deceive you?” becomes the year's reaction meme",
+      "summary": "Elizabeth Holmes' unnervingly sincere question to Nathan Fielder in the teaser for You Can See Everything becomes an instantly reusable reaction format.",
+      "detail": "The teaser for Nathan Fielder's documentary You Can See Everything was released by A24 on September 6. Holmes' unblinking delivery of “Why would I deceive you?” spread rapidly and became a reaction meme about obvious lies, suspicious reassurances, and people insisting they are being honest. The format circulated across X, Instagram, and other social platforms over the following days.",
+      "tags": [
+        "Nathan Fielder",
+        "Elizabeth Holmes",
+        "You Can See Everything",
+        "A24",
+        "meme",
+        "reaction image"
+      ],
+      "links": [
+        {
+          "label": "Know Your Meme · meme origin and spread",
+          "url": "https://knowyourmeme.com/memes/elizabeth-holmes-and-nathan-fielder-why-would-i-deceive-you"
+        },
+        {
+          "label": "A24 · You Can See Everything",
+          "url": "https://a24films.com/films/you-can-see-everything"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
       "id": "sep-amodei-pace-frontier",
       "date": "2026-09-12",
       "dateLabel": "September 12, 2026",
@@ -1208,6 +1274,46 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "oct-php2shell-ai-assisted-exploitation",
+      "date": "2026-10-21",
+      "dateLabel": "October 21–29, 2026",
+      "month": 10,
+      "category": "World",
+      "type": "event",
+      "title": "PHP2Shell vulnerabilities exploited in AI-assisted attacks",
+      "summary": "Two critical PHP vulnerabilities nicknamed PHP2Shell are rapidly weaponized, with researchers reporting automated exploitation and an AI-agent-assisted campaign against exposed servers.",
+      "detail": "PHP disclosed fixes for CVE-2026-109618 and CVE-2026-109619 on October 21. The bugs could enable unauthenticated remote code execution under affected configurations. Security researchers observed PHP2Shell-branded scanning and exploit activity around disclosure; subsequent reporting described an operator using an AI-agent job orchestrator to run exploitation and credential-harvesting workflows. Separately, Dream researchers documented a campaign that chained PHP2Shell with a kernel privilege-escalation flaw to compromise PAN-OS firewall management servers. The AI involvement is based on observed tooling and campaign evidence; researchers cautioned that they could not prove every exploit component was AI-written.",
+      "tags": [
+        "PHP2Shell",
+        "PHP",
+        "cybersecurity",
+        "AI agents",
+        "exploitation",
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ],
+      "links": [
+        {
+          "label": "Fastly · PHP2Shell vulnerability and early exploitation timeline",
+          "url": "https://quic.fastly.com/blog/how-fastly-detected-and-built-a-coordinated-response-to-php2shell"
+        },
+        {
+          "label": "SOCRadar · AI-agent-assisted PHP2Shell campaign",
+          "url": "https://socradar.io/research/php2shell-ai-agents-credential-harvesting/"
+        },
+        {
+          "label": "Dream Research · PHP2Shell chained exploit against PAN-OS",
+          "url": "https://dreamgroup.com/blog/chained-php2shell-exploit-roots-25-servers"
+        },
+        {
+          "label": "The Record · exploitation reports",
+          "url": "https://therecord.media/php2shell-successful-exploitation-reports-emerge"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
     },
     {
       "id": "oct-binance-heist",
