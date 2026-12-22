@@ -381,8 +381,8 @@
       "category": "Games",
       "type": "event",
       "title": "Resident Evil Requiem (RE9) launches",
-      "summary": "The ninth mainline Resident Evil game launches worldwide, returning players to Raccoon City with Grace Ashcroft and Leon S. Kennedy.",
-      "detail": "A major game-release marker. This is the title commonly referred to as RE9; Capcom's official title is Resident Evil Requiem.",
+      "summary": "The ninth mainline Resident Evil entry launches worldwide, bringing players back to Raccoon City through two contrasting protagonists: FBI analyst Grace Ashcroft and returning series veteran Leon S. Kennedy. Grace’s investigation into a string of mysterious deaths draws her to the hotel where her mother was murdered; Leon is dispatched after a police officer goes missing, and their stories converge around the legacy of the Raccoon City Incident.",
+      "detail": "Resident Evil Requiem blends survival horror and action through two playable leads and lets players switch between first-person and third-person perspectives. Grace’s sections emphasize vulnerability, investigation, and resource-conscious horror, while Leon’s bring a more action-forward style. The story is set 30 years after the Raccoon City Incident. Sales context: no official unit-sales figure had been announced on release day (February 27). Capcom announced more than 5 million units sold on March 4, 2026—within the first week—and more than 6 million on March 16, confirming it as the fastest title in the series to reach that milestone.",
       "tags": [
         "Capcom",
         "Resident Evil",
@@ -391,16 +391,36 @@
       ],
       "links": [
         {
-          "label": "Capcom launch details",
+          "label": "Grace Ashcroft image — @LuxBoutiqueAI on X",
+          "url": "https://x.com/LuxBoutiqueAI/status/2065467963738886627/photo/1"
+        },
+        {
+          "label": "Capcom · 5 million units sold (March 4, 2026)",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260304.pdf"
+        },
+        {
+          "label": "Capcom · 6 million units sold (March 16, 2026)",
           "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
         },
         {
           "label": "Official PlayStation listing",
-          "url": "https://www.playstation.com/en-us/games/resident-evil-requiem/"
+          "url": "https://store.playstation.com/en-us/product/UP0102-PPSA30803_00-REREQUIEM0000000"
         }
       ],
       "status": "researched",
-      "origin": "generated"
+      "origin": "generated",
+      "media": {
+        "items": [
+          {
+            "type": "tweet",
+            "provider": "x",
+            "src": "https://x.com/LuxBoutiqueAI/status/2065467963738886627",
+            "title": "Grace Ashcroft — image from @LuxBoutiqueAI",
+            "caption": "Grace Ashcroft image shared by @LuxBoutiqueAI. Embedded from the original X post; the post contains the requested photo.",
+            "sourceUrl": "https://x.com/LuxBoutiqueAI/status/2065467963738886627/photo/1"
+          }
+        ]
+      }
     },
     {
       "id": "feb-iran-war",
