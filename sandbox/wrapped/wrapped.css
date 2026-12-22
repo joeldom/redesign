@@ -477,7 +477,7 @@
     padding-top: .8rem;
     border-top: 1px solid rgba(224, 233, 254, .12);
     color: #aeb9cc;
-    font-size: .9rem;
+    font-size: 1.2rem;
 }
 
 .wrapped-detail[hidden] {
@@ -490,6 +490,10 @@
     gap: .7rem 1rem;
     margin-top: .65rem;
     font-size: 1.1rem;
+}
+
+#wrapped .timeline__item--left .wrapped-links {
+    justify-content: end;
 }
 
 .wrapped-links a {
