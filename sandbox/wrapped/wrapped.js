@@ -8,7 +8,6 @@
     const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     let data = null;
     let activeChip = "";
-    let activeNsfw = false;
 
     function renderOverview() {
         $("#event-total").textContent = data.timeline.length;
@@ -30,7 +29,6 @@
             escapeHTML(category.label) + '</option>').join("");
         select.insertAdjacentHTML("beforeend", options);
         $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
-            '<button class="category-chip" type="button" data-nsfw="true" aria-pressed="false">NSFW</button>' +
             data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
             '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("");
     }
@@ -117,7 +115,7 @@
 
     function timelineCard(item, side) {
         const detailId = "wrapped-detail-" + escapeHTML(item.id);
-        const tags = (item.tags || []).map(tag => '<span class="wrapped-tag' + (String(tag).toUpperCase() === "NSFW" ? " wrapped-tag--nsfw" : "") + '">' + escapeHTML(tag) + '</span>').join("");
+        const tags = (item.tags || []).map(tag => '<span class="wrapped-tag">' + escapeHTML(tag) + '</span>').join("");
         const media = mediaMarkup(item.media);
         const detailContent = (item.detail ? '<p>' + escapeHTML(item.detail) + '</p>' : '') +
             media + linksMarkup(item.links);
@@ -145,7 +143,6 @@
             String(a.date || "9999").localeCompare(String(b.date || "9999"))
         );
         const visible = orderedTimeline.filter(item =>
-            ((item.tags || []).some(tag => String(tag).toUpperCase() === "NSFW") === activeNsfw) &&
             (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
             (!month || String(item.month) === month)
@@ -200,21 +197,8 @@
             (panel.querySelector(".wrapped-media-grid") ? "Hide details & media" : "Less context");
     });
     $("#category-chips").addEventListener("click", event => {
-        const nsfwButton = event.target.closest("[data-nsfw]");
-        if (nsfwButton) {
-            activeNsfw = !activeNsfw;
-            activeChip = "";
-            $("#timeline-category").value = "";
-            $("#category-chips").querySelectorAll("[data-category]").forEach(chip => chip.setAttribute("aria-pressed", String(!activeNsfw && chip.dataset.category === "")));
-            nsfwButton.setAttribute("aria-pressed", String(activeNsfw));
-            renderTimeline();
-            return;
-        }
         const button = event.target.closest("[data-category]");
         if (!button) return;
-        activeNsfw = false;
-        const nsfwToggle = $("#category-chips [data-nsfw]");
-        if (nsfwToggle) nsfwToggle.setAttribute("aria-pressed", "false");
         activeChip = button.dataset.category;
         $("#timeline-category").value = activeChip;
         $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
@@ -223,9 +207,6 @@
         renderTimeline();
     });
     $("#timeline-category").addEventListener("change", () => {
-        activeNsfw = false;
-        const nsfwToggle = $("#category-chips [data-nsfw]");
-        if (nsfwToggle) nsfwToggle.setAttribute("aria-pressed", "false");
         activeChip = $("#timeline-category").value;
         $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
             chip.setAttribute("aria-pressed", String(chip.dataset.category === activeChip))
