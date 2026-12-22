@@ -797,6 +797,41 @@
       "origin": "generated"
     },
     {
+      "id": "jul-micrographics-design-trend",
+      "date": "2026-07-02",
+      "dateLabel": "July 2026 · design trend peak",
+      "month": 7,
+      "category": "Creative & Work",
+      "type": "trend",
+      "origin": "curated",
+      "title": "Micrographics moves into the design foreground",
+      "summary": "Tiny technical details become a defining visual language: microtype, grids, symbols, diagrams, measurements, timestamps, and dense information used as intentional graphic texture.",
+      "detail": "The trend was already emerging earlier in the year, with January design-trend coverage identifying the aesthetics of technical information and April social coverage describing the micrographic look. By July, dedicated trend and branding write-ups were treating it as a recognizable movement. July is used as the timeline marker for its peak visibility, not as its origin date.",
+      "tags": [
+        "micrographics",
+        "graphic design",
+        "branding",
+        "typography",
+        "visual trends",
+        "technical overlays"
+      ],
+      "links": [
+        {
+          "label": "It's Nice That · Forward-thinking graphic trends 2026",
+          "url": "https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126"
+        },
+        {
+          "label": "Malbar Design · The Tiny Text Trend Taking Over Big Brands (July 2)",
+          "url": "https://malbardesign.com/micrographics-design/"
+        },
+        {
+          "label": "Attlas Design · Micrographics in Branding (July 4)",
+          "url": "https://www.attlasdesign.com/articles/micrographics-branding"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "jul-america250",
       "date": "2026-07-04",
       "dateLabel": "July 4, 2026",
@@ -1077,6 +1112,40 @@
       ],
       "status": "researched",
       "origin": "curated"
+    },
+    {
+      "id": "sep-911-25th-anniversary",
+      "date": "2026-09-11",
+      "dateLabel": "September 11, 2026 · 25th anniversary",
+      "month": 9,
+      "category": "World",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "25 years since September 11, 2001",
+      "summary": "The 25th anniversary of the September 11 attacks is marked by national and community remembrance, ceremonies, and reflection on the attacks' enduring impact.",
+      "detail": "A major historical milestone for the year, with commemorations centered at the National September 11 Memorial in New York, the Pentagon, and the Flight 93 National Memorial in Pennsylvania. The 9/11 Memorial & Museum's anniversary program included the reading of victims' names and moments of silence. This belongs as a prominent entry in the year chronology.",
+      "tags": [
+        "September 11",
+        "25th anniversary",
+        "remembrance",
+        "United States",
+        "history"
+      ],
+      "links": [
+        {
+          "label": "National September 11 Memorial & Museum · 25th anniversary commemoration",
+          "url": "https://www.911memorial.org/connect/commemoration/25th-anniversary-commemoration"
+        },
+        {
+          "label": "National September 11 Memorial & Museum · anniversary press release",
+          "url": "https://www.911memorial.org/news-release-911-memorial-museum-mark-25th-anniversary-september-11-2001-terrorist-attacks"
+        },
+        {
+          "label": "Smithsonian · September 11: 25 Years Later",
+          "url": "https://www.americanhistory.si.edu/press/releases/commemorate-25th-anniversary-sept-11"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "sep-amodei-pace-frontier",
