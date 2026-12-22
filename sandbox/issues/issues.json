@@ -2,7 +2,7 @@
     "meta": {
         "schemaVersion": "1.0.0",
         "title": "Issues & Work",
-        "label": "Working register · Dec 2026 · second-pass additions",
+        "label": "Working register · Dec 2026 · Wrapped added",
         "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion. Concepts & future states are retained ideas, not release commitments."
     },
     "workstreams": [
@@ -236,6 +236,48 @@
                             "url": "https://www.joeldombek.com/about/"
                         }
                     ]
+                },
+                {
+                    "id": "wrapped-year-in-review",
+                    "title": "2026 Wrapped — Year in Review",
+                    "type": "feature",
+                    "priority": 3,
+                    "stage": "active",
+                    "description": "Develop the Wrapped experience as a curated, media-rich year-in-review and personal time capsule. Continue expanding the timeline with verified events and memorable internet / culture moments, while keeping curated entries distinct from generated suggestions. Treat the timeline as the spine of the experience, with editorial interruptions and thematic recap sections around it. Keep the page private in intent and avoid adding sensitive personal material to the public GitHub Pages repository.",
+                    "tags": [
+                        "wrapped",
+                        "2026",
+                        "timeline",
+                        "editorial",
+                        "media",
+                        "year in review"
+                    ],
+                    "links": [
+                        {
+                            "label": "Wrapped experience",
+                            "url": "https://joeldom.github.io/redesign/sandbox/wrapped/"
+                        },
+                        {
+                            "label": "Wrapped data",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/wrapped/data/2026.json",
+                            "external": true
+                        },
+                        {
+                            "label": "Timeline style guide",
+                            "url": "https://joeldom.github.io/style-guide/"
+                        }
+                    ],
+                    "context": {
+                        "summary": "A year-in-review experience built around a curated timeline of events, releases, memes, media, and personal-interest highlights. The timeline is supported by richer recap sections for listening, viewing, games, and other moments.",
+                        "rationale": "The project should feel like a time capsule rather than an annual business report: memorable content and cultural texture come first, with metrics used selectively. A clear ending should make the timeline feel intentionally complete.",
+                        "desiredOutcome": "A cohesive, tested Wrapped experience with a fuller timeline, reliable embedded media, distinct recap sections, and a visual closing tile that marks the end of the year."
+                    },
+                    "conceptPrompt": "Continue the 2026 Wrapped project as a curated, media-rich year-in-review. Preserve the existing timeline structure and curated/generated distinction. Add verified entries; create a clear final WRAPPED ending tile using the style-guide timeline divider classes; validate tweet, video, and emote/GIF embeds; and add recap sections for most-listened playlist, new playlists, top YouTube channel, games purchased, and achievements earned. Keep the visual language consistent with the existing timeline and style guide.",
+                    "preview": {
+                        "url": "https://joeldom.github.io/redesign/sandbox/wrapped/",
+                        "title": "2026 Wrapped — Live experience",
+                        "mode": "iframe"
+                    }
                 }
             ]
         },
