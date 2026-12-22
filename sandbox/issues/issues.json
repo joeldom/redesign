@@ -543,6 +543,35 @@
                         "rationale": "Keeping the example embedded in the issue makes it easy to inspect alongside the intended theme work without leaving the Issues & Work register.",
                         "desiredOutcome": "A reusable KUMO-CHI theme treatment that remains consistent with the shared theme system."
                     }
+                },
+                {
+                    "id": "page-style-reconciliation",
+                    "title": "Reconcile styling across Index, Issues & Wrapped",
+                    "type": "enhancement",
+                    "priority": 2,
+                    "stage": "planned",
+                    "description": "Bring the Index, Issues, and Wrapped pages into alignment with the shared Style Guide and established site CSS. Reconcile font sizing and hierarchy, spacing, color, borders, radii, cards, controls, and related styling without forcing unrelated layouts to become identical. Include a responsive pass on Wrapped entry items and timeline cards at mobile widths, checking text wrapping, overflow, media sizing, spacing, and expanded details.",
+                    "tags": [
+                        "style-guide",
+                        "typography",
+                        "responsive",
+                        "wrapped",
+                        "mobile"
+                    ],
+                    "links": [
+                        {
+                            "label": "Design drift issue #56",
+                            "url": "https://github.com/joeldom/redesign/issues/56"
+                        },
+                        {
+                            "label": "Wrapped README",
+                            "url": "https://github.com/joeldom/redesign/blob/gh-pages/sandbox/wrapped/README.md"
+                        },
+                        {
+                            "label": "Style Guide",
+                            "url": "https://joeldom.github.io/style-guide/"
+                        }
+                    ]
                 }
             ]
         },
