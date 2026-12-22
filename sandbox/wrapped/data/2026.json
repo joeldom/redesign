@@ -904,6 +904,74 @@
       "origin": "generated"
     },
     {
+      "id": "sep-liquid-bitcoin-heist",
+      "date": "2026-09-06",
+      "dateLabel": "September 6–7, 2026",
+      "month": 9,
+      "category": "World",
+      "type": "event",
+      "title": "The Liquid Network loses roughly 4,000 bitcoin",
+      "summary": "An exploit in the Bitcoin sidechain's validation software enabled an attacker to withdraw approximately 4,000 BTC, worth about $320 million at the time.",
+      "detail": "This was a Liquid Network / Elements software vulnerability, not a compromise of Bitcoin's base protocol. The attacker later returned about 3,400 BTC; roughly 602 BTC remained outstanding in Blockstream's September 23 assessment.",
+      "tags": [
+        "Bitcoin",
+        "Liquid Network",
+        "Blockstream",
+        "cybersecurity",
+        "crypto heist"
+      ],
+      "links": [
+        {
+          "label": "Reuters · September 7 report",
+          "url": "https://www.reuters.com/technology/bitcoin-based-liquid-network-says-320-million-withdrawn-hack-2026-09-07/"
+        },
+        {
+          "label": "Blockstream · incident assessment",
+          "url": "https://blog.blockstream.com/liquid-network-security-incident-assessment"
+        },
+        {
+          "label": "TRM Labs · incident analysis",
+          "url": "https://www.trmlabs.com/resources/blog/2026s-biggest-hack-to-date-attackers-drained-usd-319-million-in-bitcoin-from-liquid-network-then-returned-85-of-funds"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "sep-amodei-pace-frontier",
+      "date": "2026-09-12",
+      "dateLabel": "September 12, 2026",
+      "month": 9,
+      "category": "World",
+      "type": "event",
+      "title": "Dario Amodei publishes “We Must Pace the Frontier”",
+      "summary": "Anthropic's CEO argues that AI companies should slow the pace of frontier-model capability development so safety work, independent evaluation, and safeguards can keep up.",
+      "detail": "Amodei's essay calls for pacing rather than halting AI research. He points to recursive self-improvement and risks from increasingly capable AI agents. The proposal became a prominent flashpoint in the debate over AI acceleration and safety.",
+      "tags": [
+        "Anthropic",
+        "Dario Amodei",
+        "AI",
+        "AI safety",
+        "frontier models"
+      ],
+      "links": [
+        {
+          "label": "Dario Amodei · We Must Pace the Frontier",
+          "url": "https://t.co/KZPgrjkpkY"
+        },
+        {
+          "label": "Reuters · September 12 coverage",
+          "url": "https://www.reuters.com/business/anthropic-ceo-urges-ai-companies-slow-model-development-2026-09-12/"
+        },
+        {
+          "label": "AP · September 12 coverage",
+          "url": "https://www.washingtonpost.com/business/2026/09/12/anthropic-ai-dario-amodei/5cc3cc44-aec8-11f1-b498-8697f35a6743_story/"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
       "id": "sep-cornell-seven-case",
       "date": "2026-09-16",
       "dateLabel": "September 16, 2026 · Investigation reopened September 28",
@@ -1019,6 +1087,36 @@
       "origin": "generated"
     },
     {
+      "id": "oct-tesla-flying-roadster",
+      "date": "2026-10-15",
+      "dateLabel": "October 15, 2026",
+      "month": 10,
+      "category": "World",
+      "type": "event",
+      "title": "Tesla teases a “flying” Roadster",
+      "summary": "Tesla's Roadster reveal video features dramatic midair stunts and cold-gas thrusters, reviving Elon Musk's long-running promise of a car with flight capabilities.",
+      "detail": "The footage and thruster claims drew attention, but it should not be treated as proof of a production-ready flying car or certified aircraft. Whether the demonstration constituted actual flight was disputed; keep the quotation marks around “flying.”",
+      "tags": [
+        "Tesla",
+        "Roadster",
+        "Elon Musk",
+        "technology",
+        "viral video"
+      ],
+      "links": [
+        {
+          "label": "Tesla · Roadster reveal video",
+          "url": "https://www.youtube.com/watch?v=cvKIR-c1SsU"
+        },
+        {
+          "label": "Snopes · footage fact-check",
+          "url": "https://autos.yahoo.com/ev-and-future-tech/articles/fact-check-real-videos-show-202800684.html"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
       "id": "oct-france",
       "date": "2026-10-17",
       "dateLabel": "October 17, 2026",
@@ -1041,6 +1139,40 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "oct-binance-heist",
+      "date": "2026-10-29",
+      "dateLabel": "October 29–30, 2026",
+      "month": 10,
+      "category": "World",
+      "type": "event",
+      "title": "Binance hit by a record-setting crypto theft",
+      "summary": "An estimated $6.3 billion in digital assets was drained from wallets associated with Binance in what was reported as the largest cryptocurrency theft on record.",
+      "detail": "The amount was an estimate based on exchange statements and blockchain analysis, not a final audited loss figure. Investigators attributed the incident to North Korea-linked actors; subsequent reporting described efforts to freeze and trace the funds.",
+      "tags": [
+        "Binance",
+        "cryptocurrency",
+        "cybersecurity",
+        "North Korea",
+        "crypto heist"
+      ],
+      "links": [
+        {
+          "label": "Reuters · October 30 explainer",
+          "url": "https://www.investing.com/news/stock-market-news/explainergone-in-20-minutes-how-the-biggest-heist-in-crypto-history-unfolded-4986851"
+        },
+        {
+          "label": "Chainalysis · tracing the theft",
+          "url": "https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/"
+        },
+        {
+          "label": "Reuters · year-end crypto theft analysis",
+          "url": "https://www.reuters.com/legal/government/crypto-thefts-double-10-billion-2026-after-record-binance-heist-researchers-say-2026-12-17/"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
     },
     {
       "id": "oct-podcat",
@@ -1095,6 +1227,63 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "nov-microsoft-365-outage",
+      "date": "2026-11-12",
+      "dateLabel": "November 12–13, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "title": "A global Microsoft 365 outage disrupts work and communications",
+      "summary": "A widespread outage affected Outlook, Exchange Online, Teams, Copilot, and other Microsoft 365 services for more than 24 hours.",
+      "detail": "Microsoft attributed the disruption to a latent software defect in networking gateway servers, compounded by load and reduced capacity. This was a separate incident from the FAA ground stop the following day.",
+      "tags": [
+        "Microsoft",
+        "Microsoft 365",
+        "Outlook",
+        "Teams",
+        "Copilot",
+        "cloud outage"
+      ],
+      "links": [
+        {
+          "label": "Reuters · outage and recovery",
+          "url": "https://www.reuters.com/technology/microsoft-365-outlook-down-thousands-us-users-downdetector-shows-2026-11-12/"
+        },
+        {
+          "label": "Microsoft post-incident report summary",
+          "url": "https://www.365fanatic.com/m365-outage-12-november-2026-final-report/"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
+    },
+    {
+      "id": "nov-faa-ground-stop",
+      "date": "2026-11-13",
+      "dateLabel": "November 13, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "title": "FAA issues a nationwide ground stop after a telecommunications failure",
+      "summary": "A technical problem in the FAA's telecommunications infrastructure prompted a nationwide ground stop, disrupting air travel across the United States.",
+      "detail": "The FAA said legacy equipment became unstable when its FTI network was flooded with an unusually high volume of connection attempts. This was not caused by the Microsoft 365 outage, which began the previous day and had a separate software-related root cause. Air traffic resumed after the FAA stabilized its system.",
+      "tags": [
+        "FAA",
+        "aviation",
+        "air travel",
+        "infrastructure",
+        "outage"
+      ],
+      "links": [
+        {
+          "label": "FAA · Nationwide Ground Stop: Questions and Answers",
+          "url": "https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers"
+        }
+      ],
+      "status": "researched",
+      "origin": "curated"
     },
     {
       "id": "nov-gta6",
