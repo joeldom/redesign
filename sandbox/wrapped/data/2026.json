@@ -381,8 +381,8 @@
       "category": "Games",
       "type": "event",
       "title": "Resident Evil Requiem (RE9) launches",
-      "summary": "The ninth mainline Resident Evil game launches worldwide, returning players to Raccoon City with Grace Ashcroft and Leon S. Kennedy.",
-      "detail": "A major game-release marker. This is the title commonly referred to as RE9; Capcom's official title is Resident Evil Requiem.",
+      "summary": "The ninth mainline Resident Evil entry launches worldwide, bringing players back to Raccoon City through two contrasting protagonists: FBI analyst Grace Ashcroft and returning series veteran Leon S. Kennedy. Grace’s investigation into a string of mysterious deaths draws her to the hotel where her mother was murdered; Leon is dispatched after a police officer goes missing, and their stories converge around the legacy of the Raccoon City Incident.",
+      "detail": "Resident Evil Requiem blends survival horror and action through two playable leads and lets players switch between first-person and third-person perspectives. Grace’s sections emphasize vulnerability, investigation, and resource-conscious horror, while Leon’s bring a more action-forward style. The story is set 30 years after the Raccoon City Incident. Sales context: no official unit-sales figure had been announced on release day (February 27). Capcom announced more than 5 million units sold on March 4, 2026—within the first week—and more than 6 million on March 16, confirming it as the fastest title in the series to reach that milestone.",
       "tags": [
         "Capcom",
         "Resident Evil",
@@ -391,16 +391,36 @@
       ],
       "links": [
         {
-          "label": "Capcom launch details",
+          "label": "Grace Ashcroft image — @LuxBoutiqueAI on X",
+          "url": "https://x.com/LuxBoutiqueAI/status/2065467963738886627/photo/1"
+        },
+        {
+          "label": "Capcom · 5 million units sold (March 4, 2026)",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260304.pdf"
+        },
+        {
+          "label": "Capcom · 6 million units sold (March 16, 2026)",
           "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
         },
         {
           "label": "Official PlayStation listing",
-          "url": "https://www.playstation.com/en-us/games/resident-evil-requiem/"
+          "url": "https://store.playstation.com/en-us/product/UP0102-PPSA30803_00-REREQUIEM0000000"
         }
       ],
       "status": "researched",
-      "origin": "generated"
+      "origin": "generated",
+      "media": {
+        "items": [
+          {
+            "type": "tweet",
+            "provider": "x",
+            "src": "https://x.com/LuxBoutiqueAI/status/2065467963738886627",
+            "title": "Grace Ashcroft — image from @LuxBoutiqueAI",
+            "caption": "Grace Ashcroft image shared by @LuxBoutiqueAI. Embedded from the original X post; the post contains the requested photo.",
+            "sourceUrl": "https://x.com/LuxBoutiqueAI/status/2065467963738886627/photo/1"
+          }
+        ]
+      }
     },
     {
       "id": "feb-iran-war",
@@ -486,17 +506,23 @@
       "category": "People",
       "type": "event",
       "title": "Chuck Norris",
-      "summary": "A popular-culture and film remembrance marker.",
-      "detail": "A notable death to include in the year-end remembrance collection.",
+      "summary": "The martial artist and action star known for The Way of the Dragon, Missing in Action, and Walker, Texas Ranger dies at 86.",
+      "detail": "Norris's family announced his sudden passing the following day, asking for privacy about the circumstances. His tough-guy screen persona also became enduring internet folklore through the Chuck Norris Facts meme.",
       "tags": [
         "in memoriam",
         "film",
-        "pop culture"
+        "martial arts",
+        "Walker, Texas Ranger",
+        "Chuck Norris Facts"
       ],
       "links": [
         {
-          "label": "CBS notable deaths",
-          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+          "label": "Associated Press obituary",
+          "url": "https://apnews.com/article/b92804d43c6eee0d9e3fb31583d7f877"
+        },
+        {
+          "label": "Reuters obituary",
+          "url": "https://www.reuters.com/world/action-star-chuck-norris-passed-away-family-statement-instagram-2026-03-20/"
         }
       ],
       "status": "researched",
@@ -791,6 +817,41 @@
       "origin": "generated"
     },
     {
+      "id": "jul-micrographics-design-trend",
+      "date": "2026-07-02",
+      "dateLabel": "July 2026 · design trend peak",
+      "month": 7,
+      "category": "Creative & Work",
+      "type": "trend",
+      "origin": "curated",
+      "title": "Micrographics moves into the design foreground",
+      "summary": "Tiny technical details become a defining visual language: microtype, grids, symbols, diagrams, measurements, timestamps, and dense information used as intentional graphic texture.",
+      "detail": "The trend was already emerging earlier in the year, with January design-trend coverage identifying the aesthetics of technical information and April social coverage describing the micrographic look. By July, dedicated trend and branding write-ups were treating it as a recognizable movement. July is used as the timeline marker for its peak visibility, not as its origin date.",
+      "tags": [
+        "micrographics",
+        "graphic design",
+        "branding",
+        "typography",
+        "visual trends",
+        "technical overlays"
+      ],
+      "links": [
+        {
+          "label": "It's Nice That · Forward-thinking graphic trends 2026",
+          "url": "https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126"
+        },
+        {
+          "label": "Malbar Design · The Tiny Text Trend Taking Over Big Brands (July 2)",
+          "url": "https://malbardesign.com/micrographics-design/"
+        },
+        {
+          "label": "Attlas Design · Micrographics in Branding (July 4)",
+          "url": "https://www.attlasdesign.com/articles/micrographics-branding"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "jul-america250",
       "date": "2026-07-04",
       "dateLabel": "July 4, 2026",
@@ -1073,6 +1134,40 @@
       "origin": "curated"
     },
     {
+      "id": "sep-911-25th-anniversary",
+      "date": "2026-09-11",
+      "dateLabel": "September 11, 2026 · 25th anniversary",
+      "month": 9,
+      "category": "World",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "25 years since September 11, 2001",
+      "summary": "The 25th anniversary of the September 11 attacks is marked by national and community remembrance, ceremonies, and reflection on the attacks' enduring impact.",
+      "detail": "A major historical milestone for the year, with commemorations centered at the National September 11 Memorial in New York, the Pentagon, and the Flight 93 National Memorial in Pennsylvania. The 9/11 Memorial & Museum's anniversary program included the reading of victims' names and moments of silence. This belongs as a prominent entry in the year chronology.",
+      "tags": [
+        "September 11",
+        "25th anniversary",
+        "remembrance",
+        "United States",
+        "history"
+      ],
+      "links": [
+        {
+          "label": "National September 11 Memorial & Museum · 25th anniversary commemoration",
+          "url": "https://www.911memorial.org/connect/commemoration/25th-anniversary-commemoration"
+        },
+        {
+          "label": "National September 11 Memorial & Museum · anniversary press release",
+          "url": "https://www.911memorial.org/news-release-911-memorial-museum-mark-25th-anniversary-september-11-2001-terrorist-attacks"
+        },
+        {
+          "label": "Smithsonian · September 11: 25 Years Later",
+          "url": "https://www.americanhistory.si.edu/press/releases/commemorate-25th-anniversary-sept-11"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "sep-amodei-pace-frontier",
       "date": "2026-09-12",
       "dateLabel": "September 12, 2026",
@@ -1316,6 +1411,36 @@
       "origin": "curated"
     },
     {
+      "id": "oct-patrick-stewart",
+      "date": "2026-10-28",
+      "dateLabel": "October 28, 2026",
+      "month": 10,
+      "category": "People",
+      "type": "event",
+      "origin": "curated",
+      "title": "Patrick Stewart",
+      "summary": "The acclaimed stage and screen actor known as Captain Jean-Luc Picard in Star Trek and Professor Charles Xavier in X-Men dies at 86.",
+      "detail": "Stewart's career bridged decades of classical theatre, the Royal Shakespeare Company, science-fiction television, and major film franchises. His family announced that he died at home in Los Angeles.",
+      "tags": [
+        "in memoriam",
+        "acting",
+        "Star Trek",
+        "X-Men",
+        "theatre"
+      ],
+      "links": [
+        {
+          "label": "Associated Press obituary",
+          "url": "https://apnews.com/article/8b38054ff74d4187a32158d78e345ad7"
+        },
+        {
+          "label": "CBS News · notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "oct-binance-heist",
       "date": "2026-10-29",
       "dateLabel": "October 29–30, 2026",
@@ -1404,6 +1529,73 @@
       "origin": "generated"
     },
     {
+      "id": "nov-resident-evil-dance-clip",
+      "date": "2026-11-05",
+      "dateLabel": "November 5, 2026",
+      "month": 11,
+      "category": "Internet",
+      "type": "artifact",
+      "origin": "curated",
+      "title": "Resident Evil characters at a Chinese dance show",
+      "summary": "An AI-generated Resident Evil dance-show clip brings together characters from across the series, including Devil May Cry characters, Tofu, Lady Dimitrescu, Ada, and Leon.",
+      "detail": "A saved clip from PANDA_NAYMA. The NSFW tag identifies the content; it does not change timeline visibility.",
+      "tags": [
+        "NSFW",
+        "Resident Evil",
+        "AI",
+        "meme",
+        "Devil May Cry"
+      ],
+      "media": {
+        "items": [
+          {
+            "type": "tweet",
+            "provider": "x",
+            "src": "https://x.com/PANDA_NAYMA/status/2118396937284337820",
+            "title": "Resident Evil AI dance-show clip",
+            "caption": "Original X post by @PANDA_NAYMA.",
+            "sourceUrl": "https://x.com/PANDA_NAYMA/status/2118396937284337820"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Original post on X",
+          "url": "https://x.com/PANDA_NAYMA/status/2118396937284337820"
+        }
+      ]
+    },
+    {
+      "id": "nov-jensen-huang-leaves-nvidia",
+      "date": "2026-11-12",
+      "dateLabel": "November 12, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Jensen Huang leaves NVIDIA",
+      "summary": "After more than three decades at the company he co-founded, Jensen Huang resigns as NVIDIA's CEO and leaves its board. The AI industry briefly has to imagine a world without its leather-jacketed overlord.",
+      "detail": "NVIDIA announced that Huang's resignation was effective immediately. CFO Colette Kress was appointed interim CEO while the board began searching for a permanent successor. This was a departure from the company's leadership—not a quiet retirement from the GPU business. The plot twist would arrive less than two weeks later.",
+      "tags": [
+        "Jensen Huang",
+        "NVIDIA",
+        "CEO resignation",
+        "AI",
+        "tech news"
+      ],
+      "links": [
+        {
+          "label": "NVIDIA · resignation announcement (November 12, 2026)",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition/"
+        },
+        {
+          "label": "CBS News · timeline of the resignation and return",
+          "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "nov-microsoft-365-outage",
       "date": "2026-11-12",
       "dateLabel": "November 12–13, 2026",
@@ -1485,6 +1677,36 @@
       "origin": "generated"
     },
     {
+      "id": "nov-jensen-huang-returns-nvidia",
+      "date": "2026-11-23",
+      "dateLabel": "November 23, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Jensen Huang returns to NVIDIA",
+      "summary": "Eleven days after leaving, Jensen Huang is reinstated as NVIDIA's CEO. The leather jacket is apparently still in the building.",
+      "detail": "NVIDIA's board unanimously reinstated Huang as president, CEO, and a board member, effective immediately. The reversal came after the board had initially said it did not intend to reinstate him. Colette Kress returned to her ongoing CFO role after serving as interim CEO. Huang called it a return; the timeline calls it an unusually short sabbatical.",
+      "tags": [
+        "Jensen Huang",
+        "NVIDIA",
+        "CEO reinstatement",
+        "AI",
+        "comeback"
+      ],
+      "links": [
+        {
+          "label": "NVIDIA · reinstatement announcement (November 23, 2026)",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/"
+        },
+        {
+          "label": "CBS News · timeline of the resignation and return",
+          "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "nov-storm",
       "date": "2026-11-25",
       "dateLabel": "November 25–27, 2026",
@@ -1507,6 +1729,70 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "nov-final-fantasy-xv-10",
+      "date": "2026-11-29",
+      "dateLabel": "November 29, 2026 · 10th anniversary",
+      "month": 11,
+      "category": "Games",
+      "type": "anniversary",
+      "origin": "curated",
+      "title": "Final Fantasy XV turns 10",
+      "summary": "Final Fantasy XV reaches its 10th anniversary, a decade after its worldwide launch on PlayStation 4 and Xbox One.",
+      "detail": "Square Enix's official launch announcement confirms the worldwide release date as November 29, 2016. The original September 30 date was postponed; November 29 is the correct date for the 10th anniversary.",
+      "tags": [
+        "Final Fantasy XV",
+        "FFXV",
+        "Square Enix",
+        "10th anniversary",
+        "JRPG"
+      ],
+      "links": [
+        {
+          "label": "Square Enix · worldwide launch announcement (November 29, 2016)",
+          "url": "https://press.na.square-enix.com/FINAL-FANTASY-XV-NOW-AVAILABLE-WORLDWIDE"
+        },
+        {
+          "label": "Square Enix · official release-date change announcement",
+          "url": "https://www.hd.square-enix.com/eng/ir/pdf/e3e7cca9f086a5b816bc8c35e457a4fa.pdf"
+        },
+        {
+          "label": "Official FFXV 10th anniversary video",
+          "url": "https://www.youtube.com/watch?v=AHammdm9x1U"
+        }
+      ],
+      "status": "researched"
+    },
+    {
+      "id": "dec-michael-caine",
+      "date": "2026-12-01",
+      "dateLabel": "December 1, 2026",
+      "month": 12,
+      "category": "People",
+      "type": "event",
+      "origin": "curated",
+      "title": "Michael Caine",
+      "summary": "The two-time Academy Award-winning British actor, known for Alfie, The Italian Job, Hannah and Her Sisters, and his role as Alfred in The Dark Knight trilogy, dies at 93.",
+      "detail": "Caine's career spanned nearly seven decades and more than 100 films. His family announced that he died peacefully at home, surrounded by his family.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "acting",
+        "Academy Awards",
+        "The Dark Knight"
+      ],
+      "links": [
+        {
+          "label": "Reuters obituary",
+          "url": "https://www.reuters.com/world/uk/british-film-actor-michael-caine-dies-93-independent-reports-2026-12-01/"
+        },
+        {
+          "label": "CBS News obituary",
+          "url": "https://www.cbsnews.com/news/michael-caine-dies-age-93-oscar-actor/"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "dec-game-awards",
@@ -1627,13 +1913,13 @@
     {
       "id": "dec-deaths",
       "date": "2026-12-18",
-      "dateLabel": "Year-long remembrance · updated December 18",
+      "dateLabel": "Year-long remembrance · updated December 22",
       "month": 12,
       "category": "People",
       "type": "event",
       "title": "Remembering the people lost in 2026",
       "summary": "A year-end remembrance spanning music, film, television, sports, public life, science, and technology.",
-      "detail": "Names highlighted across the year include Bob Weir, Catherine O’Hara, Robert Duvall, Jesse Jackson, Chuck Norris, Ted Turner, Dolly Parton, Michael Caine, Warren Buffett, and Lee Majors. This should grow as a curated memorial index rather than a wall of names.",
+      "detail": "Names highlighted across the year include Bob Weir, Catherine O’Hara, Robert Duvall, Jesse Jackson, Chuck Norris, Patrick Stewart, Ted Turner, Dolly Parton, Michael Caine, Warren Buffett, and Lee Majors. This should grow as a curated memorial index rather than a wall of names.",
       "tags": [
         "in memoriam",
         "year in review"
@@ -1644,12 +1930,47 @@
           "url": "https://www.reuters.com/obituary/notable-deaths-2026-2026-12-18/"
         },
         {
+          "label": "CBS News · notable deaths",
+          "url": "https://www.cbsnews.com/pictures/notable-deaths-in-2026/"
+        },
+        {
           "label": "AP year in review",
           "url": "https://apnews.com/article/55f9ad88ad226ab3f8366a469ff209f5"
         }
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "dec-clint-eastwood",
+      "date": "2026-12-22",
+      "dateLabel": "December 22, 2026",
+      "month": 12,
+      "category": "People",
+      "type": "event",
+      "origin": "curated",
+      "title": "Clint Eastwood",
+      "summary": "The actor and filmmaker, whose career ran from Rawhide and the Dollars trilogy to Dirty Harry and Oscar-winning films including Unforgiven and Million Dollar Baby, dies at 96.",
+      "detail": "Eastwood became an enduring screen icon as both the Man with No Name and Inspector Harry Callahan, then built a major directing career. The line that became inseparable from Dirty Harry—“Do you feel lucky? Well, do ya, punk?”—is a fitting cultural shorthand for the moment. He died on December 22, 2026, according to a family spokesperson.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "Dirty Harry",
+        "Unforgiven",
+        "acting",
+        "directing"
+      ],
+      "links": [
+        {
+          "label": "Associated Press · obituary",
+          "url": "https://apnews.com/article/71c7109f48464406a64c1347ecdfbb63"
+        },
+        {
+          "label": "CBS News · obituary",
+          "url": "https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"
+        }
+      ],
+      "status": "researched"
     }
   ],
   "prompts": [

@@ -8,6 +8,53 @@
     const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     let data = null;
     let activeChip = "";
+    const ACTUAL_ALL = "__actual_all__";
+
+    const chartPalette = ["#8ea6ff","#ff8b68","#c49aff","#7fd1bd","#e8c76a","#e98ab4","#82b6e8","#a9bd8c","#d5a0ff","#e0a17c","#8bd0e5","#c4c9d4","#f0a4a4"];
+    function renderWrappedCharts() {
+        if (!window.Chart) return;
+        const timeline = Array.isArray(data.timeline) ? data.timeline : [];
+        const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const monthCounts = monthNames.map((_, index) => timeline.filter(item => Number(item.month) === index + 1).length);
+        const categoryCounts = new Map();
+        timeline.forEach(item => {
+            const category = item.category || "Uncategorized";
+            categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
+        });
+        const categories = [...categoryCounts.entries()].sort((a,b) => b[1] - a[1]);
+        const totalNode = $("#category-chart-total");
+        if (totalNode) totalNode.textContent = timeline.length.toLocaleString("en-US");
+        const legend = $("#wrapped-category-legend");
+        if (legend) legend.innerHTML = categories.map(([name,count], index) =>
+            '<div class="legend-item"><span><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' +
+            chartPalette[index % chartPalette.length] + ';margin-right:8px"></span>' + escapeHTML(name) +
+            '</span><strong>' + count.toLocaleString("en-US") + '</strong></div>'
+        ).join("");
+        const busiestIndex = monthCounts.indexOf(Math.max(...monthCounts));
+        const busiest = $("#busiest-month-main");
+        if (busiest) busiest.textContent = monthCounts[busiestIndex] ? monthNames[busiestIndex] + " · " + monthCounts[busiestIndex] : "—";
+        const donutCanvas = $("#wrapped-category-doughnut");
+        if (donutCanvas) new Chart(donutCanvas, {
+            type: "doughnut",
+            data: { labels: categories.map(entry => entry[0]), datasets: [{ data: categories.map(entry => entry[1]), backgroundColor: chartPalette, borderColor: "#11151a", borderWidth: 3, hoverOffset: 5 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: "68%", plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
+            } }
+        });
+        const barCanvas = $("#wrapped-monthly-bar");
+        if (barCanvas) new Chart(barCanvas, {
+            type: "bar",
+            data: { labels: monthNames, datasets: [{ data: monthCounts, backgroundColor: "rgba(142,166,255,.76)", hoverBackgroundColor: "#b5c3ff", borderRadius: 4, maxBarThickness: 38 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
+            }, scales: {
+                x: { grid: { display: false }, ticks: { color: "#8996b0", maxRotation: 0, autoSkip: false } },
+                y: { beginAtZero: true, grid: { color: "rgba(160,170,190,.12)" }, ticks: { color: "#8996b0", precision: 0 } }
+            } }
+        });
+    }
 
     function renderOverview() {
         $("#event-total").textContent = data.timeline.length;
@@ -29,6 +76,7 @@
             escapeHTML(category.label) + '</option>').join("");
         select.insertAdjacentHTML("beforeend", options);
         $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
+            '<button class="category-chip" type="button" data-category="' + ACTUAL_ALL + '" aria-pressed="false">Actual All</button>' +
             data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
             '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("");
     }
@@ -120,10 +168,12 @@
         const detailContent = (item.detail ? '<p>' + escapeHTML(item.detail) + '</p>' : '') +
             media + linksMarkup(item.links);
         const hasExpandableContent = Boolean(detailContent);
-        const detail = hasExpandableContent ? '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
-            detailId + '" data-detail="' + escapeHTML(item.id) + '">' +
-            (media ? 'Show details & media' : 'More context') + '</button><div class="wrapped-detail" id="' +
-            detailId + '" hidden>' + detailContent + '</div>' : '';
+        const detail = hasExpandableContent ? '<button class="wrapped-context-dot" type="button" aria-label="Open context for ' +
+            escapeHTML(item.title) + '" title="Open item context" aria-expanded="false" aria-controls="' +
+            detailId + '" data-detail="' + escapeHTML(item.id) + '"><span aria-hidden="true"></span></button>' +
+            '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
+            detailId + '" data-detail="' + escapeHTML(item.id) + '">More context</button>' +
+            '<div class="wrapped-detail" id="' + detailId + '" hidden>' + detailContent + '</div>' : '';
         side = side || "right";
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
             '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
@@ -137,12 +187,14 @@
 
     function renderTimeline() {
         const query = $("#timeline-search").value.trim().toLowerCase();
-        const category = activeChip || $("#timeline-category").value;
+        const actualAll = activeChip === ACTUAL_ALL;
+        const category = actualAll ? "" : (activeChip || $("#timeline-category").value);
         const month = $("#timeline-month").value;
         const orderedTimeline = [...data.timeline].sort((a, b) =>
             String(a.date || "9999").localeCompare(String(b.date || "9999"))
         );
         const visible = orderedTimeline.filter(item =>
+            (actualAll || !(item.tags || []).some(tag => String(tag).toLowerCase() === "nsfw")) &&
             (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
             (!month || String(item.month) === month)
@@ -162,7 +214,7 @@
             if (item.month !== currentMonth) {
                 currentMonth = item.month;
                 html += '<div class="timeline__divider timeline__divider--month"><div class="timeline__divider_content">' +
-                    monthNames[currentMonth - 1] + ' 2026</div></div>';
+                    monthNames[currentMonth - 1] + '</div></div>';
             }
             html += timelineCard(item, index % 2 === 0 ? "right" : "left");
         });
@@ -186,21 +238,37 @@
         ).join("");
     }
 
+    function toggleTimelineContext(article) {
+        if (!article) return;
+        const panel = article.querySelector(".wrapped-detail");
+        if (!panel) return;
+        const nextExpanded = panel.hidden;
+        panel.hidden = !nextExpanded;
+        article.querySelectorAll("[data-detail]").forEach(control => {
+            control.setAttribute("aria-expanded", String(nextExpanded));
+            if (control.classList.contains("wrapped-context-dot")) {
+                control.setAttribute("aria-label", (nextExpanded ? "Close context for " : "Open context for ") +
+                    article.querySelector(".grid-post__title").textContent);
+            } else {
+                control.textContent = nextExpanded ? "Less context" : "More context";
+            }
+        });
+    }
+
     $("#timeline-items").addEventListener("click", event => {
-        const button = event.target.closest("[data-detail]");
-        if (!button) return;
-        const panel = $("#" + button.getAttribute("aria-controls"));
-        const expanded = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", String(!expanded));
-        panel.hidden = expanded;
-        button.textContent = expanded ? (panel.querySelector(".wrapped-media-grid") ? "Show details & media" : "More context") :
-            (panel.querySelector(".wrapped-media-grid") ? "Hide details & media" : "Less context");
+        const card = event.target.closest(".grid-post");
+        if (!card) return;
+        // Let links and embedded media controls keep their native behavior.
+        if (event.target.closest("a, iframe, input, select, textarea, video, audio")) return;
+        const article = card.closest(".timeline__item");
+        if (!article || !article.querySelector(".wrapped-detail")) return;
+        toggleTimelineContext(article);
     });
     $("#category-chips").addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
         if (!button) return;
         activeChip = button.dataset.category;
-        $("#timeline-category").value = activeChip;
+        $("#timeline-category").value = activeChip === ACTUAL_ALL ? "" : activeChip;
         $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
             chip.setAttribute("aria-pressed", String(chip === button))
         );
@@ -221,6 +289,7 @@
         .then(payload => {
             data = payload;
             renderOverview();
+            renderWrappedCharts();
             renderCategoryControls();
             renderTimeline();
             renderCollections();
