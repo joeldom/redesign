@@ -171,6 +171,8 @@
         const detail = hasExpandableContent ? '<button class="wrapped-context-dot" type="button" aria-label="Open context for ' +
             escapeHTML(item.title) + '" title="Open item context" aria-expanded="false" aria-controls="' +
             detailId + '" data-detail="' + escapeHTML(item.id) + '"><span aria-hidden="true"></span></button>' +
+            '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
+            detailId + '" data-detail="' + escapeHTML(item.id) + '">More context</button>' +
             '<div class="wrapped-detail" id="' + detailId + '" hidden>' + detailContent + '</div>' : '';
         side = side || "right";
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
@@ -241,10 +243,17 @@
         if (!button) return;
         const panel = $("#" + button.getAttribute("aria-controls"));
         const expanded = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", String(!expanded));
-        panel.hidden = expanded;
-        button.textContent = expanded ? (panel.querySelector(".wrapped-media-grid") ? "Show details & media" : "More context") :
-            (panel.querySelector(".wrapped-media-grid") ? "Hide details & media" : "Less context");
+        const nextExpanded = !expanded;
+        panel.hidden = !nextExpanded;
+        $("#timeline-items").querySelectorAll('[data-detail="' + button.dataset.detail + '"]').forEach(control => {
+            control.setAttribute("aria-expanded", String(nextExpanded));
+            if (control.classList.contains("wrapped-context-dot")) {
+                control.setAttribute("aria-label", (nextExpanded ? "Close context for " : "Open context for ") +
+                    control.closest(".grid-post").querySelector(".grid-post__title").textContent);
+            } else {
+                control.textContent = nextExpanded ? "Less context" : "More context";
+            }
+        });
     });
     $("#category-chips").addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
