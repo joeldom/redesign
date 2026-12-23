@@ -823,6 +823,14 @@
     background: transparent;
 }
 
+#wrapped .wrapped-media-tweet iframe body {
+    background: #050608;
+}
+
+#wrapped .wrapped-media-tweet iframe body div div div div {
+    max-width: 100% !important;
+}
+
 
 /* Wrapped data-story charts: asymmetric copy / visualization composition. */
 
