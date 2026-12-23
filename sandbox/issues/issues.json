@@ -302,7 +302,35 @@
           "details": [
             "Continue expanding the timeline with verified events and memorable internet / culture moments, while keeping curated entries distinct from generated suggestions",
             "Treat the timeline as the spine of the experience, with editorial interruptions and thematic recap sections around it",
-            "Keep the page private in intent and avoid adding sensitive personal material to the public GitHub Pages repository"
+            "Keep the page private in intent and avoid adding sensitive personal material to the public GitHub Pages repository",
+            {
+              "completed": true,
+              "text": "Added category-breakdown doughnut and monthly entry-volume bar charts; renumbered the main page sections through 06."
+            },
+            {
+              "completed": true,
+              "text": "Added the Clint Eastwood remembrance and verified its obituary/source links."
+            },
+            {
+              "completed": true,
+              "text": "Added separate Jensen Huang departure and return entries, and expanded the Resident Evil Requiem entry."
+            },
+            {
+              "completed": true,
+              "text": "Added the micrographics design-trend entry and the September 11 25th-anniversary entry."
+            },
+            {
+              "completed": true,
+              "text": "Added a clickable timeline-card interaction that expands/collapses item context while preserving native links and media controls."
+            },
+            {
+              "completed": true,
+              "text": "Restored the More/Less context fallback and refined the timeline context marker: top 43px, white border, and a white selected connector."
+            },
+            {
+              "completed": true,
+              "text": "Added the separate Wrapped V1 charts view and consistent social-preview metadata for Wrapped, Issues, and the Sandbox index."
+            }
           ]
         }
       ]
