@@ -823,7 +823,11 @@
     background: transparent;
 }
 
-#wrapped .wrapped-media-tweet iframe>body {
+#wrapped .wrapped-media-tweet iframe body.vc-init {
+    background: #050608 !important;
+}
+
+iframe body.vc-init {
     background: #050608 !important;
 }
 
