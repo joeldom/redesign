@@ -882,3 +882,48 @@
     #wrapped .wrapped-chart-legend { grid-template-columns: 1fr; }
     #wrapped .chart-visual { padding: 14px; }
 }
+
+
+/* The timeline axis marker is the direct context control for its article. */
+#wrapped .timeline__item::before { display: none; }
+#wrapped .wrapped-context-dot {
+    position: absolute;
+    z-index: 5;
+    top: 20px;
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 2px solid var(--pale-blue, #A6AAF4);
+    border-radius: 50%;
+    background: var(--black, #0A0C0E);
+    cursor: pointer;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+#wrapped .timeline__item--left .wrapped-context-dot { right: -8px; }
+#wrapped .timeline__item--right .wrapped-context-dot { left: -8px; }
+#wrapped .wrapped-context-dot span {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pale-blue, #A6AAF4);
+}
+#wrapped .wrapped-context-dot:hover,
+#wrapped .wrapped-context-dot:focus-visible,
+#wrapped .wrapped-context-dot[aria-expanded="true"] {
+    transform: scale(1.28);
+    background: var(--pale-blue, #A6AAF4);
+    box-shadow: 0 0 0 5px rgba(166,170,244,.13);
+    outline: none;
+}
+#wrapped .wrapped-context-dot:hover span,
+#wrapped .wrapped-context-dot:focus-visible span,
+#wrapped .wrapped-context-dot[aria-expanded="true"] span {
+    background: var(--black, #0A0C0E);
+}
+@media (max-width: 767px) {
+    #wrapped .timeline__item--left .wrapped-context-dot { right: auto; left: -8px; }
+    #wrapped .timeline__item--right .wrapped-context-dot { left: -8px; }
+}
