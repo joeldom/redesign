@@ -867,9 +867,9 @@
 #wrapped .chart-visual {
     min-width: 0;
     padding: clamp(18px, 2.5vw, 30px);
-    border: 1px solid var(--line, rgba(224, 233, 254, .14));
-    border-radius: 8px;
-    background: linear-gradient(145deg, rgba(224, 233, 254, .065), rgba(224, 233, 254, .018));
+    /* border: 1px solid var(--line, rgba(224, 233, 254, .14)); */
+    /* border-radius: 8px; */
+    /* background: linear-gradient(145deg, rgba(224, 233, 254, .065), rgba(224, 233, 254, .018)); */
 }
 
 #wrapped .wrapped-chart-wrap {
