@@ -34,6 +34,7 @@
     <script src="https://joeldom.github.io/14-redesign/js/modernizr.min.js"></script>
     <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery.js?ver=1.11.3"></script>
     <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.2.1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="wrapped.js" defer></script>
 </head>
 <body id="wrapped" class="dark-mode">
@@ -102,9 +103,26 @@
             <p class="section-note">The page separates dated events from the collections that float above the calendar. A favorite song does not need a date; a memory does not need a statistic.</p>
         </section>
 
+
+        <section class="wrapped-section wrapped-chart-section" id="category-breakdown" aria-labelledby="category-breakdown-title">
+            <div class="asymmetric-chart-layout">
+                <div class="chart-copy">
+                    <p class="eyebrow">01 / What made the archive?</p>
+                    <h2 id="category-breakdown-title">A year with more than one storyline.</h2>
+                    <p>The timeline moves between games, people, world events, weather, music, the internet, and the smaller cultural markers that made 2026 feel like 2026. This breakdown shows how the current archive is distributed across those subjects.</p>
+                    <p>It is a snapshot of what has been collected so far, not a ranking of what mattered most. Categories will shift as the timeline grows and entries are refined.</p>
+                    <div class="chart-statline"><strong id="category-chart-total">—</strong><span>timeline entries represented</span></div>
+                </div>
+                <div class="chart-visual chart-visual--donut">
+                    <div class="wrapped-chart-wrap"><canvas id="wrapped-category-doughnut" role="img" aria-label="Doughnut chart showing timeline entries by category"></canvas></div>
+                    <div id="wrapped-category-legend" class="wrapped-chart-legend" aria-label="Category counts"></div>
+                </div>
+            </div>
+        </section>
+
         <section class="wrapped-section" id="timeline" aria-labelledby="timeline-title">
             <div class="section-heading">
-                <div><p class="eyebrow">01 / Chronological story</p><h2 id="timeline-title">The year, month by month</h2></div>
+                <div><p class="eyebrow">02 / Chronological story</p><h2 id="timeline-title">The year, month by month</h2></div>
                 <span class="count" id="timeline-count">Loading</span>
             </div>
             <p class="section-note">A Kickstarter-style timeline: month markers, alternating story cards, room for longer notes, and links out to the original source or artifact.</p>
@@ -129,9 +147,25 @@
             </div>
         </section>
 
+
+        <section class="wrapped-section wrapped-chart-section" id="monthly-volume" aria-labelledby="monthly-volume-title">
+            <div class="asymmetric-chart-layout">
+                <div class="chart-copy">
+                    <p class="eyebrow">03 / The pace of the year</p>
+                    <h2 id="monthly-volume-title">When did the year get busy?</h2>
+                    <p>Some months accumulated more public markers than others. This view makes the rhythm easier to see, with each bar representing the number of entries dated to that month.</p>
+                    <p>A taller bar does not necessarily mean a more important month. It may reflect a cluster of major events, a run of releases and anniversaries, or simply a deeper research pass.</p>
+                    <div class="chart-statline"><strong id="busiest-month-main">—</strong><span>most active month</span></div>
+                </div>
+                <div class="chart-visual chart-visual--bar">
+                    <div class="wrapped-chart-wrap"><canvas id="wrapped-monthly-bar" role="img" aria-label="Bar chart showing timeline entries per month"></canvas></div>
+                </div>
+            </div>
+        </section>
+
         <section class="wrapped-section" id="collections" aria-labelledby="collections-title">
             <div class="section-heading">
-                <div><p class="eyebrow">02 / Beyond the calendar</p><h2 id="collections-title">The collections</h2></div>
+                <div><p class="eyebrow">04 / Beyond the calendar</p><h2 id="collections-title">The collections</h2></div>
                 <span class="count">Not ranked yet</span>
             </div>
             <p class="section-note">Some things are better collected than dated. These are the first shelves to fill; nothing here is pretending to know your favorites.</p>
@@ -142,14 +176,14 @@
 
         <section class="wrapped-section" id="year-prompts" aria-labelledby="prompts-title">
             <div class="section-heading">
-                <div><p class="eyebrow">03 / Memory prompts</p><h2 id="prompts-title">What should make the cut?</h2></div>
+                <div><p class="eyebrow">05 / Memory prompts</p><h2 id="prompts-title">What should make the cut?</h2></div>
                 <span class="count">Collection guide</span>
             </div>
             <div class="prompt-grid" id="prompt-grid"></div>
         </section>
 
         <section class="wrapped-section privacy-note" aria-labelledby="privacy-title">
-            <div><p class="eyebrow">04 / Keep the archive safe</p><h2 id="privacy-title">Private by intent. Public by current implementation.</h2></div>
+            <div><p class="eyebrow">06 / Keep the archive safe</p><h2 id="privacy-title">Private by intent. Public by current implementation.</h2></div>
             <p>This first version is a public GitHub Pages prototype. It contains researched public events and prompts only. Do not add private messages, personal photos, account exports, or sensitive records until a private storage and access model exists.</p>
             <a href="README.md">Read the content and privacy notes ↗</a>
         </section>
