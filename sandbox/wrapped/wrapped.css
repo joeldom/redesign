@@ -827,6 +827,7 @@
     background: #050608 !important;
 }
 
+html body.vc-init,
 iframe body.vc-init {
     background: #050608 !important;
 }
@@ -835,7 +836,7 @@ iframe body.vc-init {
     max-width: 100% !important;
 }
 
-body
+
 /* Wrapped data-story charts: asymmetric copy / visualization composition. */
 
 #wrapped .wrapped-chart-section {
