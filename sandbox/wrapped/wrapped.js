@@ -50,7 +50,7 @@
                 legend: { display: false },
                 tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
             }, scales: {
-                x: { grid: { display: false }, ticks: { color: "#8996b0", maxRotation:: 0, autoSkip: false } },
+                x: { grid: { display: false }, ticks: { color: "#8996b0", maxRotation: 0, autoSkip: false } },
                 y: { beginAtZero: true, grid: { color: "rgba(160,170,190,.12)" }, ticks: { color: "#8996b0", precision: 0 } }
             } }
         });
