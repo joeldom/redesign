@@ -824,10 +824,10 @@
 }
 
 #wrapped .wrapped-media-tweet iframe body {
-    background: #050608;
+    background: #050608 !important;
 }
 
-#wrapped .wrapped-media-tweet iframe body div div div div {
+#wrapped .wrapped-media-tweet iframe body div#app div div div {
     max-width: 100% !important;
 }
 
