@@ -168,10 +168,10 @@
         const detailContent = (item.detail ? '<p>' + escapeHTML(item.detail) + '</p>' : '') +
             media + linksMarkup(item.links);
         const hasExpandableContent = Boolean(detailContent);
-        const detail = hasExpandableContent ? '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
-            detailId + '" data-detail="' + escapeHTML(item.id) + '">' +
-            (media ? 'Show details & media' : 'More context') + '</button><div class="wrapped-detail" id="' +
-            detailId + '" hidden>' + detailContent + '</div>' : '';
+        const detail = hasExpandableContent ? '<button class="wrapped-context-dot" type="button" aria-label="Open context for ' +
+            escapeHTML(item.title) + '" title="Open item context" aria-expanded="false" aria-controls="' +
+            detailId + '" data-detail="' + escapeHTML(item.id) + '"><span aria-hidden="true"></span></button>' +
+            '<div class="wrapped-detail" id="' + detailId + '" hidden>' + detailContent + '</div>' : '';
         side = side || "right";
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
             '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
@@ -212,7 +212,7 @@
             if (item.month !== currentMonth) {
                 currentMonth = item.month;
                 html += '<div class="timeline__divider timeline__divider--month"><div class="timeline__divider_content">' +
-                    monthNames[currentMonth - 1] + ' 2026</div></div>';
+                    monthNames[currentMonth - 1] + '</div></div>';
             }
             html += timelineCard(item, index % 2 === 0 ? "right" : "left");
         });
