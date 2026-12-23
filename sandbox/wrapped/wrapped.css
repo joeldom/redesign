@@ -670,7 +670,8 @@
         background-color: #343434;
         top: 52px;
     }
-    #wrapped .timeline__item:hover:after {
+    #wrapped .timeline__item:hover:after,
+    #wrapped .timeline__item:has(.wrapped-context-dot[aria-expanded="true"]):after {
         background-color: #fff;
     }
 }
@@ -889,13 +890,13 @@
 #wrapped .wrapped-context-dot {
     position: absolute;
     z-index: 5;
-    top: 20px;
+    top: 43px;
     width: 17px;
     height: 17px;
     display: grid;
     place-items: center;
     padding: 0;
-    border: 2px solid var(--pale-blue, #A6AAF4);
+    border: 2px solid #fff;
     border-radius: 50%;
     background: var(--black, #0A0C0E);
     cursor: pointer;
