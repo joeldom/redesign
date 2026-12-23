@@ -238,22 +238,31 @@
         ).join("");
     }
 
-    $("#timeline-items").addEventListener("click", event => {
-        const button = event.target.closest("[data-detail]");
-        if (!button) return;
-        const panel = $("#" + button.getAttribute("aria-controls"));
-        const expanded = button.getAttribute("aria-expanded") === "true";
-        const nextExpanded = !expanded;
+    function toggleTimelineContext(article) {
+        if (!article) return;
+        const panel = article.querySelector(".wrapped-detail");
+        if (!panel) return;
+        const nextExpanded = panel.hidden;
         panel.hidden = !nextExpanded;
-        $("#timeline-items").querySelectorAll('[data-detail="' + button.dataset.detail + '"]').forEach(control => {
+        article.querySelectorAll("[data-detail]").forEach(control => {
             control.setAttribute("aria-expanded", String(nextExpanded));
             if (control.classList.contains("wrapped-context-dot")) {
                 control.setAttribute("aria-label", (nextExpanded ? "Close context for " : "Open context for ") +
-                    control.closest(".grid-post").querySelector(".grid-post__title").textContent);
+                    article.querySelector(".grid-post__title").textContent);
             } else {
                 control.textContent = nextExpanded ? "Less context" : "More context";
             }
         });
+    }
+
+    $("#timeline-items").addEventListener("click", event => {
+        const card = event.target.closest(".grid-post");
+        if (!card) return;
+        // Let links and embedded media controls keep their native behavior.
+        if (event.target.closest("a, iframe, input, select, textarea, video, audio")) return;
+        const article = card.closest(".timeline__item");
+        if (!article || !article.querySelector(".wrapped-detail")) return;
+        toggleTimelineContext(article);
     });
     $("#category-chips").addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
