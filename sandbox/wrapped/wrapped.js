@@ -10,6 +10,52 @@
     let activeChip = "";
     const ACTUAL_ALL = "__actual_all__";
 
+    const chartPalette = ["#8ea6ff","#ff8b68","#c49aff","#7fd1bd","#e8c76a","#e98ab4","#82b6e8","#a9bd8c","#d5a0ff","#e0a17c","#8bd0e5","#c4c9d4","#f0a4a4"];
+    function renderWrappedCharts() {
+        if (!window.Chart) return;
+        const timeline = Array.isArray(data.timeline) ? data.timeline : [];
+        const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const monthCounts = monthNames.map((_, index) => timeline.filter(item => Number(item.month) === index + 1).length);
+        const categoryCounts = new Map();
+        timeline.forEach(item => {
+            const category = item.category || "Uncategorized";
+            categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
+        });
+        const categories = [...categoryCounts.entries()].sort((a,b) => b[1] - a[1]);
+        const totalNode = $("#category-chart-total");
+        if (totalNode) totalNode.textContent = timeline.length.toLocaleString("en-US");
+        const legend = $("#wrapped-category-legend");
+        if (legend) legend.innerHTML = categories.map(([name,count], index) =>
+            '<div class="legend-item"><span><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' +
+            chartPalette[index % chartPalette.length] + ';margin-right:8px"></span>' + escapeHTML(name) +
+            '</span><strong>' + count.toLocaleString("en-US") + '</strong></div>'
+        ).join("");
+        const busiestIndex = monthCounts.indexOf(Math.max(...monthCounts));
+        const busiest = $("#busiest-month-main");
+        if (busiest) busiest.textContent = monthCounts[busiestIndex] ? monthNames[busiestIndex] + " · " + monthCounts[busiestIndex] : "—";
+        const donutCanvas = $("#wrapped-category-doughnut");
+        if (donutCanvas) new Chart(donutCanvas, {
+            type: "doughnut",
+            data: { labels: categories.map(entry => entry[0]), datasets: [{ data: categories.map(entry => entry[1]), backgroundColor: chartPalette, borderColor: "#11151a", borderWidth: 3, hoverOffset: 5 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: "68%", plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
+            } }
+        });
+        const barCanvas = $("#wrapped-monthly-bar");
+        if (barCanvas) new Chart(barCanvas, {
+            type: "bar",
+            data: { labels: monthNames, datasets: [{ data: monthCounts, backgroundColor: "rgba(142,166,255,.76)", hoverBackgroundColor: "#b5c3ff", borderRadius: 4, maxBarThickness: 38 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
+            }, scales: {
+                x: { grid: { display: false }, ticks: { color: "#8996b0", maxRotation:: 0, autoSkip: false } },
+                y: { beginAtZero: true, grid: { color: "rgba(160,170,190,.12)" }, ticks: { color: "#8996b0", precision: 0 } }
+            } }
+        });
+    }
+
     function renderOverview() {
         $("#event-total").textContent = data.timeline.length;
         $("#prompt-total").textContent = data.prompts.length;
@@ -225,6 +271,7 @@
         .then(payload => {
             data = payload;
             renderOverview();
+            renderWrappedCharts();
             renderCategoryControls();
             renderTimeline();
             renderCollections();
