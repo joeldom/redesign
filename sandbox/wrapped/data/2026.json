@@ -1940,6 +1940,41 @@
       ],
       "status": "researched",
       "origin": "generated"
+    },
+    {
+      "id": "dec-clint-eastwood",
+      "date": "2026-12-22",
+      "dateLabel": "December 22, 2026",
+      "month": 12,
+      "category": "People",
+      "type": "event",
+      "origin": "curated",
+      "title": "Clint Eastwood",
+      "summary": "The actor and filmmaker, whose career ran from Rawhide and the Dollars trilogy to Dirty Harry and Oscar-winning films including Unforgiven and Million Dollar Baby, dies at 96.",
+      "detail": "Eastwood became an enduring screen icon as both the Man with No Name and Inspector Harry Callahan, then built a major directing career. The line that became inseparable from Dirty Harry—“Do you feel lucky? Well, do ya, punk?”—is a fitting cultural shorthand for the moment. He died on December 22, 2026, according to a family spokesperson.",
+      "tags": [
+        "in memoriam",
+        "film",
+        "Dirty Harry",
+        "Unforgiven",
+        "acting",
+        "directing"
+      ],
+      "links": [
+        {
+          "label": "Associated Press · obituary",
+          "url": "https://apnews.com/article/71c7109f48464406a64c1347ecdfbb63"
+        },
+        {
+          "label": "Reuters · obituary",
+          "url": "https://www.reuters.com/world/us/clint-eastwood-famed-tough-guy-actor-oscar-winning-director-dies-96-2026-12-22/"
+        },
+        {
+          "label": "CBS News · obituary",
+          "url": "https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"
+        }
+      ],
+      "status": "researched"
     }
   ],
   "prompts": [
