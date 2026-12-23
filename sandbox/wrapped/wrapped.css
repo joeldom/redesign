@@ -364,6 +364,7 @@
 #wrapped .grid-post {
     display: block;
     height: 100%;
+    cursor: pointer;
     padding: 19px 21px;
     border: 1px solid var(--line, rgba(224, 233, 254, .14));
     border-radius: 8px;
