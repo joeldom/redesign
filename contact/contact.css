@@ -37,3 +37,6 @@
 .contact-page .contact-note-grid p { margin:.35rem 0; }
 @media (max-width:767px) { .contact-page .contact-grid { grid-template-columns:1fr; } .contact-page .contact-form { padding:20px; } .contact-page .contact-note-grid { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { .contact-page *, .contact-page *:before, .contact-page *:after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+
+.contact-page #themeSwitch { display:block; margin:0 auto 18px; padding:8px 14px; min-width:48px; border:1px solid var(--contact-line); border-radius:24px; background:transparent; color:inherit; cursor:pointer; }
+.contact-page #themeSwitch:focus-visible { outline:2px solid var(--contact-accent); outline-offset:3px; }
