@@ -209,7 +209,7 @@ try {
     $mail->addAddress((string) $config['recipient']);
     $mail->addReplyTo($email, $name);
     $mail->isHTML(false);
-    $mail->Subject = '[Website CONTACT] ' . str_replace(["\\r", "\\n"], '', $topic);
+    $mail->Subject = '[Website CONTACT] ' . str_replace(["\r", "\n"], '', $topic);
     $mail->Body =
         "Submission type: contact\n" .
         "Name: {$name}\n" .
