@@ -224,8 +224,16 @@
           ],
           "links": [
             {
-              "label": "Contact page",
+              "label": "Contact V1 baseline",
               "url": "https://joeldom.github.io/redesign/contact/"
+            },
+            {
+              "label": "Contact V2 — V1 style experiment",
+              "url": "https://joeldom.github.io/redesign/contact/v2/"
+            },
+            {
+              "label": "Contact V3 — contact + report",
+              "url": "https://joeldom.github.io/redesign/contact/v3/"
             },
             {
               "label": "Contact implementation notes",
@@ -239,7 +247,7 @@
           "details": [
             "Treat the form as one consumer of shared submission infrastructure: retain a distinct contact endpoint and private handling path, capture the originating page, validate on both client and server, protect against spam/rate abuse, and provide clear success/failure feedback",
             "The legacy page used FormSubmit; do not restore this third-party redirect-based flow. Use the selected Bluehost PHP + PHPMailer architecture and keep success/error feedback in-page. A Contact-local PHP working draft is maintained at /contact/contact.php; it is source only until deployed to Bluehost.",
-            "V2 is the concise contact experience; V3 explores progressive disclosure for detailed issue reports. Keep the existing Coma SCSS field system catalogued only; field redesign is out of scope for this audit."
+            "V1 at /contact/ is the stable original visual/form reference. V2 at /contact/v2/ tests expanded markup using the V1 parallax, gradient, layout, and Coma field classes; Issues CSS is commented out and the separate Contact stylesheet is not loaded. V3 explores progressive disclosure for detailed issue reports. Keep the existing Coma SCSS field system catalogued only; field redesign is out of scope for this audit."
           ]
         },
         {
