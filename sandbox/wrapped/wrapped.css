@@ -1017,3 +1017,54 @@ iframe body.vc-init {
         left: -8px;
     }
 }
+
+/* Discord year-in-review */
+#wrapped .discord-section { padding-top: 82px; }
+#wrapped .discord-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 34px 0 58px;
+}
+#wrapped .discord-stat {
+    min-width: 0;
+    padding: 22px 18px 20px;
+    border: 1px solid rgba(190, 202, 226, .14);
+    border-radius: 8px;
+    background: rgba(255,255,255,.025);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+#wrapped .discord-stat-value { font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1; font-weight: 600; letter-spacing: -.045em; }
+#wrapped .discord-stat-label { color: #c5cbd8; font-size: .9rem; }
+#wrapped .discord-stat-rank { color: #8ea6ff; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+#wrapped .discord-games-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+#wrapped .discord-games-heading h3 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 500; }
+#wrapped .discord-games-heading .eyebrow { margin-bottom: 8px; }
+#wrapped .discord-games-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+#wrapped .discord-game-card {
+    min-width: 0; color: inherit; text-decoration: none; display: flex; flex-direction: column;
+    border: 1px solid rgba(190, 202, 226, .14); border-radius: 8px; overflow: hidden;
+    background: rgba(255,255,255,.025); transition: border-color .2s ease, transform .2s ease;
+}
+#wrapped .discord-game-card:hover, #wrapped .discord-game-card:focus-visible {
+    color: inherit; text-decoration: none; border-color: rgba(142,166,255,.72); transform: translateY(-3px);
+}
+#wrapped .discord-game-cover { display: block; aspect-ratio: 2 / 3; overflow: hidden; background: #171c25; }
+#wrapped .discord-game-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#wrapped .discord-game-info { padding: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+#wrapped .discord-game-rank { color: #8ea6ff; font-size: .76rem; letter-spacing: .08em; }
+#wrapped .discord-game-info strong { font-size: .95rem; line-height: 1.3; }
+#wrapped .discord-game-days { color: #c5cbd8; font-size: .82rem; }
+#wrapped .discord-game-link { margin-top: 7px; color: #8ea6ff; font-size: .76rem; }
+@media (max-width: 900px) {
+    #wrapped .discord-stat-grid, #wrapped .discord-games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    #wrapped .discord-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 26px 0 44px; }
+    #wrapped .discord-stat { padding: 17px 14px; }
+    #wrapped .discord-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #wrapped .discord-games-heading { align-items: flex-start; }
+    #wrapped .discord-game-info { padding: 11px; }
+}
