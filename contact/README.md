@@ -25,7 +25,7 @@ The existing implementation has several maintenance and trust issues:
 4. Contact methods are rendered as plain letter-prefixed text rather than semantic, clickable links. Phone and email are not tap-to-call / tap-to-email; profile links are elsewhere in the footer.
 5. The original form uses a single-line input for the message, does not give the message field a required constraint, and has no topic/context field.
 6. The original page contains duplicated navbar markup and several legacy scripts, including old WordPress-hosted jQuery assets.
-7. The current GitHub default-branch tree does not expose the expected `sandbox/issues` page or source. The requested issue-page reconciliation cannot be completed safely until that source is identified.
+7. The current GitHub default-branch tree does not expose the expected `sandbox/issues` page or source. The requested issue-page reconciliation cannot be completed safely until that source is identified. A repository-wide search also found no `issues.css`; V2/V3 include a commented placeholder stylesheet reference so it can be enabled once the actual stylesheet is located.
 
 ## Existing page audit
 
@@ -70,7 +70,7 @@ The field system uses CSS custom properties for padding, border widths, border c
 
 ### Tokens and color
 
-The shared theme defines `--brand-blue: #1A3ACC`, `--dark-blue: #001C9B`, `--cool-blue: #E0E9FE`, `--magenta: #AB1ACC`, `--fuchsia: #84017E`, `--orange: #FF6F3F`, `--dark-olive: #1A1E1C`, `--black: #0A0C0E`, `--white: #FFFFFF`, `--light-grey: #CFCFCF` and supporting neutrals. V2 uses these tokens for the accent and neutral line treatment rather than inventing a new palette.
+The shared theme defines `--brand-blue: #1A3ACC`, `--dark-blue: #001C9B`, `--cool-blue: #E0E9FE`, `--magenta: #AB1ACC`, `--fuchsia: #84017E`, `--orange: #FF6F3F`, `--dark-olive: #1A1E1C`, `--black: #0A0C0E`, `--white: #FFFFFF`, `--light-grey: #CFCFCF` and supporting neutrals. V2 uses these tokens for the accent and neutral line treatment rather than inventing a new palette. The original theme switch is retained in V2/V3 using the shared light/dark classes and theme tokens.
 
 ## V2 design decisions
 
@@ -179,5 +179,5 @@ Avoid adding a second copy of global styles just to fix one component. Prefer sc
 - Added semantic phone/email/social links, topic selection, multiline message, persistent labels, responsive layout and social metadata using the chip logo.
 - Kept the existing FormSubmit delivery endpoint temporarily and documented that it remains unverified.
 - Created V3 with a collapsed detailed issue/report form and a separate follow/profile disclosure.
-- Added V2 and V3 to the Sandbox temporary list.
+- Added a light/dark theme toggle to V2/V3 using the existing theme classes.\n- Added V2 and V3 to the Sandbox temporary list.
 - Recorded the missing `sandbox/issues` source/route as a reconciliation blocker rather than modifying an unverified location.
