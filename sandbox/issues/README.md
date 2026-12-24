@@ -1772,9 +1772,8 @@ The selected Bluehost shared-hosting PHP setup is for the contact and issue emai
 
 The Contact workstream has now been reviewed against this implementation plan. The live Contact page is being versioned under `/contact`:
 
-- `/contact/v1/` preserves the previous Contact page.
-- `/contact/` is the V2 primary page.
-- `/contact/v2/` is the explicit V2 route.
+- `/contact/` is the restored V1 baseline and original visual/form reference.
+- `/contact/v2/` is the V2 markup experiment, built on the V1 parallax, gradient, layout, and Coma field styles.
 - `/contact/v3/` is an exploratory contact + expandable report concept.
 - `/contact/contact.php` is a repository-side PHP working draft only; GitHub Pages will not execute it.
 
@@ -1782,8 +1781,13 @@ The previous Contact form used FormSubmit. That third-party hosted form relay is
 
 The existing backend decision remains Bluehost PHP + PHPMailer over authenticated SMTP, returning JSON so the visitor stays on the original page. No database or public message archive is planned. Keep secrets and PHPMailer outside the public webroot. The detailed architecture and proof-of-concept remain in Sections 11–12 above; the Contact-local copy is maintained alongside the Contact UI for focused iteration.
 
-The actual Issues stylesheet is `sandbox/issues/issues.css`. Contact V2/V3 temporarily load it after the shared site styles and before Contact's scoped stylesheet to expose cascade interactions. Its broad heading and label reset selectors are notable; most of the rest is scoped to `#issues` or issue-specific classes. This link is a comparison hook, not a declaration that Issues CSS should become a global shared stylesheet.
+The actual Issues stylesheet is `sandbox/issues/issues.css`. It is now commented out in Contact V2 because its broad heading and label selectors can leak into unrelated pages. V2 does not load the separate Contact stylesheet either; it deliberately tests the original V1 shared style stack without either extra layer.
 
 The Coma field source `greybox/sass/_coma__form.scss` is legacy SCSS from the earlier Sass workflow. It is catalogued as a reference only. No field-system rewrite is part of the current Contact inventory; if a small rule is needed later, translate the relevant SCSS into CSS without reviving the old build pipeline.
 
 **Open architecture question:** earlier planning describes separate Contact and Issue endpoints with shared backend helpers, while the more developed Section 12 `contact.php` example accepts a `submissionType`. Resolve whether the public routes remain separate or converge on one typed endpoint before frontend integration. In either case, issue reports retain their own fields and human triage and must never write directly to approved `issues.json`.
+
+
+### Contact route correction — 2026-12-24
+
+The V1 page has been moved back to the base route at `/contact/`; the temporary `/contact/v1/` location has been removed. The original relative stylesheet references therefore resolve from their original directory again. V2 is kept at `/contact/v2/` and is now built from the V1 page shell and field classes. The Issues stylesheet is commented out in V2, not loaded. The Sandbox index provides separate V1, V2, and V3 links for comparison.
