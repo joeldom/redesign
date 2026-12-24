@@ -249,11 +249,12 @@
     <button type="button" data-settings-close class="absolute inset-0 bg-black/75 backdrop-blur-sm" aria-label="Close settings"></button>
     <section class="relative z-10 w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl border border-[#343945] bg-[#14171e] shadow-2xl">
       <header class="flex items-center justify-between px-5 py-4 border-b border-[#2b303b]"><div><p class="text-[10px] tracking-[.22em] uppercase text-zinc-500">Application</p><h2 id="settings-title" class="poe-font text-lg font-semibold text-zinc-100">Settings</h2></div><button type="button" data-settings-close class="w-8 h-8 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5" aria-label="Close settings">✕</button></header>
-      <div class="px-5 pt-4"><nav class="grid grid-cols-4 gap-1 rounded-lg bg-[#0d1015] p-1" aria-label="Settings sections">
+      <div class="px-5 pt-4"><nav class="grid grid-cols-5 gap-1 rounded-lg bg-[#0d1015] p-1" aria-label="Settings sections">
         <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-300 bg-[#292d37]" data-settings-tab="new" aria-selected="true">New</button>
         <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="coming">Coming Soon</button>
         <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="issues">Issues</button>
         <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="history">History (10)</button>
+        <button type="button" class="settings-tab rounded-md px-2 py-2 text-[10px] font-semibold text-zinc-400 hover:text-white" data-settings-tab="credits">Credits</button>
       </nav></div>
       <div class="p-5 space-y-5 settings-panel" data-settings-panel="new"><div class="rounded-lg border border-emerald-900/60 bg-emerald-950/20 p-3"><p class="text-[10px] uppercase tracking-widest text-emerald-400">New feature</p><h3 class="mt-1 text-sm font-semibold text-zinc-100">App accent themes</h3><p class="mt-1 text-xs leading-relaxed text-zinc-400">Switch between Wraeclast Tan and Blood Red. The chosen accent carries across primary actions, filters, sliders, sound controls, and focus states. Saved in this browser.</p></div><div><h3 class="text-sm font-semibold text-zinc-100">Accent theme</h3><p class="mt-1 text-xs leading-relaxed text-zinc-400">Change the interface accent used by primary actions, selected filters, sliders, sound controls, and highlights. Your filter colors are not changed.</p>
         <div class="mt-4 grid grid-cols-2 gap-3">
@@ -270,8 +271,8 @@
         </div>
       </div>
       <div class="p-5 pt-0 space-y-3 settings-panel" data-settings-panel="issues" hidden>
-        <div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-zinc-100">Discord social preview</h3><span class="text-[10px] text-amber-300">Open</span></div><p class="mt-1 text-xs leading-relaxed text-zinc-400">The current social card is SVG. Discord does not consistently display SVG Open Graph images; a branded PNG/JPG replacement is still needed.</p></div>
-        <p class="text-[11px] text-zinc-500">No other confirmed app issues are currently tracked here.</p>
+        <div class="rounded-lg border border-emerald-900/60 bg-emerald-950/20 p-3"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-zinc-100">Discord social preview</h3><span class="text-[10px] text-emerald-300">Resolved</span></div><p class="mt-1 text-xs leading-relaxed text-zinc-400">Replaced the SVG social card with the branded JPG preview. The page now references the cube-and-flaming-sword artwork for Open Graph and Twitter cards.</p></div>
+        <div class="rounded-lg border border-amber-900/60 bg-amber-950/20 p-3"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-zinc-100">New league crafting materials missing</h3><span class="text-[10px] text-amber-300">Open</span></div><p class="mt-1 text-xs leading-relaxed text-zinc-400">Audit the editor's available BaseType parameters and default filter rules against the Conquerors of Wraeclast crafting materials. Some league materials are not yet represented. Include the Forgemark tiers, material variants, and Bloodvials; verify current in-game names before adding them.</p><p class="mt-2 text-[10px] text-zinc-500">Added Dec 23, 2026 · Needs item-name verification and parameter coverage.</p></div>
       </div>
       <div class="p-5 pt-0 space-y-3 settings-panel" data-settings-panel="history" hidden>
         <p class="text-[10px] uppercase tracking-widest text-zinc-500">Release history · 10 milestones</p>
@@ -287,6 +288,17 @@
           <li><strong class="text-zinc-100">Visual item styling</strong><p class="text-zinc-500">Edit text, border, and background colors, font size, and effects.</p></li>
           <li><strong class="text-zinc-100">Alert and minimap controls</strong><p class="text-zinc-500">Configure alert sounds, volume, effects, and minimap icons.</p></li>
         </ol>
+      </div>
+      <div class="p-5 pt-0 space-y-3 settings-panel" data-settings-panel="credits" hidden>
+        <div class="flex items-center gap-4 rounded-xl border border-[#343945] bg-[#1a1d24] p-4">
+          <img src="https://joeldom.github.io/asset/chip-logo.png" alt="Joel Dombek logo" class="h-16 w-16 shrink-0 object-contain" />
+          <div><p class="poe-font text-sm font-semibold text-zinc-100">Joel Dombek</p><p class="mt-1 text-[10px] uppercase tracking-widest text-zinc-500">Designer · Developer · Creator</p><a href="https://github.com/joeldom" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex text-xs font-semibold theme-text hover:underline">GitHub profile ↗</a></div>
+        </div>
+        <div class="space-y-2 text-xs leading-relaxed text-zinc-400">
+          <p>I'm Joel Dombek, a multidisciplinary designer and developer focused on the intersection of user experience, interface design, visual systems, and front-end development. My work spans product and UX design, brand identity, interactive experiences, and the code that brings those ideas to life.</p>
+          <p>I built the Divine Filter Editor as a practical, browser-based tool for shaping Path of Exile 2 loot filters. It brings the details that matter during play—item rules, colors, sounds, effects, and minimap icons—into one place, while keeping filter import and export straightforward.</p>
+          <p>This project is part of my wider collection of independent experiments and tools. I design, build, test, and maintain these projects under the Joel Dombek name.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -2347,15 +2359,21 @@ SetFontSize 28
                         data-fontsize-range="true"
                         class="w-20 sm:w-28 h-1.5"
                       />
-                      <input
-                        type="number"
-                        min="0"
-                        max="60"
-                        value="${fontSize}"
-                        data-block-id="${b.id}"
-                        data-fontsize-num="true"
-                        class="w-12 px-1 py-0.5 text-xs text-center rounded bg-[#1a1d24] border border-[#2f333e] text-zinc-100 font-mono"
-                      />
+                      <div class="vol-stepper-wrap theme-vol-stepper flex items-stretch shrink-0 h-[26px]">
+                        <input
+                          type="number"
+                          min="0"
+                          max="60"
+                          value="${fontSize}"
+                          data-block-id="${b.id}"
+                          data-fontsize-num="true"
+                          class="no-native-spin w-10 px-1 text-xs text-center bg-transparent text-zinc-100 font-mono focus:outline-none"
+                        />
+                        <div class="flex flex-col w-4">
+                          <button type="button" data-fontsize-step="1" data-block-id="${b.id}" title="Increase size (+1)" class="vol-step-btn flex-1 flex items-center justify-center text-[7px] border-b border-[#3c3428]">&#9650;</button>
+                          <button type="button" data-fontsize-step="-1" data-block-id="${b.id}" title="Decrease size (-1)" class="vol-step-btn flex-1 flex items-center justify-center text-[7px]">&#9660;</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
@@ -2627,6 +2645,17 @@ SetFontSize 28
             setBlockSound(block, block.sound);
             updateBlockPreview(block);
           }
+        }
+        return;
+      }
+
+      const sizeBtn = e.target.closest("[data-fontsize-step]");
+      if (sizeBtn) {
+        const card = sizeBtn.closest("article");
+        const sizeInput = card && card.querySelector("[data-fontsize-num]");
+        if (sizeInput) {
+          sizeInput.value = clamp((parseInt(sizeInput.value, 10) || 18) + parseInt(sizeBtn.dataset.fontsizeStep, 10), 0, 60);
+          sizeInput.dispatchEvent(new Event("input", { bubbles: true }));
         }
         return;
       }
