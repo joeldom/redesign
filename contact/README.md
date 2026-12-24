@@ -2,14 +2,13 @@
 
 **Live route:** [Contact](https://joeldom.github.io/redesign/contact/)  
 **Source branch:** `gh-pages` (GitHub Pages deployment branch)  
-**Current stage:** V1 archived; V2 layout prototype; V3 contact/report concept; PHP backend draft catalogued, not deployed.  
+**Current stage:** V1 restored at the base route; V2 visual/markup experiment; V3 contact/report concept; PHP backend draft catalogued, not deployed.  
 **Last updated:** 2026-12-24
 
 ## Page map
 
-- [Contact — V2 primary](https://joeldom.github.io/redesign/contact/)
-- [V1 legacy snapshot](https://joeldom.github.io/redesign/contact/v1/)
-- [V2 versioned route](https://joeldom.github.io/redesign/contact/v2/)
+- [Contact — V1 baseline](https://joeldom.github.io/redesign/contact/)
+- [V2 versioned experiment](https://joeldom.github.io/redesign/contact/v2/)
 - [V3 expanded report concept](https://joeldom.github.io/redesign/contact/v3/)
 - [Contact PHP working draft](./contact.php) — source only; GitHub Pages does not execute PHP.
 - [Issues & Work](https://joeldom.github.io/redesign/sandbox/issues/)
@@ -22,7 +21,7 @@
 This pass is an inventory and architecture exercise, not a reimplementation of the Coma field system or a final backend deployment.
 
 1. Catalogue the existing page, stylesheet stack, field references, form implementation and contact methods.
-2. Preserve the current page as V1.
+2. Keep the original V1 page at `/contact/`; it is the stable visual and functional reference.
 3. Explore V2 fields and contact presentation without committing to a final visual system.
 4. Sketch V3 progressive disclosure for detailed issue reports and platform/contact preferences.
 5. Bring the existing Bluehost PHP plan into the Contact directory as a working source draft.
@@ -32,7 +31,7 @@ Do not treat the V2/V3 forms as live submission routes yet. Their buttons are in
 
 ## Findings — existing V1
 
-The original page is preserved at `/contact/v1/`. Its relevant characteristics:
+The original V1 page is restored at `/contact/`. The temporary `/contact/v1/` directory has been removed so the original relative stylesheet and asset paths resolve as they did before the experiment. Its relevant characteristics:
 
 - Existing two-column contact and form layout.
 - Contact methods represented with letter-like markers / text rather than a consistent semantic icon-and-link list.
@@ -47,7 +46,7 @@ The old page contains a FormSubmit action. That service is a hosted third-party 
 
 **Do not restore FormSubmit.** V2/V3 now leave form delivery disconnected and show the direct email method as the current working contact path. The intended replacement is the Bluehost PHP flow already documented in the Issues project.
 
-The old page is an archive/reference, not a source of truth for future form delivery.
+The base route is intentionally kept as the original V1 reference, including its legacy form behavior. V2 is the isolated markup experiment; do not promote it to the base route until the visual comparison and form integration are explicitly approved.
 
 ## Existing style and dependency inventory
 
@@ -65,7 +64,7 @@ The live Issues page at `/sandbox/issues/` links these styles in order:
 8. `../../../../style-guide/css/theme.css`
 9. `issues.css`
 
-Contact V2/V3 reference the shared Coma, Tao, Lib, Sandbox, Packet and Style Guide layers, then load the Issues stylesheet as an intentional cascade-audit test, followed by the scoped Contact stylesheet.
+Contact V2 now reuses the original V1 stylesheet stack (Coma, Tao, Lib, Sandbox, Packet, Prompt and Style Guide) and the original parallax/gradient page shell. The Issues stylesheet is commented out in V2, and the separate Contact stylesheet is not loaded. This isolates the markup experiment from the Issues cascade and lets the existing V1 styles show what they already support.
 
 ### Issues CSS is a real, page-specific file
 
@@ -76,7 +75,7 @@ Important observations from its source:
 - Its header says the base palette, typography and shared site styles come from Index V3 and Tao.
 - It begins with broad heading selectors (`h1`–`h6` and `.h1`–`.h6`) and a broad `label` rule before the `#issues` page scope.
 - Most subsequent layout and component rules are scoped to `#issues` or issue-specific classes.
-- The first broad selectors can affect other pages if this stylesheet is loaded globally. This is precisely why Contact includes it as a temporary cascade test.
+- The first broad selectors can affect other pages if this stylesheet is loaded globally. It is therefore commented out in Contact V2 rather than loaded as a cascade test.
 
 Do not automatically promote all of `issues.css` into a shared stylesheet. During the Index + Issues + Wrapped consolidation, separate genuinely shared tokens/components from Issues-only resets and components. Contact's inclusion is a test hook, not a decision that every page should load the full Issues stylesheet permanently.
 
@@ -275,3 +274,12 @@ The Issues README already records Bluehost PHP, PHPMailer, private configuration
 - Added `contact.php` as a Contact-local working draft, with no credentials or private config.
 - Removed FormSubmit from V2/V3; their submission controls remain disabled until the first-party backend is deployed.
 - Added the backend architecture, caveats, open endpoint naming decision, and cross-reference to this README and the Issues documentation.
+
+
+## Route correction — 2026-12-24
+
+- Restored the original V1 HTML to `/contact/index.html`; only the page's social-preview metadata was updated (chip logo, title, description, canonical URL, and Twitter card).
+- Removed `/contact/v1/index.html`. V1 now lives at the original base path so its relative references to `../greybox`, `../css`, and `../../style-guide` resolve correctly.
+- Rebuilt `/contact/v2/index.html` from the V1 page shell. It retains the parallax body, animated gradient hero, two-column layout, footer, scripts, and original shared stylesheet order. Its new form markup uses the existing `.form`, `.form__pane`, `.form__container`, `.form__section`, `.field`, `.field__input`, `.field__label-wrap`, and `.field__label` classes.
+- Commented out the Issues stylesheet in V2 and removed the separate Contact stylesheet from its active stack. V2 now tests the existing styles without those two layers.
+- V2's submit control remains disabled; it is a visual markup experiment, not a working submission endpoint.
