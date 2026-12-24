@@ -1764,3 +1764,26 @@ The selected Bluehost shared-hosting PHP setup is for the contact and issue emai
 
 **Relationship to the Issues feature:** Discord sign-in is an optional way for a visitor to attach a verified Discord identity to an issue. The Discord agent relay is a separate maintainer/agent feature for repository events and coordination. Neither is required for the initial PHP form submission flow.
 
+
+
+---
+
+## Contact page audit cross-reference — 2026-12-24
+
+The Contact workstream has now been reviewed against this implementation plan. The live Contact page is being versioned under `/contact`:
+
+- `/contact/v1/` preserves the previous Contact page.
+- `/contact/` is the V2 primary page.
+- `/contact/v2/` is the explicit V2 route.
+- `/contact/v3/` is an exploratory contact + expandable report concept.
+- `/contact/contact.php` is a repository-side PHP working draft only; GitHub Pages will not execute it.
+
+The previous Contact form used FormSubmit. That third-party hosted form relay is not the intended implementation because it can take visitors through an external confirmation/redirect experience. V2/V3 no longer point at FormSubmit; their submit controls are disabled until the first-party endpoint is deployed.
+
+The existing backend decision remains Bluehost PHP + PHPMailer over authenticated SMTP, returning JSON so the visitor stays on the original page. No database or public message archive is planned. Keep secrets and PHPMailer outside the public webroot. The detailed architecture and proof-of-concept remain in Sections 11–12 above; the Contact-local copy is maintained alongside the Contact UI for focused iteration.
+
+The actual Issues stylesheet is `sandbox/issues/issues.css`. Contact V2/V3 temporarily load it after the shared site styles and before Contact's scoped stylesheet to expose cascade interactions. Its broad heading and label reset selectors are notable; most of the rest is scoped to `#issues` or issue-specific classes. This link is a comparison hook, not a declaration that Issues CSS should become a global shared stylesheet.
+
+The Coma field source `greybox/sass/_coma__form.scss` is legacy SCSS from the earlier Sass workflow. It is catalogued as a reference only. No field-system rewrite is part of the current Contact inventory; if a small rule is needed later, translate the relevant SCSS into CSS without reviving the old build pipeline.
+
+**Open architecture question:** earlier planning describes separate Contact and Issue endpoints with shared backend helpers, while the more developed Section 12 `contact.php` example accepts a `submissionType`. Resolve whether the public routes remain separate or converge on one typed endpoint before frontend integration. In either case, issue reports retain their own fields and human triage and must never write directly to approved `issues.json`.
