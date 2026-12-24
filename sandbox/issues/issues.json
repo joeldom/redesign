@@ -226,10 +226,20 @@
             {
               "label": "Contact page",
               "url": "https://joeldom.github.io/redesign/contact/"
+            },
+            {
+              "label": "Contact implementation notes",
+              "url": "https://github.com/joeldom/redesign/blob/gh-pages/contact/README.md"
+            },
+            {
+              "label": "Contact PHP working draft",
+              "url": "https://github.com/joeldom/redesign/blob/gh-pages/contact/contact.php"
             }
           ],
           "details": [
-            "Treat the form as one consumer of shared submission infrastructure: retain a distinct contact endpoint and private handling path, capture the originating page, validate on both client and server, protect against spam/rate abuse, and provide clear success/failure feedback"
+            "Treat the form as one consumer of shared submission infrastructure: retain a distinct contact endpoint and private handling path, capture the originating page, validate on both client and server, protect against spam/rate abuse, and provide clear success/failure feedback",
+            "The legacy page used FormSubmit; do not restore this third-party redirect-based flow. Use the selected Bluehost PHP + PHPMailer architecture and keep success/error feedback in-page. A Contact-local PHP working draft is maintained at /contact/contact.php; it is source only until deployed to Bluehost.",
+            "V2 is the concise contact experience; V3 explores progressive disclosure for detailed issue reports. Keep the existing Coma SCSS field system catalogued only; field redesign is out of scope for this audit."
           ]
         },
         {
@@ -878,6 +888,14 @@
             {
               "label": "Contact page",
               "url": "https://joeldom.github.io/redesign/contact/"
+            },
+            {
+              "label": "Contact-local PHP draft",
+              "url": "https://github.com/joeldom/redesign/blob/gh-pages/contact/contact.php"
+            },
+            {
+              "label": "Contact architecture notes",
+              "url": "https://github.com/joeldom/redesign/blob/gh-pages/contact/README.md"
             }
           ],
           "context": {
@@ -888,7 +906,9 @@
           "details": [
             "Keep their endpoints and review paths distinct while sharing appropriate validation and protection: capture the originating page, validate and normalize input server-side, enforce request-size limits, rate-limit and apply bot protection, store submissions in a private review queue, and provide clear notification and failure handling",
             "Public submissions must not write directly into the approved issues register",
-            "Keep secrets and any future OAuth credentials server-side; provider verification is optional future scope, not a first-release requirement"
+            "Keep secrets and any future OAuth credentials server-side; provider verification is optional future scope, not a first-release requirement",
+            "Contact page audit confirmed the legacy provider was FormSubmit and removed it from the V2/V3 prototypes. Preserve the in-page JSON response architecture; no hosted form redirect, database or public message archive.",
+            "The Issues README has a robust typed contact.php proof of concept; /contact/contact.php now holds a Contact-local working copy. Reconcile separate public Contact/Issue endpoints versus a shared typed endpoint before integration."
           ]
         },
         {
