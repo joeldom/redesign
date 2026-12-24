@@ -77,7 +77,9 @@
 </div>
 </main>
 <footer class="contact-shell" style="padding-top:10px">
+<button id="themeSwitch" type="button" title="Light / Dark" aria-label="Toggle light and dark theme"><i class="fa fa-moon-o" aria-hidden="true"></i></button>
 <a href="https://joeldom.github.io/redesign/"><img src="https://joeldom.github.io/asset/chip-logo.png" alt="Joel Dombek chip logo" width="64" height="64" loading="lazy"></a>
 <p>JOEL<strong>DOMBEK</strong> · <a href="https://github.com/joeldom">GitHub</a> · <a href="https://joeldom.github.io/redesign/contact/v1/">Legacy contact page</a> · <a href="https://joeldom.github.io/redesign/contact/v2/">V2</a> · <a href="https://joeldom.github.io/redesign/contact/v3/">V3 preview</a></p>
 </footer>
+<script>document.getElementById("themeSwitch").addEventListener("click",function(){const light=document.body.classList.contains("light-mode");document.body.classList.toggle("light-mode",!light);document.body.classList.toggle("dark-mode",light);this.innerHTML=light?"<i class='fa fa-sun-o' aria-hidden='true'></i>":"<i class='fa fa-moon-o' aria-hidden='true'></i>";});</script>
 </body></html>
