@@ -7888,6 +7888,9 @@ body.dark-mode .dropdown-submenu>li>a.dropdown-toggle:focus {
         transition: height 0.35s ease;
         z-index: 1;
     }
+    body.dark-mode .navbar-responsive-collapse {
+        background-color: #000 !important;
+    }
     .navbar-toggle {
         -webkit-transition: top 0.35s ease;
         transition: top 0.35s ease;
