@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,6 +38,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     <script src="wrapped.js" defer></script>
 </head>
+
 <body id="wrapped" class="dark-mode">
     <span id="top" class="top-anchor" aria-hidden="true"></span>
     <div class="wrapper">
@@ -91,7 +93,10 @@
 
         <section class="wrapped-section overview-section" aria-labelledby="overview-title">
             <div class="section-heading">
-                <div><p class="eyebrow">00 / The shape of the year</p><h2 id="overview-title">A few ways in</h2></div>
+                <div>
+                    <p class="eyebrow">00 / The shape of the year</p>
+                    <h2 id="overview-title">A few ways in</h2>
+                </div>
                 <span class="count">Living draft</span>
             </div>
             <div class="wrapped-stats" id="wrapped-stats">
@@ -122,7 +127,10 @@
 
         <section class="wrapped-section" id="timeline" aria-labelledby="timeline-title">
             <div class="section-heading">
-                <div><p class="eyebrow">02 / Chronological story</p><h2 id="timeline-title">The year, month by month</h2></div>
+                <div>
+                    <p class="eyebrow">02 / Chronological story</p>
+                    <h2 id="timeline-title">The year, month by month</h2>
+                </div>
                 <span class="count" id="timeline-count">Loading</span>
             </div>
             <p class="section-note">A Kickstarter-style timeline: month markers, alternating story cards, room for longer notes, and links out to the original source or artifact.</p>
@@ -144,6 +152,14 @@
             <div class="category-chips" id="category-chips" aria-label="Quick category filters"></div>
             <div class="timeline" id="timeline-items">
                 <p class="wrapped-loading">Gathering the year…</p>
+                <div class="timeline__divider timeline__divider--launched timeline__divider--launched--journalism">
+                    <div class="timeline__divider_content">
+                        <div class="f5 bold mb2">
+                            <time datetime="2020-10-22T17:27:47-04:00" data-format="LL" class="js-adjust-time">October 22, 2020</time>
+                        </div>
+                        <h2 id="Project-Launched">Project Launched</h2>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -231,7 +247,10 @@
 
     <footer class="wrapped-footer">
         <div class="wrapped-footer-inner">
-            <div><p class="eyebrow">The Truth is Out there</p><a class="footer-mark" href="https://joeldom.github.io/redesign/">JOEL<strong>DOMBEK</strong></a><p class="footer-note">A time capsule, not a scorecard.</p></div>
+            <div>
+                <p class="eyebrow">The Truth is Out there</p><a class="footer-mark" href="https://joeldom.github.io/redesign/">JOEL<strong>DOMBEK</strong></a>
+                <p class="footer-note">A time capsule, not a scorecard.</p>
+            </div>
             <nav aria-label="Footer navigation"><a href="https://joeldom.github.io/redesign/sandbox/">Sandbox</a><a href="https://joeldom.github.io/redesign/sandbox/issues/">Issues</a><a href="#top">Back to top ↑</a></nav>
             <small>© <span id="year">2026</span> Joel Dombek</small>
         </div>
@@ -239,4 +258,5 @@
     <script src="https://joeldom.github.io/redesign/greybox/js/main.js"></script>
     <script src="https://joeldom.github.io/style-guide/js/theme.js"></script>
 </body>
+
 </html>
