@@ -68,10 +68,10 @@
             <h1 id="page-title">Issues <em>&amp; Work.</em></h1>
             <p class="lede">A living view of what is being built, what needs attention, and what is still taking shape. Workstreams hold the larger goals; individual tasks and issues live underneath them.</p>
             <div class="issues-intro-links">
+                <a href="#agents">Agents ↓</a>
                 <a href="#priorities">Current priorities ↓</a>
                 <a href="https://joeldom.github.io/redesign/sandbox/index/">Site Index ↗</a>
                 <a href="#references">Project references ↓</a>
-                <a href="#agents">Agents ↓</a>
                 <a href="#submit-issue">Submit an issue ↓</a>
                 <a href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/issues/issues.txt">Original brief ↗</a>
             </div>
@@ -92,75 +92,6 @@
                 <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Experiments</span></div>
             </div>
             <p class="issues-note">Priority is an ordering of attention, not a measure of work type. Severity is reserved for actual problems; a feature can be important without being an emergency.</p>
-        </section>
-
-        <section class="catalog-section" id="priorities" aria-labelledby="priorities-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">01 / Ordered by attention</p>
-                    <h2 id="priorities-title">Backlog</h2>
-                </div>
-                <span class="count" id="item-count">Loading</span>
-            </div>
-            <div class="issues-toolbar">
-                <label style="display: none;" class="visually-hidden" for="issue-search">Search work items</label>
-                <input id="issue-search" type="search" placeholder="Search work, tags, descriptions…" autocomplete="off">
-                <label style="display: none;" class="visually-hidden" for="type-filter">Filter by work type</label>
-                <select id="type-filter">
-                    <option value="">All types</option>
-                    <option value="feature">Feature</option>
-                    <option value="enhancement">Enhancement</option>
-                    <option value="issue">Issue</option>
-                    <option value="experiment">Experiment</option>
-                    <option value="concept">Concept</option>
-                </select>
-                <label style="display: none;" class="visually-hidden" for="status-filter">Filter by status</label>
-                <select id="status-filter">
-                    <option value="">All stages</option>
-                    <option value="active">Active</option>
-                    <option value="planned">Planned</option>
-                    <option value="backlog">Backlog</option>
-                    <option value="review">Review</option>
-                </select>
-                <span id="filter-count" aria-live="polite"></span>
-            </div>
-            <div id="workstreams" class="workstream-list">
-                <p class="issues-loading">Loading the work register…</p>
-            </div>
-        </section>
-
-        <section class="catalog-section" id="model" aria-labelledby="model-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">02 / How to read the register</p>
-                    <h2 id="model-title">Definitions &amp; Dimensions</h2>
-                </div>
-            </div>
-            <div class="model-grid">
-                <article class="directory-card">
-                    <h3>Work type</h3>
-                    <p>Concept → Experiment → Issue → Enhancement → Feature describes the nature and maturity of an item. It is not a priority ladder.</p>
-                </article>
-                <article class="directory-card">
-                    <h3>Priority</h3>
-                    <p>P1–P4 orders attention across the whole workspace. It can change as dependencies, timing, and scope become clearer.</p>
-                </article>
-                <article class="directory-card">
-                    <h3>Severity</h3>
-                    <p>S1–S4 applies only to issues: how harmful or disruptive the problem is. A high-priority feature does not need an issue severity.</p>
-                </article>
-                <article class="directory-card">
-                    <h3>Stage</h3>
-                    <p>Planned, Active, Review, and Backlog describe where work stands. A parent workstream stays open until its own outcome is complete.</p>
-                </article>
-            </div>
-            <div class="taxonomy">
-                <div><strong>Concept</strong><span>An idea worth retaining; not yet a tangible build.</span></div>
-                <div><strong>Experiment</strong><span>A prototype or test used to learn what could work.</span></div>
-                <div><strong>Issue</strong><span>A specific problem with a reproducible context or use case.</span></div>
-                <div><strong>Enhancement</strong><span>An improvement or extension to something that exists.</span></div>
-                <div><strong>Feature</strong><span>A substantial capability or workstream with its own scope.</span></div>
-            </div>
         </section>
 
         <section class="catalog-section agents-section" id="agents" aria-labelledby="agents-title">
@@ -258,6 +189,64 @@
                 </article>
             </div>
 
+            <section class="local-models" aria-labelledby="local-models-title">
+                <div class="local-models-heading">
+                    <p class="eyebrow">Local inference / Under evaluation</p>
+                    <h3 id="local-models-title">Local Models</h3>
+                </div>
+                <p class="local-models-intro">A second agent pool running on local hardware. Ollama is the current inference-engine candidate; model selection is still being vetted against actual hardware fit, speed, tool use, and the quality of the work it produces. These are evaluation targets, not a declaration that a local model is production-ready.</p>
+                <div class="local-model-grid">
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="Ollama logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Inference engine</p><h4>Ollama</h4></div>
+                        </div>
+                        <p>Local model runtime and model library. Use it to pull, serve, and compare quantized models on the desktop before wiring one into a coding agent.</p>
+                        <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a></div>
+                    </article>
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Primary model family to vet</p><h4>Qwen</h4></div>
+                        </div>
+                        <p>Start with a practical small-to-mid-size Qwen instruct model for general coding and UI iteration, then compare coder-specialized and multimodal variants as hardware allows.</p>
+                        <ul class="local-model-list">
+                            <li><strong>Qwen3.5 4B / 9B</strong> — initial local trials; vision-language capability is useful for screenshot and UI feedback. Try a quantized 4B first, then 9B if memory headroom permits.</li>
+                            <li><strong>Qwen3-Coder-Next</strong> — high-interest coding-agent research target, but 80B total parameters means it is not a realistic fit for this desktop without substantial offload or a different machine.</li>
+                        </ul>
+                        <div class="agent-links"><a href="https://huggingface.co/models?author=Qwen" target="_blank" rel="noopener noreferrer">Qwen on Hugging Face ↗</a><a href="https://ollama.com/search?q=qwen" target="_blank" rel="noopener noreferrer">Qwen in Ollama ↗</a></div>
+                    </article>
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/meta/FFFFFF" alt="Meta logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Comparison family</p><h4>Llama</h4></div>
+                        </div>
+                        <p>Keep a Llama instruct model in the comparison set as a baseline for general reasoning, instruction following, and tool compatibility. Compare equivalent quantizations and context settings rather than relying on parameter count alone.</p>
+                        <div class="agent-links"><a href="https://www.llama.com/" target="_blank" rel="noopener noreferrer">Llama ↗</a><a href="https://ollama.com/search?q=llama" target="_blank" rel="noopener noreferrer">Llama in Ollama ↗</a></div>
+                    </article>
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/huggingface/FFFFFF" alt="Hugging Face logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Model discovery &amp; tooling</p><h4>Hugging Face</h4></div>
+                        </div>
+                        <p>Use the Hub to inspect model cards, licenses, quantizations, GGUF variants, benchmarks, and supported inference runtimes. Prefer the official model card and compatible quantization details over a model name alone.</p>
+                        <div class="agent-links"><a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Model Hub ↗</a><a href="https://huggingface.co/Qwen" target="_blank" rel="noopener noreferrer">Qwen organization ↗</a></div>
+                    </article>
+                </div>
+                <div class="local-model-notes">
+                    <div><strong>First evaluation shortlist</strong><p>Qwen3.5 4B and 9B for the first pass; a current Llama instruct model as a control; then a coding-specialized Qwen model if it fits. Evaluate with the same repository tasks and visual acceptance criteria used for hosted agents.</p></div>
+                    <div><strong>Later model tracks</strong><p>Keep image generation, image editing, video generation, and vision-based screenshot review as separate future tracks. They have different hardware, runtime, and evaluation requirements from text/code inference.</p></div>
+                </div>
+            </section>
+
             <section class="agent-workflow" aria-labelledby="agent-workflow-title">
                 <div class="agent-workflow-heading">
                     <p class="eyebrow">Working agreement / Attribution &amp; sign-off</p>
@@ -309,23 +298,7 @@ Status: Agent complete · Human review pending</code></pre>
             </section>
         </section>
 
-        <section class="catalog-section" id="references" aria-labelledby="references-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">04 / Source material</p>
-                    <h2 id="references-title">Project References</h2>
-                </div>
-                <span class="count">Working links</span>
-            </div>
-            <div class="reference-grid">
-                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/README.md"><strong>README.md</strong><span>Repository entry point and project scope.</span></a>
-                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/AGENTS.md"><strong>AGENTS.md</strong><span>Working instructions for agent-assisted changes.</span></a>
-                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/HUMANS.md"><strong>HUMANS.md</strong><span>Human-facing project guidance.</span></a>
-                <a class="reference-card" href="https://joeldom.github.io/style-guide/"><strong>Beyond / Style-guide</strong><span>Shared design language, components, and patterns.</span></a>
-                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/all/ALL_WORK.md"><strong>Work / ALL_WORK.md</strong><span>Catalog rules and current Work inventory.</span></a>
-                <a class="reference-card" href="https://joeldom.github.io/resume/"><strong>Resume</strong><span>Object-driven resume and professional content.</span></a>
-                <a class="reference-card" href="https://joeldom.github.io/redesign/sandbox/"><strong>Sandbox directory</strong><span>Experiments, utilities, systems, and versions.</span></a>
-                <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/README.md"><strong>Sandbox / README.md</strong><span>Lifecycle, viewer direction, and future-state concepts.</span></a>
+        ox / README.md</strong><span>Lifecycle, viewer direction, and future-state concepts.</span></a>
             </div>
         </section>
 
