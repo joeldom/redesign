@@ -1236,3 +1236,94 @@ label {
         grid-template-columns: 1fr;
     }
 }
+
+/* Local model directory */
+.local-models {
+    margin-top: 28px;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(224, 233, 254, .055), rgba(224, 233, 254, .018));
+}
+.local-models-heading h3 {
+    margin: .15rem 0 .65rem;
+    color: #e0e9fe;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 500;
+}
+.local-models-intro {
+    max-width: 1000px;
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+.local-model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.local-model-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(222, 232, 255, .12);
+    border-radius: 7px;
+    background: rgba(10, 12, 14, .48);
+}
+.local-model-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+.local-model-logo {
+    flex: 0 0 48px;
+}
+.local-model-logo img {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+.local-model-head h4 {
+    margin: 0;
+    color: #e0e9fe;
+    font-size: var(--text-large, 1.5rem);
+    font-weight: 500;
+}
+.local-model-card>p,
+.local-model-list,
+.local-model-notes p {
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+.local-model-list {
+    padding-left: 1.2rem;
+    margin: .75rem 0;
+}
+.local-model-list li+li {
+    margin-top: .5rem;
+}
+.local-model-list strong,
+.local-model-notes strong {
+    color: #e0e9fe;
+}
+.local-model-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+.local-model-notes>div {
+    padding: 16px 18px;
+    border-left: 2px solid rgba(130, 153, 255, .55);
+    background: rgba(224, 233, 254, .035);
+}
+.local-model-notes p {
+    margin: .35rem 0 0;
+}
+@media (max-width: 760px) {
+    .local-model-grid,
+    .local-model-notes {
+        grid-template-columns: 1fr;
+    }
+}
