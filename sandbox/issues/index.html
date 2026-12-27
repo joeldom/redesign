@@ -194,41 +194,48 @@
                     <p class="eyebrow">Local inference / Under evaluation</p>
                     <h3 id="local-models-title">Local Models</h3>
                 </div>
-                <p class="local-models-intro">A second agent pool running on local hardware. Ollama is the current inference-engine candidate; model selection is still being vetted against actual hardware fit, speed, tool use, and the quality of the work it produces. These are evaluation targets, not a declaration that a local model is production-ready.</p>
+                <p class="local-models-intro">A second agent pool running on local hardware. Ollama and llama.cpp are inference runtimes, not model families: Ollama prioritizes a simple model-library and serving workflow, while llama.cpp offers lower-level GGUF inference and broad hardware/backend control. Model selection remains subject to hardware fit, speed, tool use, and the quality of the work it produces.</p>
                 <div class="local-model-grid">
                     <article class="local-model-card">
                         <div class="local-model-head">
                             <div class="agent-logo local-model-logo">
                                 <img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="Ollama logo" width="48" height="48" loading="lazy">
                             </div>
-                            <div><p class="agent-provider">Inference engine</p><h4>Ollama</h4></div>
+                            <div><p class="agent-provider">Inference engine / easiest starting point</p><h4>Ollama</h4></div>
                         </div>
-                        <p>Local model runtime and model library. Use it to pull, serve, and compare quantized models on the desktop before wiring one into a coding agent.</p>
-                        <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a></div>
+                        <p>Local model runtime and library. Use it to pull, serve, and compare models, then connect the local API to a coding agent or editor. These are the first models worth testing for frontend work, interface critique, and data-heavy UI.</p>
+                        <ul class="local-model-list">
+                            <li><strong>Qwen3.5 4B</strong> — first install. Multimodal (image + text), tool-capable, and a more realistic starting point for an 8GB GPU. Useful for screenshot critique alongside HTML/CSS/JS iteration.</li>
+                            <li><strong>Qwen3.5 9B</strong> — quality step-up for coding, reasoning, and visual review. The listed Ollama download is roughly 6.6–7.6GB before runtime/context overhead, so treat it as a stretch test with a modest context and possible system-RAM offload rather than an assured full-VRAM fit.</li>
+                            <li><strong>Qwen2.5-Coder 7B</strong> — code-specialist comparison model for writing, debugging, and refactoring HTML, CSS, JavaScript, and application logic. Text-only; pair it with a vision-capable model for screenshot-based design review.</li>
+                            <li><strong>Gemma 4 E4B</strong> — alternative compact multimodal model to compare for visual understanding, reasoning, and agent/tool workflows. Test its actual frontend output against Qwen rather than assuming benchmark scores translate to better visual design.</li>
+                        </ul>
+                        <p><strong>Stretch / not a first install:</strong> Devstral Small 2 (24B, about 15GB) is specifically aimed at agentic software engineering and multi-file codebase work, but is too large to be a comfortable fit on the current 8GB GPU. Revisit if the hardware changes or CPU offload proves acceptable.</p>
+                        <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener noreferrer">Qwen3.5 ↗</a><a href="https://ollama.com/library/qwen2.5-coder" target="_blank" rel="noopener noreferrer">Qwen Coder ↗</a><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener noreferrer">Gemma 4 ↗</a><a href="https://ollama.com/library/devstral-small-2" target="_blank" rel="noopener noreferrer">Devstral Small 2 ↗</a></div>
+                    </article>
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/svg/lockup/llama-cpp/logo-llama-cpp-dark.svg" alt="llama.cpp logo" width="112" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Inference engine / advanced control</p><h4>llama.cpp</h4></div>
+                        </div>
+                        <p>GGUF-focused inference engine from ggml-org. A strong alternative when backend selection, quantization, Vulkan/GPU layers, CPU offload, and direct control over model loading matter. It runs models; it is not Meta's Llama model family.</p>
+                        <ul class="local-model-list">
+                            <li><strong>Use the same Qwen3.5 and Qwen2.5-Coder GGUF builds</strong> to compare runtime behavior against Ollama.</li>
+                            <li><strong>Why keep it in the stack:</strong> useful for testing Vulkan acceleration and partial GPU offload on the RX 5700 XT, and for understanding the trade-off between context length, memory use, and generation speed.</li>
+                        </ul>
+                        <div class="agent-links"><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://github.com/ggml-org/llama-brand" target="_blank" rel="noopener noreferrer">Official brand assets ↗</a></div>
                     </article>
                     <article class="local-model-card">
                         <div class="local-model-head">
                             <div class="agent-logo local-model-logo">
                                 <img src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" width="48" height="48" loading="lazy">
                             </div>
-                            <div><p class="agent-provider">Primary model family to vet</p><h4>Qwen</h4></div>
+                            <div><p class="agent-provider">Model family / primary shortlist</p><h4>Qwen</h4></div>
                         </div>
-                        <p>Start with a practical small-to-mid-size Qwen instruct model for general coding and UI iteration, then compare coder-specialized and multimodal variants as hardware allows.</p>
-                        <ul class="local-model-list">
-                            <li><strong>Qwen3.5 4B / 9B</strong> — initial local trials; vision-language capability is useful for screenshot and UI feedback. Try a quantized 4B first, then 9B if memory headroom permits.</li>
-                            <li><strong>Qwen3-Coder-Next</strong> — high-interest coding-agent research target, but 80B total parameters means it is not a realistic fit for this desktop without substantial offload or a different machine.</li>
-                        </ul>
-                        <div class="agent-links"><a href="https://huggingface.co/models?author=Qwen" target="_blank" rel="noopener noreferrer">Qwen on Hugging Face ↗</a><a href="https://ollama.com/search?q=qwen" target="_blank" rel="noopener noreferrer">Qwen in Ollama ↗</a></div>
-                    </article>
-                    <article class="local-model-card">
-                        <div class="local-model-head">
-                            <div class="agent-logo local-model-logo">
-                                <img src="https://cdn.simpleicons.org/meta/FFFFFF" alt="Meta logo" width="48" height="48" loading="lazy">
-                            </div>
-                            <div><p class="agent-provider">Comparison family</p><h4>Llama</h4></div>
-                        </div>
-                        <p>Keep a Llama instruct model in the comparison set as a baseline for general reasoning, instruction following, and tool compatibility. Compare equivalent quantizations and context settings rather than relying on parameter count alone.</p>
-                        <div class="agent-links"><a href="https://www.llama.com/" target="_blank" rel="noopener noreferrer">Llama ↗</a><a href="https://ollama.com/search?q=llama" target="_blank" rel="noopener noreferrer">Llama in Ollama ↗</a></div>
+                        <p>Primary family to evaluate for code generation, repository work, reasoning, and multimodal UI feedback. Keep the small vision-capable general model and the code-specialist model as separate roles in the test set.</p>
+                        <div class="agent-links"><a href="https://huggingface.co/Qwen" target="_blank" rel="noopener noreferrer">Qwen on Hugging Face ↗</a><a href="https://ollama.com/search?q=qwen" target="_blank" rel="noopener noreferrer">Qwen in Ollama ↗</a></div>
                     </article>
                     <article class="local-model-card">
                         <div class="local-model-head">
@@ -242,12 +249,12 @@
                     </article>
                 </div>
                 <div class="local-model-notes">
-                    <div><strong>First evaluation shortlist</strong><p>Qwen3.5 4B and 9B for the first pass; a current Llama instruct model as a control; then a coding-specialized Qwen model if it fits. Evaluate with the same repository tasks and visual acceptance criteria used for hosted agents.</p></div>
-                    <div><strong>Later model tracks</strong><p>Keep image generation, image editing, video generation, and vision-based screenshot review as separate future tracks. They have different hardware, runtime, and evaluation requirements from text/code inference.</p></div>
+                    <div><strong>First evaluation shortlist</strong><p>Start with Qwen3.5 4B as the practical multimodal baseline, Qwen3.5 9B as a quality/stretch comparison, and Qwen2.5-Coder 7B as the code-focused control. Add Gemma 4 E4B as a second vision-capable candidate. Keep Devstral Small 2 on the watchlist rather than treating its 24B build as a sensible first download for this machine.</p></div>
+                    <div><strong>What “good at UI/UX” means here</strong><p>Score actual browser output, not just code completion: layout hierarchy, typography, spacing, responsive behavior, accessibility, chart readability, useful filters/drill-downs, realistic data states, and visual consistency. Give each model the same dashboard brief and data schema, run the result in a browser, and compare screenshots plus functional checks. A model's ability to interpret screenshots is helpful, but does not guarantee strong design judgment.</p></div>
+                    <div><strong>Hardware note</strong><p>The current desktop has 32GB system RAM and an 8GB RX 5700 XT. Start with quantized 3B–4B class models and modest context; test 7B–9B only after measuring VRAM, RAM, context-cache use, and token speed. The AMD card makes Vulkan/backend compatibility a first-class test—do not assume CUDA or ROCm instructions apply unchanged on Windows.</p></div>
+                    <div><strong>Later model tracks</strong><p>Keep image generation, image editing, video generation, and vision-based screenshot review as separate tracks. They have different model families, runtimes, and hardware requirements from text/code inference.</p></div>
                 </div>
             </section>
-
-            
 
             <section class="agent-workflow" aria-labelledby="agent-workflow-title">
                 <div class="agent-workflow-heading">
