@@ -1354,6 +1354,11 @@ label {
     border-color: rgba(255, 111, 63, .45);
     background: rgba(255, 111, 63, .08);
 }
+.model-fit-not-practical {
+    color: #ff8b78;
+    border-color: rgba(255, 111, 63, .62);
+    background: rgba(120, 25, 25, .24);
+}
 .local-model-entry-body>p {
     margin: .3rem 0 .45rem;
     color: var(--muted);
