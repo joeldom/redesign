@@ -125,6 +125,22 @@ Distinguish brevity from simplicity, length from importance, repetition from emp
 
 ---
 
+## Content Density + Progressive Disclosure
+
+Long or uneven content should not force every part of a card to become equally tall. When a card has a useful summary or metadata alongside a much longer list or detail block (for example, a model shortlist in a `<ul>`), consider progressive disclosure:
+
+- Keep the card identity, summary, metadata, and other useful surrounding content visible.
+- Collapse only the oversized content region; do not hide the entire card.
+- Use a bottom fade/gradient and a small downward chevron as a visual hint that more content is available. A pseudo-element such as `ul::after` can provide the fade, preferably on a positioned wrapper so the overlay does not interfere with list layout or interaction.
+- Expand/collapse the list by activating a clearly identifiable control. If the whole card is clickable, preserve usable links and other controls inside it; a dedicated disclosure button is often safer and clearer.
+- Expose the state accessibly (for example, a real button with `aria-expanded` and `aria-controls`), support keyboard operation and visible focus, and keep the affordance understandable without hover.
+- Remove the fade/chevron when expanded. Check the collapsed height, transition, and affordance at narrow widths; respect reduced-motion preferences.
+- Avoid clipping important content or making the collapsed state look like an accidental overflow bug.
+
+Treat this as a styling/interaction pattern for content-heavy, visually unbalanced cards—not a requirement to collapse every list.
+
+---
+
 ## Technical Detail
 
 When a technical detail explains why an experiment exists, keep it.
