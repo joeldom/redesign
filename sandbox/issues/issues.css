@@ -1338,17 +1338,6 @@ label {
     color: #e0e9fe;
 }
 .model-fit-tag {
-    display: inline-flex;
-    align-items: center;
-    min-height: 23px;
-    padding: .12rem .48rem;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    color: #c4cde0;
-    font-size: .76rem;
-    line-height: 1.2;
-    letter-spacing: .045em;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 .model-fit-good {
