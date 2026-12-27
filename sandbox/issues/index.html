@@ -204,13 +204,43 @@
                             <div><p class="agent-provider">Inference engine / easiest starting point</p><h4>Ollama</h4></div>
                         </div>
                         <p>Local model runtime and library. Use it to pull, serve, and compare models, then connect the local API to a coding agent or editor. These are the first models worth testing for frontend work, interface critique, and data-heavy UI.</p>
-                        <ul class="local-model-list">
-                            <li><strong>Qwen3.5 4B</strong> — first install. Multimodal (image + text), tool-capable, and a more realistic starting point for an 8GB GPU. Useful for screenshot critique alongside HTML/CSS/JS iteration.</li>
-                            <li><strong>Qwen3.5 9B</strong> — quality step-up for coding, reasoning, and visual review. The listed Ollama download is roughly 6.6–7.6GB before runtime/context overhead, so treat it as a stretch test with a modest context and possible system-RAM offload rather than an assured full-VRAM fit.</li>
-                            <li><strong>Qwen2.5-Coder 7B</strong> — code-specialist comparison model for writing, debugging, and refactoring HTML, CSS, JavaScript, and application logic. Text-only; pair it with a vision-capable model for screenshot-based design review.</li>
-                            <li><strong>Gemma 4 E4B</strong> — alternative compact multimodal model to compare for visual understanding, reasoning, and agent/tool workflows. Test its actual frontend output against Qwen rather than assuming benchmark scores translate to better visual design.</li>
+                        <ul class="local-model-list local-model-candidates">
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen3.5 4B</strong><span class="version-tag model-fit-tag model-fit-good">Good first</span></div>
+                                    <p>— first install. Multimodal (image + text), tool-capable, and a more realistic starting point for an 8GB GPU. Useful for screenshot critique alongside HTML/CSS/JS iteration.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen3.5 9B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
+                                    <p>— quality step-up for coding, reasoning, and visual review. The listed Ollama download is roughly 6.6–7.6GB before runtime/context overhead, so treat it as a stretch test with a modest context and possible system-RAM offload rather than an assured full-VRAM fit.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen2.5-Coder 7B</strong><span class="version-tag model-fit-tag model-fit-worth">Worth testing</span></div>
+                                    <p>— code-specialist comparison model for writing, debugging, and refactoring HTML, CSS, JavaScript, and application logic. Text-only; pair it with a vision-capable model for screenshot-based design review.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/google/FFFFFF" alt="Google logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Gemma 4 E4B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
+                                    <p>— alternative compact multimodal model to compare for visual understanding, reasoning, and agent/tool workflows. Test its actual frontend output against Qwen rather than assuming benchmark scores translate to better visual design.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/mistral/FFFFFF" alt="Mistral AI logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Devstral Small 2 (24B)</strong><span class="version-tag model-fit-tag model-fit-not-practical">Not practical</span></div>
+                                    <p><strong>Stretch / not a first install:</strong> Devstral Small 2 (24B, about 15GB) is specifically aimed at agentic software engineering and multi-file codebase work, but is too large to be a comfortable fit on the current 8GB GPU. Revisit if the hardware changes or CPU offload proves acceptable.</p>
+                                </div>
+                            </li>
                         </ul>
-                        <p><strong>Stretch / not a first install:</strong> Devstral Small 2 (24B, about 15GB) is specifically aimed at agentic software engineering and multi-file codebase work, but is too large to be a comfortable fit on the current 8GB GPU. Revisit if the hardware changes or CPU offload proves acceptable.</p>
                         <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener noreferrer">Qwen3.5 ↗</a><a href="https://ollama.com/library/qwen2.5-coder" target="_blank" rel="noopener noreferrer">Qwen Coder ↗</a><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener noreferrer">Gemma 4 ↗</a><a href="https://ollama.com/library/devstral-small-2" target="_blank" rel="noopener noreferrer">Devstral Small 2 ↗</a></div>
                     </article>
                     <article class="local-model-card local-model-card-llama">
@@ -233,7 +263,7 @@
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
                                 <div class="local-model-entry-body">
-                                    <div class="local-model-entry-title"><strong>Qwen3.5-9B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial</span></div>
+                                    <div class="local-model-entry-title"><strong>Qwen3.5-9B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
                                     <p>Higher-capacity multimodal step-up for deeper reasoning, screenshot interpretation, and coding. Worth comparing for design decisions and dashboard analysis, but expect a tighter memory budget, shorter context, and likely CPU/RAM offload. Verify that the selected GGUF includes a compatible vision projector; available conversions are community-published.</p>
                                     <div class="agent-links"><a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/byteshape/Qwen3.5-9B-GGUF" target="_blank" rel="noopener noreferrer">Community GGUF ↗</a></div>
                                 </div>
@@ -241,7 +271,7 @@
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
                                 <div class="local-model-entry-body">
-                                    <div class="local-model-entry-title"><strong>Qwen2.5-Coder-7B-Instruct</strong><span class="version-tag model-fit-tag model-fit-worth">Worth</span></div>
+                                    <div class="local-model-entry-title"><strong>Qwen2.5-Coder-7B-Instruct</strong><span class="version-tag model-fit-tag model-fit-worth">Worth testing</span></div>
                                     <p>Dedicated coding comparison for HTML, CSS, JavaScript, debugging, and refactoring. Useful as the implementation-focused counterpart to a vision model; it is text-only, so don't use it as the sole candidate for screenshot-based UX critique. Qwen publishes a GGUF build with multiple quantizations.</p>
                                     <div class="agent-links"><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF" target="_blank" rel="noopener noreferrer">Official GGUF ↗</a></div>
                                 </div>
