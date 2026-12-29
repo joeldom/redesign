@@ -53,7 +53,7 @@ The active sandbox lives at [`redesign/sandbox`](https://github.com/joeldom/rede
 | vidjs | Experiment | [vidjs](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/vidjs/) | [vidjs](https://joeldom.github.io/redesign/sandbox/vidjs/) |
 | viewer | System / Experiment | [viewer](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/viewer/) | [viewer](https://joeldom.github.io/redesign/sandbox/viewer/) |
 | writing | Experiment | [writing](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/writing/) | [writing](https://joeldom.github.io/redesign/sandbox/writing/) |
-| wrapped | Experiment / annual archive | [wrapped](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/wrapped/) | [2026 Wrapped](https://joeldom.github.io/redesign/sandbox/wrapped/) |
+| wrapped | Experiment / annual archive | [wrapped](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/wrapped/) | [Time Capsule](https://joeldom.github.io/redesign/sandbox/wrapped/) |
 | resume-v4 | External experiment / smoke test | [v4](https://github.com/joeldom/resume/tree/master/v4/) | [Scale Diagnostics](https://joeldom.github.io/resume/v4/) |
 | Index | Template | [index](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/index/) | [Index](https://joeldom.github.io/redesign/sandbox/index/) |
 | Nav | Experiment | [Nav](https://github.com/joeldom/redesign/tree/gh-pages/sandbox/nav/) | [Nav](https://joeldom.github.io/redesign/sandbox/nav/) |
@@ -93,9 +93,11 @@ KUMO / 雲血 is the current example. Since KUMO has been integrated into the to
 
 Promotion is a deliberate decision, not an automatic consequence of a prototype becoming useful. Before promotion, compare the candidate snapshot with the current main and portable implementations, document the intended behavior, and verify the integration paths.
 
-## 2026 Wrapped
+## Time Capsule
 
-[2026 Wrapped](https://joeldom.github.io/redesign/sandbox/wrapped/) is a personal time-capsule experiment combining a Kickstarter-style month-by-month timeline with curated favorites, memories, and artifacts. Its first pass includes a sourced public-events research ledger and prompts for personal collections; private material must stay out of the public GitHub Pages repository until a private storage and access model exists. See [the project README](https://github.com/joeldom/redesign/blob/gh-pages/sandbox/wrapped/README.md).
+[Time Capsule](https://joeldom.github.io/redesign/sandbox/wrapped/)
+
+ is a personal time-capsule experiment combining a Kickstarter-style month-by-month timeline with curated favorites, memories, and artifacts. Its first pass includes a sourced public-events research ledger and prompts for personal collections; private material must stay out of the public GitHub Pages repository until a private storage and access model exists. See [the project README](https://github.com/joeldom/redesign/blob/gh-pages/sandbox/wrapped/README.md).
 
 ## Future-state concepts
 
