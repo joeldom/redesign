@@ -580,6 +580,37 @@
       "origin": "generated"
     },
     {
+      "id": "apr-pittsburgh-nfl-draft",
+      "date": "2026-04-23",
+      "dateLabel": "April 23–25, 2026",
+      "month": 4,
+      "category": "Places",
+      "type": "event",
+      "origin": "curated",
+      "title": "Pittsburgh hosts the NFL Draft",
+      "summary": "The 2026 NFL Draft brings a massive three-day event to Pittsburgh, with its main stage on the North Shore and fan activities spread across Downtown and Point State Park.",
+      "detail": "The event's footprint was on the North Shore and Downtown, but the traffic impact reached much farther. From the South Hills and Crafton, the disruption was felt through tunnel and bridge closures, with congestion backing up along the westbound corridor toward the airport. A reminder that a major event in one part of the city can affect commutes well beyond its immediate footprint.",
+      "tags": [
+        "NFL Draft",
+        "Pittsburgh",
+        "North Shore",
+        "South Hills",
+        "Crafton",
+        "traffic"
+      ],
+      "links": [
+        {
+          "label": "Visit Pittsburgh · Draft dates and locations",
+          "url": "https://www.visitpittsburgh.com/nfl-draft-pittsburgh/nfl-draft-central/faq/"
+        },
+        {
+          "label": "PennDOT · Road closures and detours",
+          "url": "https://www.pa.gov/agencies/penndot/news-and-media/newsroom/district-11/2026/schedule-update--nfl-draft-road-closures--penndot-announces"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "apr-smash-bros-27",
       "date": "2026-04-26",
       "dateLabel": "April 26, 2026 · 27th anniversary",
