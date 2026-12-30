@@ -8,6 +8,8 @@
     const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
     let data = null;
     let activeChip = "";
+    let sameDayOnly = false;
+    let detailedMode = false;
     const ACTUAL_ALL = "__actual_all__";
 
     const chartPalette = ["#8ea6ff","#ff8b68","#c49aff","#7fd1bd","#e8c76a","#e98ab4","#82b6e8","#a9bd8c","#d5a0ff","#e0a17c","#8bd0e5","#c4c9d4","#f0a4a4"];
@@ -78,7 +80,9 @@
         $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
             '<button class="category-chip" type="button" data-category="' + ACTUAL_ALL + '" aria-pressed="false">Actual All</button>' +
             data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
-            '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("");
+            '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("") +
+            '<button class="category-chip category-chip--utility" type="button" data-action="same-day" aria-pressed="false">Same Day</button>' +
+            '<button class="category-chip category-chip--utility" type="button" data-action="detailed" aria-pressed="false">Detailed</button>';
     }
 
     function linksMarkup(links) {
@@ -161,19 +165,21 @@
         return '<div class="wrapped-media-grid">' + items.join("") + '</div>';
     }
 
-    function timelineCard(item, side) {
+    function timelineCard(item, side, expanded) {
         const detailId = "wrapped-detail-" + escapeHTML(item.id);
         const tags = (item.tags || []).map(tag => '<span class="wrapped-tag">' + escapeHTML(tag) + '</span>').join("");
         const media = mediaMarkup(item.media);
         const detailContent = (item.detail ? '<p>' + escapeHTML(item.detail) + '</p>' : '') +
             media + linksMarkup(item.links);
         const hasExpandableContent = Boolean(detailContent);
-        const detail = hasExpandableContent ? '<button class="wrapped-context-dot" type="button" aria-label="Open context for ' +
-            escapeHTML(item.title) + '" title="Open item context" aria-expanded="false" aria-controls="' +
+        const detail = hasExpandableContent ? '<button class="wrapped-context-dot" type="button" aria-label="' +
+            (expanded ? "Close context for " : "Open context for ") + escapeHTML(item.title) +
+            '" title="Toggle item context" aria-expanded="' + String(Boolean(expanded)) + '" aria-controls="' +
             detailId + '" data-detail="' + escapeHTML(item.id) + '"><span aria-hidden="true"></span></button>' +
-            '<button class="wrapped-detail-toggle" type="button" aria-expanded="false" aria-controls="' +
-            detailId + '" data-detail="' + escapeHTML(item.id) + '">More context</button>' +
-            '<div class="wrapped-detail" id="' + detailId + '" hidden>' + detailContent + '</div>' : '';
+            '<button class="wrapped-detail-toggle" type="button" aria-expanded="' + String(Boolean(expanded)) +
+            '" aria-controls="' + detailId + '" data-detail="' + escapeHTML(item.id) + '">' +
+            (expanded ? "Less context" : "More context") + '</button>' +
+            '<div class="wrapped-detail" id="' + detailId + '"' + (expanded ? '' : ' hidden') + '>' + detailContent + '</div>' : '';
         side = side || "right";
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
             '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
@@ -190,6 +196,8 @@
         const actualAll = activeChip === ACTUAL_ALL;
         const category = actualAll ? "" : (activeChip || $("#timeline-category").value);
         const month = $("#timeline-month").value;
+        const sameDayCounts = new Map();
+        data.timeline.forEach(item => sameDayCounts.set(item.date, (sameDayCounts.get(item.date) || 0) + 1));
         const orderedTimeline = [...data.timeline].sort((a, b) =>
             String(a.date || "9999").localeCompare(String(b.date || "9999"))
         );
@@ -197,7 +205,8 @@
             (actualAll || !(item.tags || []).some(tag => String(tag).toLowerCase() === "nsfw")) &&
             (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
-            (!month || String(item.month) === month)
+            (!month || String(item.month) === month) &&
+            (!sameDayOnly || (sameDayCounts.get(item.date) || 0) > 1)
         );
 
         if (!visible.length) {
@@ -216,11 +225,13 @@
                 html += '<div class="timeline__divider timeline__divider--month"><div class="timeline__divider_content">' +
                     monthNames[currentMonth - 1] + '</div></div>';
             }
-            html += timelineCard(item, index % 2 === 0 ? "right" : "left");
+            html += timelineCard(item, index % 2 === 0 ? "right" : "left", detailedMode);
         });
 
         $("#timeline-items").innerHTML = html;
         $("#timeline-filter-count").textContent = visible.length + " of " + data.timeline.length + " shown";
+        $("#category-chips [data-action='same-day']").setAttribute("aria-pressed", String(sameDayOnly));
+        $("#category-chips [data-action='detailed']").setAttribute("aria-pressed", String(detailedMode));
     }
 
     function renderCollections() {
@@ -265,8 +276,18 @@
         toggleTimelineContext(article);
     });
     $("#category-chips").addEventListener("click", event => {
-        const button = event.target.closest("[data-category]");
+        const button = event.target.closest("[data-category], [data-action]");
         if (!button) return;
+        if (button.dataset.action === "same-day") {
+            sameDayOnly = !sameDayOnly;
+            renderTimeline();
+            return;
+        }
+        if (button.dataset.action === "detailed") {
+            detailedMode = !detailedMode;
+            renderTimeline();
+            return;
+        }
         activeChip = button.dataset.category;
         $("#timeline-category").value = activeChip === ACTUAL_ALL ? "" : activeChip;
         $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
