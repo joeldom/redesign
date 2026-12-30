@@ -30,7 +30,7 @@
     let monthlyChart = null;
     function chartColors(theme = activeChartTheme) {
         const values = chartThemes[theme] || chartThemes.signal;
-        const styles = getComputedStyle(document.documentElement);
+        const styles = getComputedStyle($("#wrapped") || document.documentElement);
         return values.map(value => value.startsWith("var(")
             ? (styles.getPropertyValue(value.slice(4, -1)).trim() || "#1a3acc")
             : value);
