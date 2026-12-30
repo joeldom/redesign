@@ -1096,3 +1096,15 @@ iframe body.vc-init {
     #wrapped .discord-games-heading { align-items: flex-start; }
     #wrapped .discord-game-info { padding: 11px; }
 }
+
+/* Game tiles: cards expand in place; store links remain secondary actions. */
+#wrapped .discord-game-card { cursor: default; }
+#wrapped .discord-game-card:hover { transform: none; }
+#wrapped .discord-game-details { width: 100%; margin-top: 8px; color: #aeb9cc; font-size: 1.05rem; }
+#wrapped .discord-game-details summary { color: #8ea6ff; cursor: pointer; font-size: 1.05rem; }
+#wrapped .discord-game-details p { margin: 8px 0; line-height: 1.5; }
+#wrapped .discord-game-details a { display: inline-block; margin-top: 3px; color: #8ea6ff; }
+#wrapped .discord-game-note { color: #8996b0; font-size: .95rem; }
+#wrapped .discord-other-games-heading { margin-top: 42px; }
+#wrapped .discord-game-card--text, #wrapped .discord-game-card--text .discord-game-info { min-height: 135px; }
+#wrapped .discord-game-card--text strong { font-size: 1.2rem; }
