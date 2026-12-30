@@ -1552,7 +1552,7 @@ label {
 
 /* Keep the quick lookup aligned with the High level heading, above the register status. */
 .overview-heading {
-    align-items: flex-start;
+    align-items: flex-end;
 }
 .overview-heading-tools {
     display: flex;
