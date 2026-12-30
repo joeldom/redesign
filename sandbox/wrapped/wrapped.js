@@ -209,6 +209,9 @@
             (!sameDayOnly || (sameDayCounts.get(item.date) || 0) > 1)
         );
 
+        $("#category-chips [data-action='same-day']").setAttribute("aria-pressed", String(sameDayOnly));
+        $("#category-chips [data-action='detailed']").setAttribute("aria-pressed", String(detailedMode));
+
         if (!visible.length) {
             $("#timeline-items").innerHTML = '<p class="timeline-empty">No moments match those filters. Try another category or clear the search.</p>';
             $("#timeline-filter-count").textContent = "0 shown";
@@ -230,8 +233,6 @@
 
         $("#timeline-items").innerHTML = html;
         $("#timeline-filter-count").textContent = visible.length + " of " + data.timeline.length + " shown";
-        $("#category-chips [data-action='same-day']").setAttribute("aria-pressed", String(sameDayOnly));
-        $("#category-chips [data-action='detailed']").setAttribute("aria-pressed", String(detailedMode));
     }
 
     function renderCollections() {
