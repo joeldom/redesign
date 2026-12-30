@@ -1366,3 +1366,48 @@ iframe body.vc-init {
 #wrapped .discord-other-games-grid .discord-game-info strong {
     font-size: 1.15rem;
 }
+
+/* Chart palette tokens — aligned with the existing Wrapped/style-guide palette. */
+#wrapped {
+    --chart-color-1: #1a3acc;
+    --chart-color-2: #ff6f3f;
+    --chart-color-3: #14e158;
+    --chart-color-4: #ab1acc;
+    --chart-color-5: #ccab1a;
+    --chart-color-6: #00a6c8;
+    --chart-color-7: #e02020;
+    --chart-color-8: #84017e;
+    --chart-color-9: #648476;
+    --chart-color-10: #f08a24;
+    --chart-color-11: #3b82f6;
+    --chart-color-12: #a3c900;
+    --chart-color-13: #e34b8d;
+}
+#wrapped .chart-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 .65rem;
+}
+#wrapped .chart-theme-select {
+    appearance: none;
+    min-height: 30px;
+    padding: .25rem 1.8rem .25rem .65rem;
+    border: 1px solid rgba(224, 233, 254, .2);
+    border-radius: 4px;
+    background-color: #111722;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23e0e9fe' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .55rem center;
+    color: var(--cool-blue, #e0e9fe);
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+#wrapped .chart-theme-select:hover,
+#wrapped .chart-theme-select:focus-visible {
+    border-color: var(--brand-blue, #1a3acc);
+    outline: none;
+}
+@media (max-width: 520px) {
+    #wrapped .chart-tools { margin-bottom: .4rem; }
+}
