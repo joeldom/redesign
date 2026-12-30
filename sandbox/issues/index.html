@@ -329,6 +329,106 @@
                     <div><strong>Hardware note</strong><p>The current desktop has 32GB system RAM and an 8GB RX 5700 XT. Start with quantized 3B–4B class models and modest context; test 7B–9B only after measuring VRAM, RAM, context-cache use, and token speed. The AMD card makes Vulkan/backend compatibility a first-class test—do not assume CUDA or ROCm instructions apply unchanged on Windows.</p></div>
                     <div><strong>Later model tracks</strong><p>Keep image generation, image editing, video generation, and vision-based screenshot review as separate tracks. They have different model families, runtimes, and hardware requirements from text/code inference.</p></div>
                 </div>
+                <details class="local-model-deep-dive">
+                    <summary>
+                        <span><strong>Local model notes</strong><small>Model development, training, adapters, distillation &amp; deployment</small></span>
+                        <span class="local-model-deep-dive-indicator" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="local-model-deep-dive-content">
+                        <p class="local-model-deep-dive-intro">The shortlist above is about choosing a model that runs well on the current machine. These notes describe what can happen after that: building skills around a base model, selectively changing its weights, and eventually producing a smaller or more focused model for everyday use. Growing capability does not have to mean continually increasing the model's size.</p>
+
+                        <h4>Model development structure</h4>
+                        <p class="local-model-diagram-caption">A practical starting architecture: keep the base model stable, add only the capabilities needed for a task, and load or retrieve the relevant pieces when they're useful.</p>
+                        <div class="local-model-flow" aria-label="Model development structure">
+                            <div class="local-model-flow-node local-model-flow-base">
+                                <span class="local-model-flow-kicker">Foundation</span>
+                                <strong>Base model</strong>
+                                <p>The core pretrained weights. Choose for reasoning, coding, vision support, license, runtime compatibility, and hardware fit.</p>
+                            </div>
+                            <div class="local-model-flow-connector" aria-hidden="true">↓</div>
+                            <div class="local-model-flow-branches">
+                                <div class="local-model-flow-node">
+                                    <span class="local-model-flow-kicker">Learned behavior</span>
+                                    <strong>Skill adapters</strong>
+                                    <p>Small LoRA adapters for focused skills such as UI/UX critique, frontend implementation, or data analysis.</p>
+                                </div>
+                                <div class="local-model-flow-node">
+                                    <span class="local-model-flow-kicker">External knowledge</span>
+                                    <strong>Knowledge library / RAG</strong>
+                                    <p>Project files, documentation, examples, and reference material retrieved when relevant instead of baked into model weights.</p>
+                                </div>
+                                <div class="local-model-flow-node">
+                                    <span class="local-model-flow-kicker">Instructions</span>
+                                    <strong>System prompt / Modelfile</strong>
+                                    <p>Role, response conventions, templates, parameters, and reusable operating instructions. These guide behavior without retraining weights.</p>
+                                </div>
+                            </div>
+                            <div class="local-model-flow-connector" aria-hidden="true">↓</div>
+                            <div class="local-model-flow-node local-model-flow-output">
+                                <span class="local-model-flow-kicker">At inference time</span>
+                                <strong>Task-specific model setup</strong>
+                                <p>Run the base with the relevant adapter and retrieved context. Keep unrelated adapters and information out of the active request when they aren't needed.</p>
+                            </div>
+                        </div>
+
+                        <div class="local-model-deep-dive-grid">
+                            <article>
+                                <h4>Ways to add capability</h4>
+                                <ul>
+                                    <li><strong>System prompt / Modelfile:</strong> define role, instructions, formatting, examples, and runtime parameters. Very lightweight, but it does not teach new knowledge into the weights.</li>
+                                    <li><strong>RAG:</strong> store knowledge outside the model and retrieve relevant passages at request time. Good for changing project documentation and facts that need to stay current.</li>
+                                    <li><strong>LoRA fine-tuning:</strong> train a compact adapter on curated examples to change a model's behavior for a repeatable skill. It is usually much smaller than a full model checkpoint.</li>
+                                    <li><strong>Full fine-tuning:</strong> update the model's weights directly. More demanding in compute, memory, storage, and training data; not the first step for this machine.</li>
+                                </ul>
+                            </article>
+                            <article>
+                                <h4>Adapters, merging &amp; model lineage</h4>
+                                <p>A LoRA adapter learns a set of weight adjustments rather than replacing the whole base model. It can remain separate and be loaded for a particular task, or be merged into a compatible base checkpoint to create a standalone variant.</p>
+                                <p>Merging makes deployment simpler, but it does not mean the learned information disappears or becomes free. Keep the original base and adapter as versioned assets so experiments can be reversed and compared. Multiple adapters can be combined in some workflows, but compatibility and conflicting behaviors must be tested.</p>
+                            </article>
+                            <article>
+                                <h4>Keeping the footprint under control</h4>
+                                <ul>
+                                    <li><strong>Quantization:</strong> store weights at lower precision (for example, 8-bit or 4-bit) to reduce memory use, with possible quality tradeoffs.</li>
+                                    <li><strong>Adapter rank:</strong> smaller LoRA ranks generally reduce adapter size and capacity.</li>
+                                    <li><strong>Selective loading:</strong> activate only the adapter and retrieval context needed for the current task.</li>
+                                    <li><strong>Context budgeting:</strong> context length and KV cache also consume memory; model-file size is not the whole runtime footprint.</li>
+                                    <li><strong>Pruning:</strong> remove selected weights or structures only with careful testing; careless pruning can damage capability.</li>
+                                </ul>
+                            </article>
+                            <article>
+                                <h4>Distillation: development model → production model</h4>
+                                <p>A larger or more capable development model can act as a teacher. Use selected, reviewed examples of its strongest behavior to train a smaller student model to reproduce the outputs that matter. The student learns those behaviors; it does not automatically inherit every capability or parameter from the teacher.</p>
+                                <p>This creates a possible path from an experimental model with adapters and tools to a leaner production model that is faster and easier to run locally. Distillation can lose nuance or fail to transfer skills, so compare the student against the teacher on held-out tasks before replacing anything.</p>
+                            </article>
+                        </div>
+
+                        <h4>Development-to-production loop</h4>
+                        <ol class="local-model-development-loop">
+                            <li><strong>Select a base:</strong> establish a reliable baseline for code, visual understanding, reasoning, and actual task performance.</li>
+                            <li><strong>Build the knowledge layer:</strong> connect project documentation and approved examples through retrieval before deciding that facts need to be trained into weights.</li>
+                            <li><strong>Train focused adapters:</strong> use curated examples and corrections for skills where prompting and retrieval aren't enough.</li>
+                            <li><strong>Evaluate and preserve:</strong> run repeatable tests, check for regressions and forgetting, and keep the base, datasets, adapters, and results versioned.</li>
+                            <li><strong>Package selectively:</strong> keep adapters separate for flexibility, or merge successful ones when a standalone model is useful.</li>
+                            <li><strong>Optimize for deployment:</strong> quantize, tune context and offload, and optionally distill a smaller student for everyday use.</li>
+                        </ol>
+
+                        <div class="local-model-development-note">
+                            <strong>Development model vs. production model</strong>
+                            <p>The development model is the experimental workspace: it may be larger, use several tools or adapters, and help generate and review training examples. The production model is the tested deployment target: it should be as small and efficient as practical while reliably passing the tasks that matter. They do not need to be the same checkpoint.</p>
+                        </div>
+
+                        <h4>How this informs the model shortlist</h4>
+                        <p>Don't select a base model on parameter count or benchmark rank alone. Test the same representative work on each candidate: repository changes, responsive UI implementation, screenshot critique, dashboard/data visualization, and instruction following. Record output quality alongside VRAM, system RAM, context length, tokens per second, stability, and setup friction. A smaller model that performs reliably and leaves room for adapters and context may be a better foundation than a larger model that consumes the entire machine.</p>
+                        <p class="local-model-deep-dive-caution">Training and merging are later-stage options, not prerequisites for getting started. Neither Ollama nor llama.cpp is a complete training framework; they primarily run models. Training adapters or full checkpoints generally happens in a separate training stack, after which compatible artifacts can be loaded or imported into an inference runtime.</p>
+                        <div class="agent-links local-model-reference-links">
+                            <a href="https://docs.ollama.com/modelfile" target="_blank" rel="noopener noreferrer">Ollama Modelfile ↗</a>
+                            <a href="https://docs.ollama.com/import" target="_blank" rel="noopener noreferrer">Ollama model &amp; adapter import ↗</a>
+                            <a href="https://github.com/ggml-org/llama.cpp/blob/master/examples/llama.cpp/README.md" target="_blank" rel="noopener noreferrer">llama.cpp ↗</a>
+                            <a href="https://huggingface.co/docs/peft/index" target="_blank" rel="noopener noreferrer">Hugging Face PEFT / LoRA ↗</a>
+                        </div>
+                    </div>
+                </details>
             </section>
 
             <section class="agent-workflow" aria-labelledby="agent-workflow-title">
