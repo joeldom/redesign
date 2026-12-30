@@ -24,7 +24,7 @@
             [experiments.length,"Experiments"]
         ].map(([value,label]) => '<div class="issue-stat"><span class="issue-stat-value">' + value +
             '</span><span class="issue-stat-label">' + label + '</span></div>').join("");
-        $("#item-count").textContent = items.length + " tracked items";
+        $("#item-count").textContent = items.length + " tracked";
         $("#updated-label").textContent = data.meta.label || "Working draft";
     }
     function itemMarkup(item) {
@@ -80,7 +80,7 @@
             const hasVisible = [...stream.querySelectorAll(".work-item")].some(item => !item.hidden);
             stream.hidden = !hasVisible;
         });
-        $("#filter-count").textContent = visible + " items shown";
+        $("#filter-count").textContent = visible + " shown";
     }
 
     // Expand/collapse a work item's context and optional live preview.
