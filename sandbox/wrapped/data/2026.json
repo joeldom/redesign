@@ -1971,6 +1971,46 @@
         }
       ],
       "status": "researched"
+    },
+    {
+      "id": "dec-us-strikes-cuba",
+      "date": "2026-12-28",
+      "dateLabel": "December 28–29, 2026",
+      "month": 12,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "The United States launches airstrikes on Cuba",
+      "summary": "U.S. forces strike a naval shipyard in Havana, marking a sharp escalation in the confrontation between Washington and Havana. The Trump administration says the target was tied to a Cuban drone and missile program; Cuba denies posing an offensive threat and condemns the attack.",
+      "detail": "The strikes hit a naval shipyard in Havana on December 28. The U.S. government described the operation as targeting weapons facilities and claimed Cuba's developing drone and missile capabilities threatened the United States, but it has not publicly substantiated an imminent threat. Reuters reported that Cuban workers described the port facility as producing household goods and that the site's output could not be independently verified. Cuba condemned the strikes as an international crime, severed remaining diplomatic relations with Washington, and ordered U.S. diplomats to leave. On December 29, the dispute moved to an emergency United Nations Security Council meeting as governments and lawmakers questioned the legal basis for the operation and warned of further escalation. This is a developing story: keep the U.S. rationale, Cuba's account, and independently verified facts distinct as more reporting emerges.",
+      "tags": [
+        "Cuba",
+        "United States",
+        "Havana",
+        "airstrikes",
+        "Trump administration",
+        "geopolitics",
+        "developing"
+      ],
+      "links": [
+        {
+          "label": "Associated Press · strikes and diplomatic rupture",
+          "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+        },
+        {
+          "label": "Reuters · questions over the U.S. justification (Dec 29)",
+          "url": "https://www.reuters.com/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/"
+        },
+        {
+          "label": "NBC News · live updates and UN response (Dec 29)",
+          "url": "https://www.nbcnewyork.com/news/national-international/live-updates-trump-cuba-attack-scrutiny-congress-world/6589488/"
+        },
+        {
+          "label": "Reuters · international-law experts challenge legality",
+          "url": "https://www.reuters.com/legal/government/more-than-100-law-experts-say-letter-us-attack-cuba-was-manifestly-unlawful-2026-12-29/"
+        }
+      ],
+      "status": "developing"
     }
   ],
   "prompts": [
