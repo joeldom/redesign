@@ -65,10 +65,11 @@
         }).join("");
         applyFilters();
     }
-    function applyFilters() {
-        const query = $("#issue-search").value.trim().toLowerCase();
-        const type = $("#type-filter").value;
-        const stage = $("#status-filter").value;
+    function applyFilters(queryOverride) {
+        const quickMode = document.body.classList.contains("quick-lookup-active");
+        const query = (typeof queryOverride === "string" ? queryOverride : $("#issue-search").value).trim().toLowerCase();
+        const type = quickMode ? "" : $("#type-filter").value;
+        const stage = quickMode ? "" : $("#status-filter").value;
         let visible = 0;
         document.querySelectorAll(".work-item").forEach(item => {
             const match = (!query || item.dataset.search.includes(query)) &&
@@ -81,7 +82,53 @@
             stream.hidden = !hasVisible;
         });
         $("#filter-count").textContent = visible + " shown";
+        const quickCount = $("#quick-filter-count");
+        if (quickCount && quickMode) {
+            quickCount.textContent = visible + (visible === 1 ? " matching item" : " matching items");
+        }
     }
+
+    // Quick lookup is deliberately separate from the full backlog search.
+    // A printable key pressed anywhere on the page transfers focus here and
+    // starts the lookup immediately; Escape clears the quick mode.
+    const quickSearch = $("#quick-search");
+    const quickClear = $("#quick-search-clear");
+    function updateQuickLookup() {
+        const query = quickSearch.value.trim();
+        const active = Boolean(query);
+        document.body.classList.toggle("quick-lookup-active", active);
+        quickClear.hidden = !active;
+        if (active) {
+            applyFilters(query);
+        } else {
+            applyFilters();
+            $("#quick-filter-count").textContent = "Type to jump straight to an issue, feature, or experiment.";
+        }
+    }
+    quickSearch.addEventListener("input", updateQuickLookup);
+    quickClear.addEventListener("click", () => {
+        quickSearch.value = "";
+        updateQuickLookup();
+        quickSearch.focus();
+    });
+    quickSearch.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            quickSearch.value = "";
+            updateQuickLookup();
+            quickSearch.blur();
+            event.preventDefault();
+        }
+    });
+    document.addEventListener("keydown", event => {
+        if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.key.length !== 1 || /\\s/.test(event.key)) return;
+        const target = event.target;
+        if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) return;
+        quickSearch.focus();
+        quickSearch.value = event.key;
+        updateQuickLookup();
+        event.preventDefault();
+    }, true);
 
     // Expand/collapse a work item's context and optional live preview.
     $("#workstreams").addEventListener("click", event => {
@@ -152,7 +199,7 @@
         });
     }
 
-    $("#issue-search").addEventListener("input", applyFilters);
+    $("#issue-search").addEventListener("input", () => applyFilters());
     $("#type-filter").addEventListener("change", applyFilters);
     $("#status-filter").addEventListener("change", applyFilters);
     fetch(DATA_URL, { credentials: "same-origin" })
