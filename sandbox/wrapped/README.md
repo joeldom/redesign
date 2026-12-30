@@ -33,6 +33,15 @@ Keep the data model flexible. Every entry should be able to exist on its own and
 
 Artifacts can attach to Events, Selections, Themes, or People. A favorite song can be a Selection with an album-cover image and a Spotify link; a clip can be an Artifact attached to a particular month or inside-joke; a trip can be an Event with several photos.
 
+### Temporary X embed experiment — review before keeping
+
+**Status: provisional / may revert.** The February 27 Resident Evil Requiem entry is intentionally duplicated for a side-by-side test of the Grace Ashcroft post from @LuxBoutiqueAI:
+
+- Original entry, `feb-requiem`: retains the existing X post iframe renderer.
+- Test entry, `feb-requiem-embed-test`: uses the supplied X blockquote embed markup and loads `https://platform.x.com/widgets.js`.
+
+This is a comparison, not a permanent content decision. Check the visual quality, loading behavior, responsiveness, and whether the native embed is reliable. The number of posts for which we can obtain full embed code is unknown. If maintaining embed code per post is impractical, revert the duplicate/test entry and keep the iframe renderer as the consistent fallback; the existing `tweet` media type remains supported. The duplicate is tagged **Embed test · review / revert** in the timeline so it is easy to identify and remove.
+
 ### Media container
 
 Media belongs inside an entry's `media` object. Keep the original source in `src`; the renderer decides how to present it based on `type`. An entry can hold multiple media items, so a single moment can contain a YouTube clip, a 7TV emote, screenshots, and GIFs together. The card stays compact until its **Show details & media** control is opened.
@@ -74,7 +83,8 @@ Media belongs inside an entry's `media` object. Keep the original source in `src
 Supported media types in this renderer:
 - `youtube` / `video`: `src` is a YouTube watch, short, embed, or youtu.be URL. The renderer extracts the video ID and embeds it using YouTube's privacy-enhanced domain.
 - `emote`, `gif`, `image`: `src` is a direct HTTPS image URL. For 7TV, use the CDN image URL as `src` and keep the emote's 7TV page in `sourceUrl`.
-- `tweet`, `twitter`, `x`: `src` is the original X/Twitter post URL (for example, `https://x.com/account/status/POST_ID`). The renderer extracts the post ID and embeds the post; if `sourceUrl` is omitted, the original post URL is automatically shown below it.
+- `tweet`, `twitter`, `x`: `src` is the original X/Twitter post URL (for example, `https://x.com/account/status/POST_ID`). The renderer uses the lightweight post iframe; if `sourceUrl` is omitted, the original post URL is automatically shown below it.
+- `tweet-embed`: experimental native X blockquote embed. Supply `text`, `author`, `dateLabel`, and `sourceUrl`; the page loads X widgets to transform the blockquote. This is currently a one-off test, not yet the default approach.
 - Optional `title`, `alt`, `caption`, and `sourceUrl` provide accessible labels, context, and an original-source link.
 
 The container is intentionally provider-extensible: a future provider can add a renderer without changing the entry shape. Only HTTPS media sources are rendered; unsupported or malformed items are skipped. The current page is a public static prototype, so do not place private or account-restricted media URLs in the repository. Prefer stable, publicly accessible media URLs or locally hosted assets.

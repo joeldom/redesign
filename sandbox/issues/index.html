@@ -68,10 +68,10 @@
             <h1 id="page-title">Issues <em>&amp; Work.</em></h1>
             <p class="lede">A living view of what is being built, what needs attention, and what is still taking shape. Workstreams hold the larger goals; individual tasks and issues live underneath them.</p>
             <div class="issues-intro-links">
+                <a href="#agents">Agents ↓</a>
                 <a href="#priorities">Current priorities ↓</a>
                 <a href="https://joeldom.github.io/redesign/sandbox/index/">Site Index ↗</a>
                 <a href="#references">Project references ↓</a>
-                <a href="#agents">Agents ↓</a>
                 <a href="#submit-issue">Submit an issue ↓</a>
                 <a href="https://github.com/joeldom/redesign/blob/gh-pages/sandbox/issues/issues.txt">Original brief ↗</a>
             </div>
@@ -94,79 +94,10 @@
             <p class="issues-note">Priority is an ordering of attention, not a measure of work type. Severity is reserved for actual problems; a feature can be important without being an emergency.</p>
         </section>
 
-        <section class="catalog-section" id="priorities" aria-labelledby="priorities-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">01 / Ordered by attention</p>
-                    <h2 id="priorities-title">Backlog</h2>
-                </div>
-                <span class="count" id="item-count">Loading</span>
-            </div>
-            <div class="issues-toolbar">
-                <label style="display: none;" class="visually-hidden" for="issue-search">Search work items</label>
-                <input id="issue-search" type="search" placeholder="Search work, tags, descriptions…" autocomplete="off">
-                <label style="display: none;" class="visually-hidden" for="type-filter">Filter by work type</label>
-                <select id="type-filter">
-                    <option value="">All types</option>
-                    <option value="feature">Feature</option>
-                    <option value="enhancement">Enhancement</option>
-                    <option value="issue">Issue</option>
-                    <option value="experiment">Experiment</option>
-                    <option value="concept">Concept</option>
-                </select>
-                <label style="display: none;" class="visually-hidden" for="status-filter">Filter by status</label>
-                <select id="status-filter">
-                    <option value="">All stages</option>
-                    <option value="active">Active</option>
-                    <option value="planned">Planned</option>
-                    <option value="backlog">Backlog</option>
-                    <option value="review">Review</option>
-                </select>
-                <span id="filter-count" aria-live="polite"></span>
-            </div>
-            <div id="workstreams" class="workstream-list">
-                <p class="issues-loading">Loading the work register…</p>
-            </div>
-        </section>
-
-        <section class="catalog-section" id="model" aria-labelledby="model-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">02 / How to read the register</p>
-                    <h2 id="model-title">Definitions &amp; Dimensions</h2>
-                </div>
-            </div>
-            <div class="model-grid">
-                <article class="directory-card">
-                    <h3>Work type</h3>
-                    <p>Concept → Experiment → Issue → Enhancement → Feature describes the nature and maturity of an item. It is not a priority ladder.</p>
-                </article>
-                <article class="directory-card">
-                    <h3>Priority</h3>
-                    <p>P1–P4 orders attention across the whole workspace. It can change as dependencies, timing, and scope become clearer.</p>
-                </article>
-                <article class="directory-card">
-                    <h3>Severity</h3>
-                    <p>S1–S4 applies only to issues: how harmful or disruptive the problem is. A high-priority feature does not need an issue severity.</p>
-                </article>
-                <article class="directory-card">
-                    <h3>Stage</h3>
-                    <p>Planned, Active, Review, and Backlog describe where work stands. A parent workstream stays open until its own outcome is complete.</p>
-                </article>
-            </div>
-            <div class="taxonomy">
-                <div><strong>Concept</strong><span>An idea worth retaining; not yet a tangible build.</span></div>
-                <div><strong>Experiment</strong><span>A prototype or test used to learn what could work.</span></div>
-                <div><strong>Issue</strong><span>A specific problem with a reproducible context or use case.</span></div>
-                <div><strong>Enhancement</strong><span>An improvement or extension to something that exists.</span></div>
-                <div><strong>Feature</strong><span>A substantial capability or workstream with its own scope.</span></div>
-            </div>
-        </section>
-
         <section class="catalog-section agents-section" id="agents" aria-labelledby="agents-title">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">03 / Working team</p>
+                    <p class="eyebrow">01 / Working team</p>
                     <h2 id="agents-title">Agents</h2>
                 </div>
                 <span class="count">Core collaborators</span>
@@ -190,7 +121,7 @@
                     <p>General-purpose collaborator for coding, analysis, technical writing, planning, and implementation support.</p>
                     <p class="agent-model">Current model reference: <strong>GPT-6.3 Astra</strong></p>
                     <!-- AGENT SESSION SIGNATURE: When this agent completes a meaningful work session, update the datetime attribute and visible timestamp below. Use ISO 8601 with an explicit timezone offset in datetime; display as "Dec 17, 2026 · 12:31 AM EST". -->
-                    <p class="agent-session">Latest session: <time datetime="2026-12-17T00:31:00-05:00">Dec 17, 2026 · 12:31 AM EST</time><br/><br/></p>
+                    <p class="agent-session">Latest session: <time datetime="2026-12-26T22:39:02-05:00">Dec 26, 2026 · 10:39 PM EST</time><br/><br/></p>
                     <div class="agent-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a><a href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener noreferrer">Model lineup ↗</a><a href="https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt"
                             target="_blank" rel="noopener noreferrer">GitHub integration ↗</a></div>
                 </article>
@@ -258,6 +189,142 @@
                 </article>
             </div>
 
+            <section class="local-models" aria-labelledby="local-models-title">
+                <div class="local-models-heading">
+                    <p class="eyebrow">Local inference / Under evaluation</p>
+                    <h3 id="local-models-title">Local Models</h3>
+                </div>
+                <p class="local-models-intro">A second agent pool running on local hardware. Ollama and llama.cpp are inference runtimes, not model families: Ollama prioritizes a simple model-library and serving workflow, while llama.cpp offers lower-level GGUF inference and broad hardware/backend control. Model selection remains subject to hardware fit, speed, tool use, and the quality of the work it produces.</p>
+                <div class="local-model-grid">
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="Ollama logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Inference engine / easiest starting point</p><h4>Ollama</h4></div>
+                        </div>
+                        <p>Local model runtime and library. Use it to pull, serve, and compare models, then connect the local API to a coding agent or editor. These are the first models worth testing for frontend work, interface critique, and data-heavy UI.</p>
+                        <ul class="local-model-list local-model-candidates">
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen3.5 4B</strong><span class="version-tag model-fit-tag model-fit-good">Good first</span></div>
+                                    <p>— first install. Multimodal (image + text), tool-capable, and a more realistic starting point for an 8GB GPU. Useful for screenshot critique alongside HTML/CSS/JS iteration.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen3.5 9B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
+                                    <p>— quality step-up for coding, reasoning, and visual review. The listed Ollama download is roughly 6.6–7.6GB before runtime/context overhead, so treat it as a stretch test with a modest context and possible system-RAM offload rather than an assured full-VRAM fit.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen2.5-Coder 7B</strong><span class="version-tag model-fit-tag model-fit-worth">Worth testing</span></div>
+                                    <p>— code-specialist comparison model for writing, debugging, and refactoring HTML, CSS, JavaScript, and application logic. Text-only; pair it with a vision-capable model for screenshot-based design review.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/google/FFFFFF" alt="Google logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Gemma 4 E4B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
+                                    <p>— alternative compact multimodal model to compare for visual understanding, reasoning, and agent/tool workflows. Test its actual frontend output against Qwen rather than assuming benchmark scores translate to better visual design.</p>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/mistral/FFFFFF" alt="Mistral AI logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Devstral Small 2 (24B)</strong><span class="version-tag model-fit-tag model-fit-not-practical">Not practical</span></div>
+                                    <p><strong>Stretch / not a first install:</strong> Devstral Small 2 (24B, about 15GB) is specifically aimed at agentic software engineering and multi-file codebase work, but is too large to be a comfortable fit on the current 8GB GPU. Revisit if the hardware changes or CPU offload proves acceptable.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener noreferrer">Qwen3.5 ↗</a><a href="https://ollama.com/library/qwen2.5-coder" target="_blank" rel="noopener noreferrer">Qwen Coder ↗</a><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener noreferrer">Gemma 4 ↗</a><a href="https://ollama.com/library/devstral-small-2" target="_blank" rel="noopener noreferrer">Devstral Small 2 ↗</a></div>
+                    </article>
+                    <article class="local-model-card local-model-card-llama">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://raw.githubusercontent.com/ggml-org/llama-brand/master/logo/svg/icon/icon-dark.svg" alt="llama.cpp icon" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Inference engine / personally managed model stack</p><h4>llama.cpp</h4></div>
+                        </div>
+                        <p>Use llama.cpp as the model loader and runtime; the candidates below are the actual model weights to download as GGUF. The shortlist favors visual understanding plus front-end coding, with a separate code-agent specialist and larger stretch model. Fit tags describe practicality on the current 8GB RX 5700 XT / 32GB RAM system—not a universal quality ranking.</p>
+                        <ul class="local-model-list local-model-candidates">
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen3.5-4B</strong><span class="version-tag model-fit-tag model-fit-good">Good first</span></div>
+                                    <p>Compact multimodal generalist for screenshot reading, visual critique, reasoning, and everyday code iteration. A sensible first GGUF test; use a Q4 quant and include its separate vision projector (mmproj) for image input. Current GGUFs are community conversions, so check the converter, source revision, and projector pairing.</p>
+                                    <div class="agent-links"><a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/twoody/Qwen3.5-4B-GGUF" target="_blank" rel="noopener noreferrer">Community GGUF + mmproj ↗</a></div>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen3.5-9B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
+                                    <p>Higher-capacity multimodal step-up for deeper reasoning, screenshot interpretation, and coding. Worth comparing for design decisions and dashboard analysis, but expect a tighter memory budget, shorter context, and likely CPU/RAM offload. Verify that the selected GGUF includes a compatible vision projector; available conversions are community-published.</p>
+                                    <div class="agent-links"><a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/byteshape/Qwen3.5-9B-GGUF" target="_blank" rel="noopener noreferrer">Community GGUF ↗</a></div>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Qwen2.5-Coder-7B-Instruct</strong><span class="version-tag model-fit-tag model-fit-worth">Worth testing</span></div>
+                                    <p>Dedicated coding comparison for HTML, CSS, JavaScript, debugging, and refactoring. Useful as the implementation-focused counterpart to a vision model; it is text-only, so don't use it as the sole candidate for screenshot-based UX critique. Qwen publishes a GGUF build with multiple quantizations.</p>
+                                    <div class="agent-links"><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF" target="_blank" rel="noopener noreferrer">Official GGUF ↗</a></div>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/google/FFFFFF" alt="Google logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Gemma 4 E4B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
+                                    <p>Alternative multimodal model for image understanding, chart reading, and general reasoning. A useful head-to-head against Qwen for visual hierarchy and dashboard interpretation. E4B is the active-parameter tier, not the full GGUF file size; check the actual quantized download and vision support before loading.</p>
+                                    <div class="agent-links"><a href="https://huggingface.co/google/gemma-4-E4B" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/ggml-org/gemma-4-E4B-GGUF" target="_blank" rel="noopener noreferrer">ggml-org GGUF ↗</a></div>
+                                </div>
+                            </li>
+                            <li class="local-model-entry">
+                                <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/mistral/FFFFFF" alt="Mistral AI logo" loading="lazy">
+                                <div class="local-model-entry-body">
+                                    <div class="local-model-entry-title"><strong>Devstral Small 2 24B</strong><span class="version-tag model-fit-tag model-fit-not-practical">Not practical</span></div>
+                                    <p>Agentic software-engineering specialist aimed at multi-file changes, repository exploration, and tool-driven coding. It is a useful role-specific comparison—not the primary visual designer. At 24B it is a substantial CPU/RAM-offload experiment on this machine, not a practical first install.</p>
+                                    <div class="agent-links"><a href="https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512" target="_blank" rel="noopener noreferrer">Official model ↗</a><a href="https://huggingface.co/ggml-org/Devstral-Small-2-24B-Instruct-2512-GGUF" target="_blank" rel="noopener noreferrer">ggml-org GGUF ↗</a></div>
+                                </div>
+                            </li>
+                        </ul>
+                        <p class="local-model-runtime-note"><strong>Loading note:</strong> choose a Q4_K_M (or comparable) quant first, then tune context length and GPU layers against actual VRAM/RAM use. For multimodal candidates, confirm the GGUF and mmproj are a matched pair. GGUF compatibility and vision support can vary by conversion and llama.cpp build.</p>
+                        <div class="agent-links"><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md" target="_blank" rel="noopener noreferrer">Supported models ↗</a><a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md" target="_blank" rel="noopener noreferrer">Vision / multimodal guide ↗</a><a href="https://github.com/ggml-org/llama-brand" target="_blank" rel="noopener noreferrer">Official brand assets ↗</a></div>
+                    </article>
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Model family / primary shortlist</p><h4>Qwen</h4></div>
+                        </div>
+                        <p>Primary family to evaluate for code generation, repository work, reasoning, and multimodal UI feedback. Keep the small vision-capable general model and the code-specialist model as separate roles in the test set.</p>
+                        <div class="agent-links"><a href="https://huggingface.co/Qwen" target="_blank" rel="noopener noreferrer">Qwen on Hugging Face ↗</a><a href="https://ollama.com/search?q=qwen" target="_blank" rel="noopener noreferrer">Qwen in Ollama ↗</a></div>
+                    </article>
+                    <article class="local-model-card">
+                        <div class="local-model-head">
+                            <div class="agent-logo local-model-logo">
+                                <img src="https://cdn.simpleicons.org/huggingface/FFFFFF" alt="Hugging Face logo" width="48" height="48" loading="lazy">
+                            </div>
+                            <div><p class="agent-provider">Model discovery &amp; tooling</p><h4>Hugging Face</h4></div>
+                        </div>
+                        <p>Use the Hub to inspect model cards, licenses, quantizations, GGUF variants, benchmarks, and supported inference runtimes. Prefer the official model card and compatible quantization details over a model name alone.</p>
+                        <div class="agent-links"><a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Model Hub ↗</a><a href="https://huggingface.co/Qwen" target="_blank" rel="noopener noreferrer">Qwen organization ↗</a></div>
+                    </article>
+                </div>
+                <div class="local-model-notes">
+                    <div><strong>llama.cpp research order</strong><p>Start with Qwen3.5-4B, then compare Qwen2.5-Coder-7B for implementation and Gemma 4 E4B for visual understanding. Move to Qwen3.5-9B if the smaller model is promising and memory permits. Keep Devstral Small 2 24B as a specialist CPU/RAM-offload experiment.</p></div>
+                    <div><strong>What “good at UI/UX” means here</strong><p>Score actual browser output, not just code completion: layout hierarchy, typography, spacing, responsive behavior, accessibility, chart readability, useful filters/drill-downs, realistic data states, and visual consistency. Give each model the same dashboard brief and data schema, run the result in a browser, and compare screenshots plus functional checks. A model's ability to interpret screenshots is helpful, but does not guarantee strong design judgment.</p></div>
+                    <div><strong>Hardware note</strong><p>The current desktop has 32GB system RAM and an 8GB RX 5700 XT. Start with quantized 3B–4B class models and modest context; test 7B–9B only after measuring VRAM, RAM, context-cache use, and token speed. The AMD card makes Vulkan/backend compatibility a first-class test—do not assume CUDA or ROCm instructions apply unchanged on Windows.</p></div>
+                    <div><strong>Later model tracks</strong><p>Keep image generation, image editing, video generation, and vision-based screenshot review as separate tracks. They have different model families, runtimes, and hardware requirements from text/code inference.</p></div>
+                </div>
+            </section>
+
             <section class="agent-workflow" aria-labelledby="agent-workflow-title">
                 <div class="agent-workflow-heading">
                     <p class="eyebrow">Working agreement / Attribution &amp; sign-off</p>
@@ -309,14 +376,28 @@ Status: Agent complete · Human review pending</code></pre>
             </section>
         </section>
 
-        <section class="catalog-section" id="references" aria-labelledby="references-title">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">04 / Source material</p>
-                    <h2 id="references-title">Project References</h2>
-                </div>
-                <span class="count">Working links</span>
+        <section class="catalog-section" id="priorities" aria-labelledby="priorities-title">
+            <div class="section-heading"><div><p class="eyebrow">02 / Ordered by attention</p><h2 id="priorities-title">Backlog</h2></div><span class="count" id="item-count">Loading</span></div>
+            <div class="issues-toolbar">
+                <label style="display: none;" class="visually-hidden" for="issue-search">Search work items</label><input id="issue-search" type="search" placeholder="Search work, tags, descriptions…" autocomplete="off">
+                <label style="display: none;" class="visually-hidden" for="type-filter">Filter by work type</label><select id="type-filter"><option value="">All types</option><option value="feature">Feature</option><option value="enhancement">Enhancement</option><option value="issue">Issue</option><option value="experiment">Experiment</option><option value="concept">Concept</option></select>
+                <label style="display: none;" class="visually-hidden" for="status-filter">Filter by work stage</label><select id="status-filter"><option value="">All stages</option><option value="active">Active</option><option value="planned">Planned</option><option value="backlog">Backlog</option><option value="review">Review</option></select>
+                <span id="filter-count" aria-live="polite"></span>
             </div>
+            <div id="workstreams" class="workstream-list"><p class="issues-loading">Loading the work register…</p></div>
+        </section>
+        <section class="catalog-section" id="model" aria-labelledby="model-title">
+            <div class="section-heading"><div><p class="eyebrow">03 / How to read the register</p><h2 id="model-title">Definitions &amp; Dimensions</h2></div></div>
+            <div class="model-grid">
+                <article class="directory-card"><h3>Work type</h3><p>Concept → Experiment → Issue → Enhancement → Feature describes the nature and maturity of an item. It is not a priority ladder.</p></article>
+                <article class="directory-card"><h3>Priority</h3><p>P1–P4 orders attention across the whole workspace. It can change as dependencies, timing, and scope become clearer.</p></article>
+                <article class="directory-card"><h3>Severity</h3><p>S1–S4 applies only to issues: how harmful or disruptive the problem is. A high-priority feature does not need an issue severity.</p></article>
+                <article class="directory-card"><h3>Stage</h3><p>Planned, Active, Review, and Backlog describe where work stands. A parent workstream stays open until its own outcome is complete.</p></article>
+            </div>
+            <div class="taxonomy"><div><strong>Concept</strong><span>An idea worth retaining; not yet a tangible build.</span></div><div><strong>Experiment</strong><span>A prototype or test used to learn what could work.</span></div><div><strong>Issue</strong><span>A specific problem with a reproducible context or use case.</span></div><div><strong>Enhancement</strong><span>An improvement or extension to something that exists.</span></div><div><strong>Feature</strong><span>A substantial capability or workstream with its own scope.</span></div></div>
+        </section>
+        <section class="catalog-section" id="references" aria-labelledby="references-title">
+            <div class="section-heading"><div><p class="eyebrow">04 / Source material</p><h2 id="references-title">Project References</h2></div><span class="count">Working links</span></div>
             <div class="reference-grid">
                 <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/README.md"><strong>README.md</strong><span>Repository entry point and project scope.</span></a>
                 <a class="reference-card" href="https://github.com/joeldom/redesign/blob/gh-pages/AGENTS.md"><strong>AGENTS.md</strong><span>Working instructions for agent-assisted changes.</span></a>
@@ -332,7 +413,7 @@ Status: Agent complete · Human review pending</code></pre>
         <section class="catalog-section issue-intake-section" id="submit-issue" aria-labelledby="intake-title">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">04 / Contribute</p>
+                    <p class="eyebrow">05 / Contribute</p>
                     <h2 id="intake-title">Submit Issue</h2>
                 </div>
                 <span class="count">Intake prototype</span>

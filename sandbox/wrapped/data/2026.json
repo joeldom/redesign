@@ -423,6 +423,59 @@
       }
     },
     {
+      "id": "feb-requiem-embed-test",
+      "date": "2026-02-27",
+      "dateLabel": "February 27, 2026",
+      "month": 2,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil Requiem (RE9) launches — X embed test",
+      "summary": "The ninth mainline Resident Evil entry launches worldwide, bringing players back to Raccoon City through two contrasting protagonists: FBI analyst Grace Ashcroft and returning series veteran Leon S. Kennedy. Grace’s investigation into a string of mysterious deaths draws her to the hotel where her mother was murdered; Leon is dispatched after a police officer goes missing, and their stories converge around the legacy of the Raccoon City Incident.",
+      "detail": "Resident Evil Requiem blends survival horror and action through two playable leads and lets players switch between first-person and third-person perspectives. Grace’s sections emphasize vulnerability, investigation, and resource-conscious horror, while Leon’s bring a more action-forward style. The story is set 30 years after the Raccoon City Incident. Sales context: no official unit-sales figure had been announced on release day (February 27). Capcom announced more than 5 million units sold on March 4, 2026—within the first week—and more than 6 million on March 16, confirming it as the fastest title in the series to reach that milestone.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "RE9",
+        "survival horror",
+        "Embed test · review / revert"
+      ],
+      "links": [
+        {
+          "label": "Grace Ashcroft image — @LuxBoutiqueAI on X",
+          "url": "https://x.com/LuxBoutiqueAI/status/2065467963738886627/photo/1"
+        },
+        {
+          "label": "Capcom · 5 million units sold (March 4, 2026)",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260304.pdf"
+        },
+        {
+          "label": "Capcom · 6 million units sold (March 16, 2026)",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        },
+        {
+          "label": "Official PlayStation listing",
+          "url": "https://store.playstation.com/en-us/product/UP0102-PPSA30803_00-REREQUIEM0000000"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/LuxBoutiqueAI/status/2065467963738886627",
+            "title": "Grace Ashcroft — image from @LuxBoutiqueAI",
+            "caption": "Test of X's native post embed, using the supplied embed text. Compare against the iframe version above.",
+            "text": "After the mother, now comes the daughter 😉❤\n\nGrace Ashcroft - Resident Evil: Requiem - Close-up Selfie 🫦\n\n#fanart #GraceAshcroft #RE9",
+            "author": "Luxury AI (@LuxBoutiqueAI)",
+            "dateLabel": "June 12, 2026",
+            "sourceUrl": "https://x.com/LuxBoutiqueAI/status/2065467963738886627"
+          }
+        ]
+      }
+    },
+    {
       "id": "feb-iran-war",
       "date": "2026-02-28",
       "dateLabel": "February 28, 2026",
@@ -1971,6 +2024,98 @@
         }
       ],
       "status": "researched"
+    },
+    {
+      "id": "dec-us-strikes-cuba",
+      "date": "2026-12-28",
+      "dateLabel": "December 28–29, 2026",
+      "month": 12,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "The United States launches airstrikes on Cuba",
+      "summary": "U.S. forces strike a naval shipyard in Havana, marking a sharp escalation in the confrontation between Washington and Havana. The Trump administration says the target was tied to a Cuban drone and missile program; Cuba denies posing an offensive threat and condemns the attack.",
+      "detail": "The strikes hit a naval shipyard in Havana on December 28. The U.S. government described the operation as targeting weapons facilities and claimed Cuba's developing drone and missile capabilities threatened the United States, but it has not publicly substantiated an imminent threat. Reuters reported that Cuban workers described the port facility as producing household goods and that the site's output could not be independently verified. Cuba condemned the strikes as an international crime, severed remaining diplomatic relations with Washington, and ordered U.S. diplomats to leave. On December 29, the dispute moved to an emergency United Nations Security Council meeting as governments and lawmakers questioned the legal basis for the operation and warned of further escalation. This is a developing story: keep the U.S. rationale, Cuba's account, and independently verified facts distinct as more reporting emerges.",
+      "tags": [
+        "Cuba",
+        "United States",
+        "Havana",
+        "airstrikes",
+        "Trump administration",
+        "geopolitics",
+        "developing"
+      ],
+      "links": [
+        {
+          "label": "Associated Press · strikes and diplomatic rupture",
+          "url": "https://apnews.com/article/31f06da8fbbb543007301cf1b18bf8d1"
+        },
+        {
+          "label": "Reuters · questions over the U.S. justification (Dec 29)",
+          "url": "https://www.reuters.com/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/"
+        },
+        {
+          "label": "NBC News · live updates and UN response (Dec 29)",
+          "url": "https://www.nbcnewyork.com/news/national-international/live-updates-trump-cuba-attack-scrutiny-congress-world/6589488/"
+        },
+        {
+          "label": "Reuters · international-law experts challenge legality",
+          "url": "https://www.reuters.com/legal/government/more-than-100-law-experts-say-letter-us-attack-cuba-was-manifestly-unlawful-2026-12-29/"
+        }
+      ],
+      "status": "developing"
+    },
+    {
+      "id": "dec-google-gemini-code-theft",
+      "date": "2026-12-29",
+      "dateLabel": "December 24–25, 2026 · disclosed December 29",
+      "month": 12,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Google confirms a breach that stole code from two Gemini models",
+      "summary": "Google reveals that an attacker accessed a standalone cloud testing environment over Christmas and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The incident is a significant intellectual-property breach at a leading AI company, but Google says there is no evidence that customer data, training data, or other models were accessed.",
+      "detail": "Google says the intrusion occurred on December 24 and 25, 2026. The attacker exploited a vulnerability involving an employee credential to enter a separate cloud testing environment hosting Gemini models and obtain copies of code from two widely available models: Gemini 4 Hydrogen and Gemini 4 Carbon. Google blocked the access and says it found no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. It also reports no indication that unreleased next-generation models or other AI systems were accessed, and says products and operations continued normally. The company is working with law enforcement to identify the attacker. Important uncertainty remains: Google has not publicly specified exactly how much code was copied or clarified whether model weights were obtained. That distinction matters—source code for the surrounding software stack is not the same thing as stealing the trained model weights themselves. Reuters described the incident as the first publicly disclosed theft of AI technology from a major Silicon Valley company. The breach highlights how valuable frontier AI systems have become as targets for cyber espionage, even when a compromise is contained and user data is not involved. Mutahar’s video frames the incident in broader terms: the possibility that highly valuable AI technology could reach malicious actors, with knock-on consequences for internet security. That is the video’s concern and framing, not a confirmed finding that model weights or other prized model assets were stolen; Google’s public disclosure specifically describes copied code and leaves the exact scope of the theft unclear.",
+      "tags": [
+        "Google",
+        "Alphabet",
+        "Gemini",
+        "AI security",
+        "cybersecurity",
+        "data breach",
+        "source code",
+        "intellectual property"
+      ],
+      "links": [
+        {
+          "label": "Google Security · official incident disclosure (December 29)",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "label": "Reuters · details of the breach and what may have been taken",
+          "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+        },
+        {
+          "label": "Alphabet · SEC Form 8-K disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+        },
+        {
+          "label": "BleepingComputer · technical summary",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+        }
+      ],
+      "status": "developing",
+      "media": {
+        "items": [
+          {
+            "type": "youtube",
+            "src": "https://youtu.be/zt51wCDN4LM",
+            "title": "# Google Just Got Hacked Pretty Bad... · SomeOrdinaryGamers",
+            "caption": "SomeOrdinaryGamers (Mutahar) · YouTube",
+            "sourceUrl": "https://youtu.be/zt51wCDN4LM"
+          }
+        ]
+      }
     }
   ],
   "prompts": [
