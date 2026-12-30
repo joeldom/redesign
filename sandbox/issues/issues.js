@@ -127,7 +127,7 @@
     });
     document.addEventListener("keydown", event => {
         if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
-        if (event.key.length !== 1 || /\\s/.test(event.key)) return;
+        if (event.key.length !== 1) return;
         const target = event.target;
         if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) return;
         quickSearch.focus();
