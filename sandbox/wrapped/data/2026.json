@@ -2011,6 +2011,47 @@
         }
       ],
       "status": "developing"
+    },
+    {
+      "id": "dec-google-gemini-code-theft",
+      "date": "2026-12-29",
+      "dateLabel": "December 24–25, 2026 · disclosed December 29",
+      "month": 12,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Google confirms a breach that stole code from two Gemini models",
+      "summary": "Google reveals that an attacker accessed a standalone cloud testing environment over Christmas and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The incident is a significant intellectual-property breach at a leading AI company, but Google says there is no evidence that customer data, training data, or other models were accessed.",
+      "detail": "Google says the intrusion occurred on December 24 and 25, 2026. The attacker exploited a vulnerability involving an employee credential to enter a separate cloud testing environment hosting Gemini models and obtain copies of code from two widely available models: Gemini 4 Hydrogen and Gemini 4 Carbon. Google blocked the access and says it found no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. It also reports no indication that unreleased next-generation models or other AI systems were accessed, and says products and operations continued normally. The company is working with law enforcement to identify the attacker. Important uncertainty remains: Google has not publicly specified exactly how much code was copied or clarified whether model weights were obtained. That distinction matters—source code for the surrounding software stack is not the same thing as stealing the trained model weights themselves. Reuters described the incident as the first publicly disclosed theft of AI technology from a major Silicon Valley company. The breach highlights how valuable frontier AI systems have become as targets for cyber espionage, even when a compromise is contained and user data is not involved.",
+      "tags": [
+        "Google",
+        "Alphabet",
+        "Gemini",
+        "AI security",
+        "cybersecurity",
+        "data breach",
+        "source code",
+        "intellectual property"
+      ],
+      "links": [
+        {
+          "label": "Google Security · official incident disclosure (December 29)",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "label": "Reuters · details of the breach and what may have been taken",
+          "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+        },
+        {
+          "label": "Alphabet · SEC Form 8-K disclosure",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+        },
+        {
+          "label": "BleepingComputer · technical summary",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+        }
+      ],
+      "status": "developing"
     }
   ],
   "prompts": [
