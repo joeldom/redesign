@@ -78,12 +78,24 @@
         </section>
 
         <section class="catalog-section overview-section" aria-labelledby="overview-title">
-            <div class="section-heading">
+            <div class="section-heading overview-heading">
                 <div>
                     <p class="eyebrow">00 / Overview</p>
                     <h2 id="overview-title">High level</h2>
                 </div>
-                <span class="count" id="updated-label">Working draft</span>
+                <div class="overview-heading-tools">
+                    <div class="quick-lookup" id="quick-lookup">
+                <label class="visually-hidden" for="quick-search">Quick lookup across the work register</label>
+                <div class="quick-lookup-field">
+                    <span class="quick-lookup-icon" aria-hidden="true">⌕</span>
+                    <input id="quick-search" type="search" placeholder="Quick lookup… start typing anywhere" autocomplete="off" spellcheck="false">
+                    <kbd class="quick-lookup-hint">Type anywhere</kbd>
+                    <button type="button" id="quick-search-clear" aria-label="Clear quick lookup" hidden>×</button>
+                </div>
+                        <p class="quick-lookup-meta"><span id="quick-filter-count" aria-live="polite">Type to jump straight to an issue, feature, or experiment.</span><span>Esc to clear</span></p>
+                    </div>
+                    <span class="count" id="updated-label">Working draft</span>
+                </div>
             </div>
             <div class="issues-stats" id="stats" aria-live="polite">
                 <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Workstreams</span></div>
@@ -92,16 +104,6 @@
                 <div class="issue-stat"><span class="issue-stat-value">—</span><span class="issue-stat-label">Experiments</span></div>
             </div>
             <p class="issues-note">A high-level read of the register: workstreams group the larger goals, while open items track the work still in motion.</p>
-            <div class="quick-lookup" id="quick-lookup">
-                <label class="visually-hidden" for="quick-search">Quick lookup across the work register</label>
-                <div class="quick-lookup-field">
-                    <span class="quick-lookup-icon" aria-hidden="true">⌕</span>
-                    <input id="quick-search" type="search" placeholder="Quick lookup… start typing anywhere" autocomplete="off" spellcheck="false">
-                    <kbd class="quick-lookup-hint">Type anywhere</kbd>
-                    <button type="button" id="quick-search-clear" aria-label="Clear quick lookup" hidden>×</button>
-                </div>
-                <p class="quick-lookup-meta"><span id="quick-filter-count" aria-live="polite">Type to jump straight to an issue, feature, or experiment.</span><span>Esc to clear</span></p>
-            </div>
         </section>
 
         <section class="catalog-section agents-section" id="agents" aria-labelledby="agents-title">
