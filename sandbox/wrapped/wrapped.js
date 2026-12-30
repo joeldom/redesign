@@ -284,6 +284,21 @@
     $("#timeline-search").addEventListener("input", renderTimeline);
     $("#timeline-month").addEventListener("change", renderTimeline);
 
+
+    document.querySelectorAll(".discord-game-card--expandable").forEach(card => {
+        const details = card.querySelector(".discord-game-details");
+        if (!details) return;
+        card.addEventListener("click", event => {
+            if (event.target.closest("a, summary")) return;
+            details.open = !details.open;
+        });
+        card.addEventListener("keydown", event => {
+            if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+            event.preventDefault();
+            details.open = !details.open;
+        });
+    });
+
     fetch(DATA_URL, { credentials: "same-origin" })
         .then(response => { if (!response.ok) throw new Error("Wrapped data unavailable (" + response.status + ")"); return response.json(); })
         .then(payload => {
