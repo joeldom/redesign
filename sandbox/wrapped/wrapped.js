@@ -194,7 +194,8 @@
         // EXPERIMENTAL: reverse the date/type reading order on left-side cards.
         // This is intentionally isolated so the staggered left/right treatment
         // can be reverted independently if it feels awkward in the timeline.
-        const dateParts = String(item.dateLabel).split(" · ");
+        // The year is omitted because this timeline is specifically for 2026.
+        const dateParts = String(item.dateLabel).split(" · ").filter(part => !/^2026$/.test(part.trim()));
         const dateMetadata = side === "left"
             ? ['<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>', ...dateParts.slice().reverse().map(escapeHTML)].join(" · ")
             : [...dateParts.map(escapeHTML), '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>'].join(" · ");
