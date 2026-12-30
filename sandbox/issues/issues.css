@@ -1550,6 +1550,40 @@ label {
 }
 
 
+/* Keep the quick lookup aligned with the High level heading, above the register status. */
+.overview-heading {
+    align-items: flex-start;
+}
+.overview-heading-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .45rem;
+    width: min(44%, 480px);
+}
+.overview-heading-tools .quick-lookup {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+.overview-heading-tools > .count {
+    align-self: flex-end;
+}
+@media(max-width:680px) {
+    .overview-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .overview-heading-tools {
+        width: 100%;
+        align-items: stretch;
+    }
+    .overview-heading-tools > .count {
+        align-self: flex-end;
+    }
+}
+
 /* High-level overview quick lookup. */
 .quick-lookup {
     max-width: 900px;
