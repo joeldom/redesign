@@ -10,7 +10,7 @@
     let activeChip = "";
     let sameDayOnly = false;
     let detailedMode = false;
-    const ACTUAL_ALL = "__actual_all__";
+    let actualAllMode = false;
 
     const chartPalette = ["#8ea6ff","#ff8b68","#c49aff","#7fd1bd","#e8c76a","#e98ab4","#82b6e8","#a9bd8c","#d5a0ff","#e0a17c","#8bd0e5","#c4c9d4","#f0a4a4"];
     function renderWrappedCharts() {
@@ -78,7 +78,7 @@
             escapeHTML(category.label) + '</option>').join("");
         select.insertAdjacentHTML("beforeend", options);
         $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
-            '<button class="category-chip" type="button" data-category="' + ACTUAL_ALL + '" aria-pressed="false">Actual All</button>' +
+            '<button class="category-chip category-chip--utility" type="button" data-action="actual-all" aria-pressed="false">Actual All</button>' +
             data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
             '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("") +
             '<button class="category-chip category-chip--utility" type="button" data-action="same-day" aria-pressed="false">Same Day</button>' +
@@ -215,8 +215,8 @@
 
     function renderTimeline() {
         const query = $("#timeline-search").value.trim().toLowerCase();
-        const actualAll = activeChip === ACTUAL_ALL;
-        const category = actualAll ? "" : (activeChip || $("#timeline-category").value);
+        const category = activeChip || $("#timeline-category").value;
+        const actualAll = actualAllMode;
         const month = $("#timeline-month").value;
         const sameDayCounts = new Map();
         data.timeline.forEach(item => sameDayCounts.set(item.date, (sameDayCounts.get(item.date) || 0) + 1));
@@ -233,6 +233,10 @@
 
         $("#category-chips [data-action='same-day']").setAttribute("aria-pressed", String(sameDayOnly));
         $("#category-chips [data-action='detailed']").setAttribute("aria-pressed", String(detailedMode));
+        $("#category-chips [data-action='actual-all']").setAttribute("aria-pressed", String(actualAllMode));
+        $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
+            chip.setAttribute("aria-pressed", String(chip.dataset.category === category))
+        );
 
         if (!visible.length) {
             $("#timeline-items").innerHTML = '<p class="timeline-empty">No moments match those filters. Try another category or clear the search.</p>';
@@ -312,8 +316,13 @@
             renderTimeline();
             return;
         }
+        if (button.dataset.action === "actual-all") {
+            actualAllMode = !actualAllMode;
+            renderTimeline();
+            return;
+        }
         activeChip = button.dataset.category;
-        $("#timeline-category").value = activeChip === ACTUAL_ALL ? "" : activeChip;
+        $("#timeline-category").value = activeChip;
         $("#category-chips").querySelectorAll("[data-category]").forEach(chip =>
             chip.setAttribute("aria-pressed", String(chip === button))
         );
