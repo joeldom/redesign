@@ -2051,7 +2051,18 @@
           "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
         }
       ],
-      "status": "developing"
+      "status": "developing",
+      "media": {
+        "items": [
+          {
+            "type": "youtube",
+            "src": "https://youtu.be/zt51wCDN4LM",
+            "title": "# Google Just Got Hacked Pretty Bad... · SomeOrdinaryGamers",
+            "caption": "SomeOrdinaryGamers (Mutahar) · YouTube",
+            "sourceUrl": "https://youtu.be/zt51wCDN4LM"
+          }
+        ]
+      }
     }
   ],
   "prompts": [
