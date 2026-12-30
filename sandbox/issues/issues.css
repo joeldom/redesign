@@ -1675,3 +1675,9 @@ label {
 @media print {
     .quick-lookup { display: none !important; }
 }
+
+
+/* Give the High level heading a little breathing room before its supporting note. */
+.overview-heading h2 {
+    margin-bottom: 1rem;
+}
