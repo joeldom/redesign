@@ -194,7 +194,7 @@
                     <p class="eyebrow">Local inference / Under evaluation</p>
                     <h3 id="local-models-title">Local Models</h3>
                 </div>
-                <p class="local-models-intro">A second agent pool running on local hardware. Ollama and llama.cpp are inference runtimes, not model families: Ollama prioritizes a simple model-library and serving workflow, while llama.cpp offers lower-level GGUF inference and broad hardware/backend control. Model selection remains subject to hardware fit, speed, tool use, and the quality of the work it produces.</p>
+                <p class="local-models-intro">A second agent pool running on local hardware. Ollama and llama.cpp can run many of the same model families, but they provide different workflows. Ollama combines model discovery, downloads, packaging, and a ready-to-use local runtime/API; llama.cpp loads GGUF model files more directly and exposes finer control over quantization, GPU offload, context, and backend settings. The model is not inherently different just because it is launched through a different runtime.</p>
                 <div class="local-model-grid">
                     <article class="local-model-card">
                         <div class="local-model-head">
@@ -203,45 +203,51 @@
                             </div>
                             <div><p class="agent-provider">Inference engine / easiest starting point</p><h4>Ollama</h4></div>
                         </div>
-                        <p>Local model runtime and library. Use it to pull, serve, and compare models, then connect the local API to a coding agent or editor. These are the first models worth testing for frontend work, interface critique, and data-heavy UI.</p>
+                        <p>Model library and managed local runtime. Pull a packaged model, run it locally, and connect Ollama's API to a coding agent or editor. Ollama handles much of the model setup for you, making this the simpler route for comparing models without manually choosing GGUF files or tuning every inference setting.</p>
                         <ul class="local-model-list local-model-candidates">
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
                                 <div class="local-model-entry-body">
                                     <div class="local-model-entry-title"><strong>Qwen3.5 4B</strong><span class="version-tag model-fit-tag model-fit-good">Good first</span></div>
-                                    <p>— first install. Multimodal (image + text), tool-capable, and a more realistic starting point for an 8GB GPU. Useful for screenshot critique alongside HTML/CSS/JS iteration.</p>
+                                    <p>Best first install. Multimodal (image + text) and tool-capable, with a more realistic footprint for an 8GB GPU. A practical starting point for screenshot critique alongside HTML/CSS/JS iteration.</p>
+                                    <div class="agent-links"><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener noreferrer">Ollama model page ↗</a></div>
                                 </div>
                             </li>
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
                                 <div class="local-model-entry-body">
                                     <div class="local-model-entry-title"><strong>Qwen3.5 9B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
-                                    <p>— quality step-up for coding, reasoning, and visual review. The listed Ollama download is roughly 6.6–7.6GB before runtime/context overhead, so treat it as a stretch test with a modest context and possible system-RAM offload rather than an assured full-VRAM fit.</p>
+                                    <p>Higher-quality step-up for coding, reasoning, and visual review. The listed Ollama download is roughly 6.6–7.6GB before runtime and context overhead, so treat it as a stretch test with a modest context and possible system-RAM offload—not a guaranteed full-VRAM fit.</p>
+                                    <div class="agent-links"><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener noreferrer">Ollama model page ↗</a></div>
                                 </div>
                             </li>
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/qwen/FFFFFF" alt="Qwen logo" loading="lazy">
                                 <div class="local-model-entry-body">
                                     <div class="local-model-entry-title"><strong>Qwen2.5-Coder 7B</strong><span class="version-tag model-fit-tag model-fit-worth">Worth testing</span></div>
-                                    <p>— code-specialist comparison model for writing, debugging, and refactoring HTML, CSS, JavaScript, and application logic. Text-only; pair it with a vision-capable model for screenshot-based design review.</p>
+                                    <p>Code-specialist comparison for writing, debugging, and refactoring HTML, CSS, JavaScript, and application logic. Text-only, so pair it with a vision-capable model for screenshot-based design review.</p>
+                                    <div class="agent-links"><a href="https://ollama.com/library/qwen2.5-coder" target="_blank" rel="noopener noreferrer">Ollama model page ↗</a></div>
                                 </div>
                             </li>
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/google/FFFFFF" alt="Google logo" loading="lazy">
                                 <div class="local-model-entry-body">
                                     <div class="local-model-entry-title"><strong>Gemma 4 E4B</strong><span class="version-tag model-fit-tag model-fit-partial">Partial offload</span></div>
-                                    <p>— alternative compact multimodal model to compare for visual understanding, reasoning, and agent/tool workflows. Test its actual frontend output against Qwen rather than assuming benchmark scores translate to better visual design.</p>
+                                    <p>Alternative compact multimodal model for visual understanding, reasoning, and agent/tool workflows. Compare its actual frontend output against Qwen rather than assuming benchmark scores translate directly into better visual design.</p>
+                                    <div class="agent-links"><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener noreferrer">Ollama model page ↗</a></div>
                                 </div>
                             </li>
                             <li class="local-model-entry">
                                 <img class="local-model-entry-logo" src="https://cdn.simpleicons.org/mistral/FFFFFF" alt="Mistral AI logo" loading="lazy">
                                 <div class="local-model-entry-body">
                                     <div class="local-model-entry-title"><strong>Devstral Small 2 (24B)</strong><span class="version-tag model-fit-tag model-fit-not-practical">Not practical</span></div>
-                                    <p><strong>Stretch / not a first install:</strong> Devstral Small 2 (24B, about 15GB) is specifically aimed at agentic software engineering and multi-file codebase work, but is too large to be a comfortable fit on the current 8GB GPU. Revisit if the hardware changes or CPU offload proves acceptable.</p>
+                                    <p>Agentic software-engineering specialist for multi-file codebase work. At 24B (about 15GB), it is too large for a comfortable fit on the current 8GB GPU; keep it as a stretch test if hardware changes or CPU offload proves acceptable.</p>
+                                    <div class="agent-links"><a href="https://ollama.com/library/devstral-small-2" target="_blank" rel="noopener noreferrer">Ollama model page ↗</a></div>
                                 </div>
                             </li>
                         </ul>
-                        <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a><a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener noreferrer">Qwen3.5 ↗</a><a href="https://ollama.com/library/qwen2.5-coder" target="_blank" rel="noopener noreferrer">Qwen Coder ↗</a><a href="https://ollama.com/library/gemma4" target="_blank" rel="noopener noreferrer">Gemma 4 ↗</a><a href="https://ollama.com/library/devstral-small-2" target="_blank" rel="noopener noreferrer">Devstral Small 2 ↗</a></div>
+                        <p class="local-model-runtime-note"><strong>Runtime note:</strong> Ollama's library entries provide a managed model package and launch configuration; pulling and running a model is intentionally simple, and the local API makes it easy to connect tools. That convenience means less direct control over the underlying GGUF file, quantization choice, vision-projector pairing, and GPU-layer placement than a hands-on llama.cpp setup. The same model family can appear in both lists, with different packaging and runtime controls.</p>
+                        <div class="agent-links"><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama ↗</a><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Model library ↗</a></div>
                     </article>
                     <article class="local-model-card local-model-card-llama">
                         <div class="local-model-head">
