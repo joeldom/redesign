@@ -189,7 +189,21 @@
 
     function timelineCard(item, side, expanded) {
         const detailId = "wrapped-detail-" + escapeHTML(item.id);
+        side = side || "right";
+
+        // EXPERIMENTAL: reverse the date/type reading order on left-side cards.
+        // This is intentionally isolated so the staggered left/right treatment
+        // can be reverted independently if it feels awkward in the timeline.
+        const dateParts = String(item.dateLabel).split(" · ");
+        const dateMetadata = side === "left"
+            ? ['<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>', ...dateParts.slice().reverse().map(escapeHTML)].join(" · ")
+            : [...dateParts.map(escapeHTML), '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>'].join(" · ");
+
         const tags = (item.tags || []).map(tag => '<span class="wrapped-tag">' + escapeHTML(tag) + '</span>').join("");
+        const originTag = '<span class="wrapped-tag wrapped-origin wrapped-origin--' +
+            escapeHTML(item.origin || "generated") + '">' +
+            (item.origin === "curated" ? "Curated" : "Generated") + '</span>';
+        const metadataTags = [tags, originTag].filter(Boolean).join("");
         const media = mediaMarkup(item.media);
         const detailContent = (item.detail ? '<p>' + escapeHTML(item.detail) + '</p>' : '') +
             media + linksMarkup(item.links);
@@ -202,15 +216,11 @@
             '" aria-controls="' + detailId + '" data-detail="' + escapeHTML(item.id) + '">' +
             (expanded ? "Less context" : "More context") + '</button>' +
             '<div class="wrapped-detail" id="' + detailId + '"' + (expanded ? '' : ' hidden') + '>' + detailContent + '</div>' : '';
-        side = side || "right";
         return '<article class="timeline__item timeline__item--' + side + '" data-category="' + escapeHTML(item.category) +
             '" data-month="' + item.month + '" data-search="' + escapeHTML([item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase()) + '">' +
-            '<div class="grid-post"><p class="grid-post__date">' + escapeHTML(item.dateLabel) +
-            '<span class="wrapped-kind">' + escapeHTML(item.type) + '</span>' +
-            '<span class="wrapped-origin wrapped-origin--' + escapeHTML(item.origin || "generated") + '">' +
-            (item.origin === "curated" ? "Curated" : "Generated") + '</span></p><h3 class="grid-post__title">' +
+            '<div class="grid-post"><p class="grid-post__date">' + dateMetadata + '</p><h3 class="grid-post__title">' +
             escapeHTML(item.title) + '</h3><div class="grid-post__content">' + escapeHTML(item.summary) +
-            '</div><div class="grid-post__metadata">' + tags + '</div>' + detail + '</div></article>';
+            '</div><div class="grid-post__metadata">' + metadataTags + '</div>' + detail + '</div></article>';
     }
 
     function renderTimeline() {
