@@ -348,6 +348,26 @@
             {
               "completed": true,
               "text": "Added the separate Wrapped V1 charts view and consistent social-preview metadata for Wrapped, Issues, and the Sandbox index."
+            },
+            {
+              "completed": true,
+              "text": "Reworked timeline metadata so alternating cards read in opposite directions: right-side cards show month · day · event type, while left-side cards show event type · day · month. The conditional output is isolated in wrapped.js and explicitly marked experimental so it can be reverted independently if the treatment feels awkward."
+            },
+            {
+              "completed": true,
+              "text": "Removed the redundant 2026 year from individual timeline-card date metadata. Cards now show only month and day alongside the event type; the year remains contextual to the 2026 timeline."
+            },
+            {
+              "completed": true,
+              "text": "Moved the Generated / Curated origin indicator out of the date line and into the tag row, alongside each entry's topical tags."
+            },
+            {
+              "completed": true,
+              "text": "Added the People tag to nine notable-death and remembrance entries so they appear under the People filter: Catherine O’Hara, Jesse Jackson, Chuck Norris, Ted Turner, Dolly Parton, Patrick Stewart, Michael Caine, the year-end remembrance entry, and Clint Eastwood."
+            },
+            {
+              "completed": true,
+              "text": "Added the Sports tag to the Pittsburgh NFL Draft entry while preserving its existing local, place, and event tags."
             }
           ]
         }
@@ -684,8 +704,11 @@
             "Retain the existing desktop filter arrangement where it works; treat the mobile change as a responsive reflow rather than a new filter design.",
             "Review Wrapped timeline cards and entry items on narrow screens: fix overflow, text wrapping, spacing, media sizing, controls, and expanded details.",
             "Adjust timeline layering so the vertical connector/spine runs behind the timeline items and cards, never over or through their surfaces. Verify stacking at desktop and mobile widths.",
-            "Show the year at the month-divider level only. Do not repeat the year in the month label or on individual timeline entries.",
-            "Format each individual timeline item's date as month and day only (for example, Jan 12).",
+            "Keep the year at the month-divider level only; do not repeat it alongside the month label in the divider. Verify the divider treatment separately.",
+            {
+              "completed": true,
+              "text": "Remove the year from individual timeline-item date metadata; show month and day only (for example, Jan 12), without repeating 2026 on each card."
+            },
             "Test all three pages at representative narrow, medium, and desktop widths, including collapsed and expanded Wrapped timeline states.",
             "Record intentional exceptions and prioritize the highest-impact inconsistencies for a later implementation pass."
           ]
