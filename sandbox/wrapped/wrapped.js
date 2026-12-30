@@ -138,6 +138,13 @@
             content = '<div class="wrapped-media-frame wrapped-media-tweet"><iframe src="https://platform.twitter.com/embed/Tweet.html?id=' +
                 encodeURIComponent(id) + '&theme=dark&dnt=true" title="' + escapeHTML(media.title || "Embedded post on X") +
                 '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+        } else if (type === "tweet-embed") {
+            const postUrl = safeHttpsURL(media.sourceUrl || src);
+            if (!postUrl) return "";
+            content = '<div class="wrapped-x-embed"><blockquote class="twitter-tweet" data-theme="dark"><p lang="en" dir="ltr">' +
+                escapeHTML(media.text || "") + '</p>&mdash; ' + escapeHTML(media.author || "Original poster") +
+                ' <a href="' + escapeHTML(postUrl) + '">' + escapeHTML(media.dateLabel || "Original post") +
+                '</a></blockquote></div>';
         } else if (type === "youtube" || type === "video") {
             const id = youtubeVideoId(src);
             if (!id) return "";
@@ -163,6 +170,21 @@
         const items = media.items.map(mediaItemMarkup).filter(Boolean);
         if (!items.length) return "";
         return '<div class="wrapped-media-grid">' + items.join("") + '</div>';
+    }
+
+    function loadXEmbeds() {
+        if (!$("#timeline-items .wrapped-x-embed")) return;
+        if (window.twttr && window.twttr.widgets) {
+            window.twttr.widgets.load($("#timeline-items"));
+            return;
+        }
+        if (document.querySelector('script[data-wrapped-x-widgets]')) return;
+        const script = document.createElement("script");
+        script.src = "https://platform.x.com/widgets.js";
+        script.async = true;
+        script.charset = "utf-8";
+        script.dataset.wrappedXWidgets = "true";
+        document.head.appendChild(script);
     }
 
     function timelineCard(item, side, expanded) {
@@ -232,6 +254,7 @@
         });
 
         $("#timeline-items").innerHTML = html;
+        loadXEmbeds();
         $("#timeline-filter-count").textContent = visible.length + " of " + data.timeline.length + " shown";
     }
 
