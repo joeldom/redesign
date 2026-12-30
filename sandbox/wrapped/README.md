@@ -33,14 +33,9 @@ Keep the data model flexible. Every entry should be able to exist on its own and
 
 Artifacts can attach to Events, Selections, Themes, or People. A favorite song can be a Selection with an album-cover image and a Spotify link; a clip can be an Artifact attached to a particular month or inside-joke; a trip can be an Event with several photos.
 
-### Temporary X embed experiment — review before keeping
+### X post embeds
 
-**Status: provisional / may revert.** The February 27 Resident Evil Requiem entry is intentionally duplicated for a side-by-side test of the Grace Ashcroft post from @LuxBoutiqueAI:
-
-- Original entry, `feb-requiem`: retains the existing X post iframe renderer.
-- Test entry, `feb-requiem-embed-test`: uses the supplied X blockquote embed markup and loads `https://platform.x.com/widgets.js`.
-
-This is a comparison, not a permanent content decision. Check the visual quality, loading behavior, responsiveness, and whether the native embed is reliable. The number of posts for which we can obtain full embed code is unknown. If maintaining embed code per post is impractical, revert the duplicate/test entry and keep the iframe renderer as the consistent fallback; the existing `tweet` media type remains supported. The duplicate is tagged **Embed test · review / revert** in the timeline so it is easy to identify and remove.
+Native X embeds are used for selected timeline posts where the supplied post markup is available and renders cleanly. The February 27 Grace Ashcroft post and November 5 Resident Evil dance-show post use the `tweet-embed` media type. The existing `tweet` media type remains available for posts that should use the iframe fallback, so individual entries can choose the presentation that suits them.
 
 ### Media container
 
