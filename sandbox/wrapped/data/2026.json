@@ -423,6 +423,59 @@
       }
     },
     {
+      "id": "feb-requiem-embed-test",
+      "date": "2026-02-27",
+      "dateLabel": "February 27, 2026",
+      "month": 2,
+      "category": "Games",
+      "type": "event",
+      "title": "Resident Evil Requiem (RE9) launches — X embed test",
+      "summary": "The ninth mainline Resident Evil entry launches worldwide, bringing players back to Raccoon City through two contrasting protagonists: FBI analyst Grace Ashcroft and returning series veteran Leon S. Kennedy. Grace’s investigation into a string of mysterious deaths draws her to the hotel where her mother was murdered; Leon is dispatched after a police officer goes missing, and their stories converge around the legacy of the Raccoon City Incident.",
+      "detail": "Resident Evil Requiem blends survival horror and action through two playable leads and lets players switch between first-person and third-person perspectives. Grace’s sections emphasize vulnerability, investigation, and resource-conscious horror, while Leon’s bring a more action-forward style. The story is set 30 years after the Raccoon City Incident. Sales context: no official unit-sales figure had been announced on release day (February 27). Capcom announced more than 5 million units sold on March 4, 2026—within the first week—and more than 6 million on March 16, confirming it as the fastest title in the series to reach that milestone.",
+      "tags": [
+        "Capcom",
+        "Resident Evil",
+        "RE9",
+        "survival horror",
+        "Embed test · review / revert"
+      ],
+      "links": [
+        {
+          "label": "Grace Ashcroft image — @LuxBoutiqueAI on X",
+          "url": "https://x.com/LuxBoutiqueAI/status/2065467963738886627/photo/1"
+        },
+        {
+          "label": "Capcom · 5 million units sold (March 4, 2026)",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260304.pdf"
+        },
+        {
+          "label": "Capcom · 6 million units sold (March 16, 2026)",
+          "url": "https://www.capcom.co.jp/ir/english/news/pdf/e260316.pdf"
+        },
+        {
+          "label": "Official PlayStation listing",
+          "url": "https://store.playstation.com/en-us/product/UP0102-PPSA30803_00-REREQUIEM0000000"
+        }
+      ],
+      "status": "researched",
+      "origin": "generated",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/LuxBoutiqueAI/status/2065467963738886627",
+            "title": "Grace Ashcroft — image from @LuxBoutiqueAI",
+            "caption": "Test of X's native post embed, using the supplied embed text. Compare against the iframe version above.",
+            "text": "After the mother, now comes the daughter 😉❤\n\nGrace Ashcroft - Resident Evil: Requiem - Close-up Selfie 🫦\n\n#fanart #GraceAshcroft #RE9",
+            "author": "Luxury AI (@LuxBoutiqueAI)",
+            "dateLabel": "June 12, 2026",
+            "sourceUrl": "https://x.com/LuxBoutiqueAI/status/2065467963738886627"
+          }
+        ]
+      }
+    },
+    {
       "id": "feb-iran-war",
       "date": "2026-02-28",
       "dateLabel": "February 28, 2026",
