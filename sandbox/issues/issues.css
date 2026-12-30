@@ -1548,3 +1548,96 @@ label {
     .local-model-deep-dive>summary { padding: 14px; }
     .local-model-deep-dive-content { padding: 4px 14px 16px; }
 }
+
+
+/* High-level overview quick lookup. */
+.quick-lookup {
+    max-width: 900px;
+    margin-top: 1.7rem;
+}
+.quick-lookup-field {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 58px;
+    padding: 0 16px;
+    border: 1px solid rgba(130, 153, 255, .42);
+    border-radius: 7px;
+    background: linear-gradient(110deg, rgba(26, 58, 204, .16), rgba(224, 233, 254, .035));
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.quick-lookup-field:focus-within {
+    border-color: #8299ff;
+    background: rgba(26, 58, 204, .16);
+    box-shadow: 0 0 0 3px rgba(130, 153, 255, .10);
+}
+.quick-lookup-icon {
+    color: #a9bbff;
+    font-size: 2rem;
+    line-height: 1;
+}
+.quick-lookup-field input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #f4f6fb;
+    font: inherit;
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+}
+.quick-lookup-field input::placeholder { color: #8793ad; }
+.quick-lookup-hint {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    border: 1px solid rgba(190, 205, 235, .18);
+    border-radius: 4px;
+    color: #9aa9c4;
+    font: inherit;
+    font-size: 10px;
+    white-space: nowrap;
+}
+.quick-lookup-field button {
+    border: 0;
+    background: transparent;
+    color: #cbd6ff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.quick-lookup-field button[hidden] { display: none; }
+.quick-lookup-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .4rem 1rem;
+    margin: .55rem 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+#issues.quick-lookup-active .issues-intro,
+#issues.quick-lookup-active main > section:not(.overview-section):not(#priorities) {
+    display: none !important;
+}
+#issues.quick-lookup-active #priorities > .section-heading,
+#issues.quick-lookup-active #priorities > .issues-toolbar {
+    display: none !important;
+}
+#issues.quick-lookup-active #priorities {
+    padding-top: 0;
+}
+#issues.quick-lookup-active .overview-section {
+    padding-bottom: 1.5rem;
+}
+#issues.quick-lookup-active .quick-lookup {
+    margin-bottom: .25rem;
+}
+@media(max-width:680px) {
+    .quick-lookup-field { min-height: 54px; padding: 0 12px; gap: .55rem; }
+    .quick-lookup-hint { display: none; }
+    .quick-lookup-meta { font-size: 10px; }
+}
+@media print {
+    .quick-lookup { display: none !important; }
+}
