@@ -34,7 +34,13 @@
         const severity = item.severity ? '<span class="severity-tag">' + escapeHTML(item.severity) + '</span>' : "";
         const links = linkMarkup(item.links);
         const tags = (item.tags || []).map(tag => '<span class="work-tag">' + escapeHTML(tag) + '</span>').join("");
-        const searchable = [item.title,item.description,item.type,item.stage,...(item.tags || [])].join(" ").toLowerCase();
+        const searchable = [
+            item.title, item.description, item.type, item.stage,
+            ...(item.tags || []),
+            ...(item.details || []).map(detail => typeof detail === "string" ? detail : detail.text),
+            item.context?.summary, item.context?.rationale, item.context?.desiredOutcome,
+            item.conceptPrompt
+        ].filter(Boolean).join(" ").toLowerCase();
         const hasDetail = Boolean(item.details?.length || item.context || item.conceptPrompt || item.preview);
         const detailButton = hasDetail ? '<button class="work-item-detail-toggle" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(item.id) + '" data-detail-toggle="' + escapeHTML(item.id) + '">View Issue</button>' : "";
         const detailPanel = hasDetail ? '<div class="work-item-detail" id="detail-' + escapeHTML(item.id) + '" hidden>' +
