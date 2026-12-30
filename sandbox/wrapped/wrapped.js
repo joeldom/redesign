@@ -12,7 +12,57 @@
     let detailedMode = false;
     let actualAllMode = false;
 
-    const chartPalette = ["#8ea6ff","#ff8b68","#c49aff","#7fd1bd","#e8c76a","#e98ab4","#82b6e8","#a9bd8c","#d5a0ff","#e0a17c","#8bd0e5","#c4c9d4","#f0a4a4"];
+    // Chart themes share the site's existing palette tokens where possible.
+    // The Signal default is intentionally more saturated than the original pastel array.
+    const chartThemes = {
+        signal: [
+            "var(--chart-color-1)", "var(--chart-color-2)", "var(--chart-color-3)",
+            "var(--chart-color-4)", "var(--chart-color-5)", "var(--chart-color-6)",
+            "var(--chart-color-7)", "var(--chart-color-8)", "var(--chart-color-9)",
+            "var(--chart-color-10)", "var(--chart-color-11)", "var(--chart-color-12)",
+            "var(--chart-color-13)"
+        ],
+        spectrum: ["#1a3acc","#ff6f3f","#14e158","#ab1acc","#ccab1a","#00a6c8","#e02020","#84017e","#648476","#f08a24","#3b82f6","#a3c900","#e34b8d"],
+        mono: ["#e0e9fe","#b7c9f7","#91a9ed","#6f8be0","#5270cb","#3e5ab0","#314994","#293c78","#24345f","#1e2b4d","#17223b","#111a2c","#0b111e"]
+    };
+    let activeChartTheme = "signal";
+    let categoryChart = null;
+    let monthlyChart = null;
+    function chartColors(theme = activeChartTheme) {
+        const values = chartThemes[theme] || chartThemes.signal;
+        const styles = getComputedStyle(document.documentElement);
+        return values.map(value => value.startsWith("var(")
+            ? (styles.getPropertyValue(value.slice(4, -1)).trim() || "#1a3acc")
+            : value);
+    }
+    function updateChartTheme(theme) {
+        activeChartTheme = chartThemes[theme] ? theme : "signal";
+        const colors = chartColors();
+        if (categoryChart) {
+            categoryChart.data.datasets[0].backgroundColor = colors;
+            categoryChart.update();
+        }
+        if (monthlyChart) {
+            monthlyChart.data.datasets[0].backgroundColor = colors[0] + "e6";
+            monthlyChart.data.datasets[0].hoverBackgroundColor = colors[1];
+            monthlyChart.update();
+        }
+        document.querySelectorAll(".chart-theme-select").forEach(select => {
+            select.value = activeChartTheme;
+        });
+        renderCategoryLegend();
+    }
+    let chartCategories = [];
+    function renderCategoryLegend() {
+        const legend = $("#wrapped-category-legend");
+        if (!legend) return;
+        const colors = chartColors();
+        legend.innerHTML = chartCategories.map(([name,count], index) =>
+            '<div class="legend-item"><span><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' +
+            colors[index % colors.length] + ';margin-right:8px"></span>' + escapeHTML(name) +
+            '</span><strong>' + count.toLocaleString("en-US") + '</strong></div>'
+        ).join("");
+    }
     function renderWrappedCharts() {
         if (!window.Chart) return;
         const timeline = Array.isArray(data.timeline) ? data.timeline : [];
@@ -23,31 +73,27 @@
             const category = item.category || "Uncategorized";
             categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
         });
-        const categories = [...categoryCounts.entries()].sort((a,b) => b[1] - a[1]);
+        chartCategories = [...categoryCounts.entries()].sort((a,b) => b[1] - a[1]);
         const totalNode = $("#category-chart-total");
         if (totalNode) totalNode.textContent = timeline.length.toLocaleString("en-US");
-        const legend = $("#wrapped-category-legend");
-        if (legend) legend.innerHTML = categories.map(([name,count], index) =>
-            '<div class="legend-item"><span><span aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' +
-            chartPalette[index % chartPalette.length] + ';margin-right:8px"></span>' + escapeHTML(name) +
-            '</span><strong>' + count.toLocaleString("en-US") + '</strong></div>'
-        ).join("");
+        renderCategoryLegend();
         const busiestIndex = monthCounts.indexOf(Math.max(...monthCounts));
         const busiest = $("#busiest-month-main");
         if (busiest) busiest.textContent = monthCounts[busiestIndex] ? monthNames[busiestIndex] + " · " + monthCounts[busiestIndex] : "—";
+        const colors = chartColors();
         const donutCanvas = $("#wrapped-category-doughnut");
-        if (donutCanvas) new Chart(donutCanvas, {
+        if (donutCanvas) categoryChart = new Chart(donutCanvas, {
             type: "doughnut",
-            data: { labels: categories.map(entry => entry[0]), datasets: [{ data: categories.map(entry => entry[1]), backgroundColor: chartPalette, borderColor: "#11151a", borderWidth: 3, hoverOffset: 5 }] },
+            data: { labels: chartCategories.map(entry => entry[0]), datasets: [{ data: chartCategories.map(entry => entry[1]), backgroundColor: colors, borderColor: "#11151a", borderWidth: 3, hoverOffset: 5 }] },
             options: { responsive: true, maintainAspectRatio: false, cutout: "68%", plugins: {
                 legend: { display: false },
                 tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
             } }
         });
         const barCanvas = $("#wrapped-monthly-bar");
-        if (barCanvas) new Chart(barCanvas, {
+        if (barCanvas) monthlyChart = new Chart(barCanvas, {
             type: "bar",
-            data: { labels: monthNames, datasets: [{ data: monthCounts, backgroundColor: "rgba(142,166,255,.76)", hoverBackgroundColor: "#b5c3ff", borderRadius: 4, maxBarThickness: 38 }] },
+            data: { labels: monthNames, datasets: [{ data: monthCounts, backgroundColor: colors[0] + "e6", hoverBackgroundColor: colors[1], borderRadius: 4, maxBarThickness: 38 }] },
             options: { responsive: true, maintainAspectRatio: false, plugins: {
                 legend: { display: false },
                 tooltip: { backgroundColor: "#202630", titleColor: "#fff", bodyColor: "#d9deea", padding: 11 }
@@ -55,6 +101,10 @@
                 x: { grid: { display: false }, ticks: { color: "#8996b0", maxRotation: 0, autoSkip: false } },
                 y: { beginAtZero: true, grid: { color: "rgba(160,170,190,.12)" }, ticks: { color: "#8996b0", precision: 0 } }
             } }
+        });
+        document.querySelectorAll(".chart-theme-select").forEach(select => {
+            select.value = activeChartTheme;
+            select.addEventListener("change", () => updateChartTheme(select.value));
         });
     }
 
