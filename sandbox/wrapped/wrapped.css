@@ -1,3 +1,46 @@
+:root {
+    /* colors */
+    --brand-blue: #1a3acc;
+    --dark-blue: #001c9b;
+    --very-dark-blue: #000e4e;
+    --cool-blue: #e0e9fe;
+    --magenta: #ab1acc;
+    --fuchsia: #84017e;
+    --blood-red: #600000;
+    --dim-red: #ee0202;
+    --legacy: #008080;
+    --java: #1ACCAB;
+    --pale-blue: #a6aaf4;
+    --robin: #A5C4DB;
+    --golden: #ccab1a;
+    --burlywood: #DEB887;
+    --safety-green: #BBFF32;
+    --bright-green: #14E158;
+    --mint-green: #2e8c5f;
+    --pale-olive: #648476;
+    --bright-orange: rgba(255, 111, 63, 0.5);
+    --orange: #ff6f3f;
+    --dark-olive: #1a1e1c;
+    --black: #0a0c0e;
+    --white: #ffffff;
+    --base-bright: #f0f4f7;
+    --bright-grey: #f2f2f2;
+    --light-grey: #cfcfcf;
+    --warm-grey: #818181;
+    --metal: #5a6771;
+    --ever-green: #142a2d;
+    --deep-green: #0A202E;
+    --warm-black: #2D2828;
+    --deep-root: #004161;
+    --euphoria: #00050f;
+    /* properties */
+    --font-base-size: 14px;
+    --font-small-size: 12px;
+    --font-tiny-size: 10px;
+    --font-micro-size: 8px;
+}
+
+
 /* 2026 Wrapped — page layer.
    Shared typography, navigation, and base palette are inherited from the site.
    Timeline structure follows the Kickstarter-style example in sandbox/writing. */
@@ -490,6 +533,7 @@
     overflow: hidden;
     border: 4px solid #181818e8;
     margin: 10px auto;
+    /* make this conditional to the LEFT and RIGHT to be snug left or right depending on the post */
 }
 
 .wrapped-detail[hidden] {
@@ -522,6 +566,24 @@
     border: 1px dashed var(--line, rgba(224, 233, 254, .14));
     border-radius: 8px;
     color: #8996b0;
+}
+
+.timeline__divider--launched--journalism {
+    background-color: var(--euphoria);
+    color: var(--white);
+    box-shadow: -1px 4px 42px rgba(55, 55, 55, .25);
+}
+
+.timeline__divider--launched--journalism:hover {
+    background-color: #03041e;
+    color: var(--white);
+    box-shadow: -1px 4px 42px rgba(55, 55, 55, .5);
+    transition: all ease 0.5s, box-shadow ease 0.5s;
+}
+
+.timeline__divider--launched--journalism .timeline__divider_content,
+.timeline__divider--launched--journalism .timeline__divider_content h2 {
+    color: var(--cool-blue) !important;
 }
 
 .collection-grid,
