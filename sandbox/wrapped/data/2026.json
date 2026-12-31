@@ -453,7 +453,22 @@
         }
       ],
       "status": "researched",
-      "origin": "generated"
+      "origin": "generated",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/Fuknutz/status/2028588166152622292",
+            "title": "Early dramatic footage from the opening morning of Operation Epic Fury",
+            "caption": "Among the first dramatic clips shared from the morning the U.S. and Israeli attack on Iran began.",
+            "text": "",
+            "author": "Fuknutz (@Fuknutz)",
+            "dateLabel": "March 2, 2026",
+            "sourceUrl": "https://x.com/Fuknutz/status/2028588166152622292"
+          }
+        ]
+      }
     },
     {
       "id": "mar-blizzard",
