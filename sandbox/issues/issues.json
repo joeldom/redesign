@@ -648,6 +648,60 @@
           "details": [
             "Revisit it only when there is a specific interaction or utility to develop"
           ]
+        },
+        {
+          "id": "javapool-roguelike",
+          "title": "JavaPool — Canvas billiards × roguelike deckbuilder",
+          "type": "experiment",
+          "priority": 3,
+          "stage": "backlog",
+          "description": "Explore a faithful JavaScript browser-game recreation of the classic JavaPool billiards experience, then combine its skill-based pool play with the run-building synergies and escalating challenges of Balatro.",
+          "tags": [
+            "JavaScript",
+            "Canvas",
+            "JavaPool",
+            "billiards",
+            "Balatro",
+            "game physics",
+            "roguelike"
+          ],
+          "links": [
+            {
+              "label": "JavaPool — Java Game Programming for Dummies, Chapter 4",
+              "url": "https://elhacker.info/manuales/Lenguajes%20de%20Programacion/Java/Java%20Ebooks/Java%20Game%20Programming%20For%20Dummies.pdf#page=85",
+              "external": true
+            },
+            {
+              "label": "Classic Pool Game — JavaScript / Canvas reference",
+              "url": "https://github.com/henshmi/Classic-Pool-Game",
+              "external": true
+            },
+            {
+              "label": "Balatro — Steam",
+              "url": "https://store.steampowered.com/app/2379780/Balatro/",
+              "external": true
+            },
+            {
+              "label": "New Yahoo! — historical Java applet pool project",
+              "url": "https://github.com/sharivan/ny",
+              "external": true
+            }
+          ],
+          "context": {
+            "summary": "A browser-based pool game that preserves the recognizable feel of the original JavaPool applet while using a modern JavaScript implementation. The second layer borrows the structural appeal of Balatro: runs, scoring targets, collectible modifiers, and combinations that change how a table is played.",
+            "rationale": "The original JavaPool chapter documents a compact, understandable simulation loop: active Ball objects, collision and edge/path interception checks, ball-to-ball and ball-to-cushion responses, friction/deceleration, and pocket influence. Reconstructing those behaviors provides a concrete fidelity target without carrying forward obsolete applet technology. Balatro supplies a strong model for replayability and synergistic modifiers, but the billiards shot should remain readable and skill-driven.",
+            "desiredOutcome": "A playable JavaScript prototype with convincing cue aiming, ball motion, collisions, cushions, friction, and pocketing; a clear visual identity; and an initial roguelike scoring/modifier loop that makes repeated racks meaningfully different."
+          },
+          "details": [
+            "Research the original JavaPool implementation and available source material before coding. The Java Game Programming for Dummies Chapter 4 description identifies the core objects and methods: Ball collection, updateBalls(), edgeIntercept(), pathIntercept(), bounce(), collide(), decel(), and Hole.influence(). The book references a CD-ROM for the complete source, so verify whether that code is legitimately available rather than assuming the PDF contains it.",
+            "Treat this as a recreation of behavior and feel, not a literal Java-to-JavaScript port. Preserve the recognizable table, ball arrangement, aiming interaction, shot response, collision behavior, friction, and pocketing; document any differences discovered during reference research.",
+            "Use vanilla JavaScript and HTML Canvas 2D for the table and moving balls. Keep game rules/state separate from rendering and input so physics can be tested independently. Use requestAnimationFrame for presentation with a fixed-step simulation accumulator for stable physics.",
+            "Physics investigation: circle-circle collision resolution, cushion reflection/restitution, friction and rolling slowdown, pocket capture, cue impulse, shot power, and continuous collision detection or substeps to prevent fast balls tunneling through one another. Evaluate whether spin, English, and more detailed rail behavior are worth adding after the baseline feels right.",
+            "Rendering/input investigation: devicePixelRatio-aware canvas sizing, high-DPI rendering, pointer-based aim and drag controls, cue/trajectory preview, motion trails or subtle impact feedback, responsive table scaling, and optional OffscreenCanvas only if profiling shows a real need. Keep interface text, menus, and card controls in semantic HTML rather than drawing the entire UI into canvas.",
+            "Build the Balatro-inspired layer around pool rather than replacing it: rack/round targets, chip scoring, escalating blinds or table challenges, a small selection of persistent run modifiers, and combinations that reward particular shots or patterns. Explore Joker-like modifiers, table conditions, cue upgrades, ball variants, and challenge rules; keep effects legible and avoid making outcomes feel random or pay-to-win.",
+            "Prototype in stages: (1) accurate single-table sandbox, (2) turn/rack rules and scoring, (3) modifier draft and run progression, (4) presentation/audio polish, (5) optional AI opponent or local pass-and-play. Do not start with multiplayer or backend infrastructure.",
+            "Study the reference implementations for algorithms and architecture, not as assets or code to copy blindly. Check each repository's license and preserve attribution/notice requirements if any code is reused."
+          ]
         }
       ]
     },
