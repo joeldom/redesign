@@ -705,7 +705,11 @@
             "Prototype in layers: (1) one satisfying table and reliable billiards physics; (2) pocket detection and basic score values; (3) positive/negative balls and multiplier/penalty resolution; (4) a small effect pool and the eight-ball trigger experiment; (5) score targets, between-rack choices, and run progression. Each layer should be enjoyable and testable before the next is added.",
             "Keep the implementation lightweight and extensible: vanilla JavaScript and Canvas 2D for the table, with simulation, input, game state, and scoring/effect resolution kept separate. Use a fixed-step physics update for stable simulation and semantic HTML for surrounding controls. Avoid backend, multiplayer, and elaborate meta-progression in the initial prototype.",
             "Treat Balatro as a secondary reference for readable scoring combinations and synergistic modifiers, not as a template that requires cards or a deckbuilding interface. Defer other adjacent references for now; review them only if they answer a specific design question."
-          ]
+          ],
+          "preview": {
+            "url": "https://henshmi.github.io/Classic-Pool-Game/",
+            "title": "Classic Pool Game — live demo"
+          }
         }
       ]
     },
