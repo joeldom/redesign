@@ -1061,6 +1061,48 @@
       "status": "researched"
     },
     {
+      "id": "jul-dark-souls-empire-state-climbers-meme",
+      "date": "2026-07-11",
+      "dateLabel": "July 11, 2026 · 4:08 PM ET",
+      "month": 7,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "Dark Souls players react to the Empire State Building climbers",
+      "summary": "A Dark Souls-flavored meme riffs on the couple who climbed the Empire State Building, framing the stunt through the familiar language of Souls players and messages.",
+      "detail": "A crossover of real-world spectacle and Dark Souls community humor, using the game's player-message culture as the punchline.",
+      "tags": [
+        "Dark Souls",
+        "Berserk Souls",
+        "Empire State Building",
+        "meme",
+        "gaming",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "Berserk Souls · original post on X",
+          "url": "https://x.com/berserksouls/status/2076035799662125324"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/berserksouls/status/2076035799662125324",
+            "title": "Dark Souls players · Empire State Building climbers meme",
+            "caption": "A Dark Souls player-message meme referencing the couple who climbed the Empire State Building.",
+            "text": "",
+            "author": "Berserk Souls (@berserksouls)",
+            "dateLabel": "July 11, 2026",
+            "sourceUrl": "https://x.com/berserksouls/status/2076035799662125324"
+          }
+        ]
+      }
+    },
+    {
       "id": "jul-clancy-trial",
       "date": "2026-07-27",
       "dateLabel": "July 27 – September 4, 2026",
