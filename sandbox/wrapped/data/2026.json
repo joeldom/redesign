@@ -1605,6 +1605,41 @@
       }
     },
     {
+      "id": "sep-nepal-mountain-collapse-viral-video",
+      "date": "2026-09-29",
+      "dateLabel": "September 29, 2026",
+      "month": 9,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "A dramatic Nepal mountain-collapse video goes viral",
+      "summary": "A striking clip showing what appears to be an enormous mountainside giving way spreads across social media, framed as a catastrophic collapse in Nepal.",
+      "detail": "The footage circulated widely around September 28–29 and was linked in social posts to Nepal's Himalayan region. The specific viral clip's location and authenticity were not reliably established; a fact-check published October 1 identified the widely shared version as AI-generated and misleadingly presented as real footage. Keep this entry as a record of the viral moment, not as confirmation that the depicted collapse occurred. Nepal did experience separate, real landslide and glacial-debris disasters in 2026, but those should remain distinct events.",
+      "tags": [
+        "Nepal",
+        "mountain collapse",
+        "landslide",
+        "viral video",
+        "AI-generated media",
+        "social media"
+      ],
+      "links": [
+        {
+          "label": "Original viral post referenced by CyberPeace",
+          "url": "https://x.com/ptravidwivedi/status/2104934750595219494"
+        },
+        {
+          "label": "CyberPeace · fact-check (October 1, 2026)",
+          "url": "https://cyberpeace.org/resources/blogs/factcheck-ai-generated-video-falsely-shared-as-footage-of-landslide-in-nepal"
+        },
+        {
+          "label": "Asianet Newsable · viral footage coverage (September 28, 2026)",
+          "url": "https://newsable.asianetnews.com/gallery/world/nepal-landslide-viral-video-huge-mountain-slope-suddenly-collapses-as-deadly-rains-ravage-country-8725lz4"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "oct-radiohead-kid-a-26",
       "date": "2026-10-02",
       "dateLabel": "October 2, 2026 · 26th anniversary",
