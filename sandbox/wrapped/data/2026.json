@@ -1509,6 +1509,47 @@
       "origin": "curated"
     },
     {
+      "id": "sep-sad-pigeon-pushed-to-limit-meme",
+      "date": "2026-09-19",
+      "dateLabel": "September 19, 2026 · 6:56 AM ET",
+      "month": 9,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "The sad pigeon: pushed to your limit",
+      "summary": "The sad pigeon meme captures the feeling of being pushed to your limit while life keeps testing how much more you can take.",
+      "detail": "A quietly relatable, melancholy meme about reaching the edge of your patience and still having to deal with whatever life throws at you next.",
+      "tags": [
+        "sad pigeon",
+        "life",
+        "relatable",
+        "meme",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "The Figen · original post on X",
+          "url": "https://x.com/TheFigen_/status/2101264165687959954"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/TheFigen_/status/2101264165687959954",
+            "title": "The sad pigeon · life keeps testing you",
+            "caption": "The sad pigeon meme about being pushed to your limit and life continuing to test you.",
+            "text": "",
+            "author": "The Figen (@TheFigen_)",
+            "dateLabel": "September 19, 2026",
+            "sourceUrl": "https://x.com/TheFigen_/status/2101264165687959954"
+          }
+        ]
+      }
+    },
+    {
       "id": "oct-radiohead-kid-a-26",
       "date": "2026-10-02",
       "dateLabel": "October 2, 2026 · 26th anniversary",
