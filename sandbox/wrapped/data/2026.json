@@ -1250,6 +1250,47 @@
       "origin": "generated"
     },
     {
+      "id": "sep-boyfriend-alarm-meltdown-meme",
+      "date": "2026-09-02",
+      "dateLabel": "September 2, 2026 · 5:00 PM ET",
+      "month": 9,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "The boyfriend alarm system",
+      "summary": "A woman breaks down over her boyfriend's absurdly elaborate alarm setup, with the alarms' complexity and relentless noise becoming the joke.",
+      "detail": "A relationship-and-tech frustration meme: one person's overengineered alarm routine has become so stressful that stopping it is its own ordeal.",
+      "tags": [
+        "alarm",
+        "relationships",
+        "technology",
+        "meme",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "Your Anon News · original post on X",
+          "url": "https://x.com/YourAnonNews/status/2095255443115479057"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/YourAnonNews/status/2095255443115479057",
+            "title": "The boyfriend alarm system meme",
+            "caption": "A woman overwhelmed by her boyfriend's elaborate, relentless alarm setup.",
+            "text": "",
+            "author": "Your Anon News (@YourAnonNews)",
+            "dateLabel": "September 2, 2026",
+            "sourceUrl": "https://x.com/YourAnonNews/status/2095255443115479057"
+          }
+        ]
+      }
+    },
+    {
       "id": "sep-onimusha-launch",
       "date": "2026-09-04",
       "dateLabel": "September 4, 2026",
