@@ -2193,6 +2193,46 @@
           }
         ]
       }
+    },
+    {
+      "id": "dec-lunyfor-podcat-new-year",
+      "date": "2026-12-31",
+      "dateLabel": "December 31, 2026 · 2:19 AM ET",
+      "month": 12,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "Podcat wishes everyone a great New Year",
+      "summary": "A New Year's greeting from Podcat, shared by Lunyfor on X.",
+      "detail": "A small, feel-good meme moment to close out the year: Podcat wishing everyone a great New Year.",
+      "tags": [
+        "Podcat",
+        "New Year",
+        "meme",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "Lunyfor · original post on X",
+          "url": "https://x.com/Lunyfor/status/2138535431012601982"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/Lunyfor/status/2138535431012601982",
+            "title": "Podcat wishes everyone a great New Year",
+            "caption": "Lunyfor shares Podcat's New Year's greeting.",
+            "text": "",
+            "author": "Lunyfor (@Lunyfor)",
+            "dateLabel": "December 31, 2026",
+            "sourceUrl": "https://x.com/Lunyfor/status/2138535431012601982"
+          }
+        ]
+      }
     }
   ],
   "prompts": [
