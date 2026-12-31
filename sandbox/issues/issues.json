@@ -678,6 +678,11 @@
               "external": true
             },
             {
+              "label": "Classic Pool Game — live demo",
+              "url": "https://henshmi.github.io/Classic-Pool-Game/",
+              "external": true
+            },
+            {
               "label": "Balatro — scoring synergies reference",
               "url": "https://store.steampowered.com/app/2379780/Balatro/",
               "external": true
@@ -690,7 +695,7 @@
           },
           "details": [
             "Use Rack and Slay as the primary design reference. Study how it turns billiards into a single-player roguelite through short challenges, changing conditions, collectible effects, and build synergies. Borrow the useful design pattern—not its dungeon theme, rules, presentation, or implementation.",
-            "Use the Classic Pool Game repository as the technical reference for JavaScript, Canvas 2D, aiming, ball motion, collisions, cushions, friction, and pocket detection. Inspect its structure and license before deciding whether to rebuild from the ideas, adapt it, or fork it. Its CPU opponent is not part of this concept.",
+            "Use the Classic Pool Game repository as the technical reference for JavaScript, Canvas 2D, aiming, ball motion, collisions, cushions, friction, and pocket detection. Review the [source repository](https://github.com/henshmi/Classic-Pool-Game) alongside its [live demo](https://henshmi.github.io/Classic-Pool-Game/) to evaluate the actual interaction and implementation before deciding whether to rebuild from the ideas, adapt it, or fork it. Its CPU opponent is not part of this concept.",
             "Define the game as a solo score-attack experience. The table, shot opportunities, scoring targets, and effects provide the challenge; there is no CPU opponent, opponent turn phase, multiplayer requirement, or traditional competitive 8-ball rule set in the initial design.",
             "Make pocket scoring the central system. Give balls and pockets simple, composable properties such as base point values, multipliers, bonuses, penalties, and triggered effects. Resolve the outcome after the balls settle, with a clear and consistent order for applying effects.",
             "Build risk/reward into the table layout and scoring. For example, a negative-value ball may be worth pocketing if the same shot can send three multiplier balls into pockets. The interesting decision is whether the combined outcome is worth the cost—not simply avoiding every negative object.",
