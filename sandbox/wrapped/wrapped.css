@@ -665,8 +665,7 @@
     min-height: 230px;
     display: flex;
     align-items: center;
-    border-top: 1px solid rgba(224, 233, 254, .12);
-    background: #080a0d;
+    background: radial-gradient(ellipse at 10% 10%, rgba(26, 61, 13, 0.55), transparent 55%), linear-gradient(135deg, #000634, #080b12 72%);
 }
 
 .wrapped-footer-inner {
@@ -709,6 +708,17 @@
 }
 
 .wrapped-footer nav a:hover {
+    color: #fff;
+}
+
+.wrapped-footer .wrapped-back-top {
+    grid-column: 2;
+    justify-self: end;
+    color: var(--cool-blue, #E0E9FE);
+    text-decoration: none;
+}
+
+.wrapped-footer .wrapped-back-top:hover {
     color: #fff;
 }
 
@@ -826,6 +836,10 @@
     }
     .wrapped-footer nav {
         grid-column: 1;
+    }
+    .wrapped-footer .wrapped-back-top {
+        grid-column: 1;
+        justify-self: start;
     }
 }
 
