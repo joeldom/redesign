@@ -1,11 +1,15 @@
-(function () {
+(function() {
     "use strict";
-    const DATA_URL = "/redesign/sandbox/wrapped/data/2026.json";
+    const DATA_URL = "./data/2026.json";
     const $ = (selector, root = document) => root.querySelector(selector);
-    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    const escapeHTML = value => String(value ? ? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
     }[char]));
-    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     let data = null;
     let activeChip = "";
     let sameDayOnly = false;
@@ -66,7 +70,7 @@
     function renderWrappedCharts() {
         if (!window.Chart) return;
         const timeline = Array.isArray(data.timeline) ? data.timeline : [];
-        const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const monthCounts = monthNames.map((_, index) => timeline.filter(item => Number(item.month) === index + 1).length);
         const categoryCounts = new Map();
         timeline.forEach(item => {
@@ -113,11 +117,11 @@
         $("#prompt-total").textContent = data.prompts.length;
         $("#timeline-count").textContent = data.timeline.length + " public markers";
         $("#wrapped-stats").innerHTML = [
-            ["12","Months"],
-            [data.timeline.length,"Public markers"],
-            [data.categories.length,"Categories"],
-            [data.prompts.length,"Memory prompts"]
-        ].map(([value,label]) => '<div class="wrapped-stat"><span class="stat-value">' + value +
+            ["12", "Months"],
+            [data.timeline.length, "Public markers"],
+            [data.categories.length, "Categories"],
+            [data.prompts.length, "Memory prompts"]
+        ].map(([value, label]) => '<div class="wrapped-stat"><span class="stat-value">' + value +
             '</span><span class="stat-label">' + label + '</span></div>').join("");
         $("#year").textContent = data.meta.year;
     }
@@ -130,7 +134,7 @@
         $("#category-chips").innerHTML = '<button class="category-chip" type="button" data-category="" aria-pressed="true">All</button>' +
             '<button class="category-chip category-chip--utility" type="button" data-action="actual-all" aria-pressed="false">Actual All</button>' +
             data.categories.map(category => '<button class="category-chip" type="button" data-category="' + escapeHTML(category.label) +
-            '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("") +
+                '" aria-pressed="false">' + escapeHTML(category.label) + '</button>').join("") +
             '<button class="category-chip category-chip--utility" type="button" data-action="same-day" aria-pressed="false">Same Day</button>' +
             '<button class="category-chip category-chip--utility" type="button" data-action="detailed" aria-pressed="false">Detailed</button>';
     }
@@ -212,7 +216,7 @@
             ((type === "tweet" || type === "twitter" || type === "x") ? src : "");
         return '<figure class="wrapped-media-item">' + content + caption +
             (sourceLink ? '<a class="wrapped-media-source" href="' + escapeHTML(sourceLink) +
-            '" target="_blank" rel="noopener noreferrer">Open original ↗</a>' : "") + '</figure>';
+                '" target="_blank" rel="noopener noreferrer">Open original ↗</a>' : "") + '</figure>';
     }
 
     function mediaMarkup(media) {
@@ -286,7 +290,7 @@
         );
         const visible = orderedTimeline.filter(item =>
             (actualAll || !(item.tags || []).some(tag => String(tag).toLowerCase() === "nsfw")) &&
-            (!query || [item.title,item.summary,item.category,...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
+            (!query || [item.title, item.summary, item.category, ...(item.tags || [])].join(" ").toLowerCase().includes(query)) &&
             (!category || item.category === category) &&
             (!month || String(item.month) === month) &&
             (!sameDayOnly || (sameDayCounts.get(item.date) || 0) > 1)
