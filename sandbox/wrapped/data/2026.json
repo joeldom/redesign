@@ -1132,6 +1132,46 @@
       "origin": "curated"
     },
     {
+      "id": "jul-printer-meltdown-meme",
+      "date": "2026-07-30",
+      "dateLabel": "July 30, 2026 · 1:36 AM ET",
+      "month": 7,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "The printer meltdown",
+      "summary": "A woman has a full-on meltdown over her printers in a chaotic clip that became a meme.",
+      "detail": "A snapshot of everyday tech frustration taken to an absurd extreme: the printer trouble is the whole punchline.",
+      "tags": [
+        "printers",
+        "technology",
+        "meme",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "MAGA X Times · original post on X",
+          "url": "https://x.com/MAGA_X_Times/status/2082701972927390059"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/MAGA_X_Times/status/2082701972927390059",
+            "title": "The printer meltdown meme",
+            "caption": "A viral-style clip of a woman losing it over her printers.",
+            "text": "",
+            "author": "MAGA X Times (@MAGA_X_Times)",
+            "dateLabel": "July 30, 2026",
+            "sourceUrl": "https://x.com/MAGA_X_Times/status/2082701972927390059"
+          }
+        ]
+      }
+    },
+    {
       "id": "aug-ohio-flooding",
       "date": "2026-08-12",
       "dateLabel": "August 12–17, 2026",
