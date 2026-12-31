@@ -1029,6 +1029,42 @@
       "status": "researched"
     },
     {
+      "id": "jul-anthrocon-pittsburgh-20-years",
+      "date": "2026-07-02",
+      "dateLabel": "July 2–5, 2026",
+      "month": 7,
+      "category": "Places",
+      "type": "event",
+      "origin": "curated",
+      "title": "Anthrocon celebrates 20 years in Pittsburgh",
+      "summary": "Anthrocon returns to the David L. Lawrence Convention Center for its 20th year in Pittsburgh, bringing thousands of furry-fandom attendees downtown for four days of panels, art, performances, dances, the annual fursuit parade, and a public block party.",
+      "detail": "Anthrocon moved to Pittsburgh in 2006, making 2026 its 20th anniversary in the city. The 2026 theme was “Critters, Cryptids & Curses.” The July 4 fursuit parade and following Penn Avenue block party were major public-facing highlights, turning the convention into a distinctly Pittsburgh summer spectacle.",
+      "tags": [
+        "Pittsburgh",
+        "Anthrocon",
+        "furry fandom",
+        "convention",
+        "David L. Lawrence Convention Center",
+        "20th anniversary",
+        "fursuit parade"
+      ],
+      "links": [
+        {
+          "label": "VisitPITTSBURGH · 20th anniversary announcement",
+          "url": "https://www.visitpittsburgh.com/media/press-releases/anthrocon-2026-celebrates-milestone-20th-anniversary-in-pittsburgh/"
+        },
+        {
+          "label": "Anthrocon · 2026 schedule",
+          "url": "https://www.anthrocon.org/schedule-2026/"
+        },
+        {
+          "label": "WPXI · Anthrocon returns for its 20th anniversary",
+          "url": "https://www.wpxi.com/news/local/anthrocon-returning-pittsburgh-its-20th-anniversary/3FRSTKVDFVBBRM4IJD6TFRU4GU/?outputType=amp"
+        }
+      ],
+      "status": "researched"
+    },
+    {
       "id": "jul-america250",
       "date": "2026-07-04",
       "dateLabel": "July 4, 2026",
@@ -1603,6 +1639,40 @@
           }
         ]
       }
+    },
+    {
+      "id": "sep-pittsburgh-parallel-parking-championship",
+      "date": "2026-09-19",
+      "dateLabel": "September 19, 2026",
+      "month": 9,
+      "category": "Places",
+      "type": "event",
+      "origin": "curated",
+      "title": "The Pittsburgh Parallel Parking Championship",
+      "summary": "Pittsburgh's homegrown parallel-parking competition puts precision driving on display, with competitors squeezing their cars into a marked street-side space and being scored on the quality of the park.",
+      "detail": "Founded by Dan Leber and friends in 2021, the Pittsburgh championship helped inspire a wave of similar community parking contests in other cities. By 2026, the event had grown well beyond its original group of friends and family, with more than 200 competitors expected. A September 2026 Road & Track feature described Pittsburgh as the starting point for this new wave of parallel-parking competitions. “Precision Parking World Cup” works as a playful shorthand, but the event's name is the Pittsburgh Parallel Parking Championship.",
+      "tags": [
+        "Pittsburgh",
+        "parallel parking",
+        "parking championship",
+        "precision driving",
+        "local culture"
+      ],
+      "links": [
+        {
+          "label": "Road & Track · Parallel-parking competitions are all the rage",
+          "url": "https://www.roadandtrack.com/news/a73655393/parallel-parking-competitions-pittsburgh-portland-philadelphia/"
+        },
+        {
+          "label": "WQED · Pittsburgh Parallel Parking Championship",
+          "url": "https://www.youtube.com/watch?v=T0DwxwYnX8g"
+        },
+        {
+          "label": "Pittsburgh Parallel Parking Championship",
+          "url": "https://pghparkingchamp.com"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "sep-nepal-mountain-collapse-viral-video",
