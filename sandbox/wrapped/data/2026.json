@@ -727,6 +727,46 @@
       "origin": "generated"
     },
     {
+      "id": "may-design-inspiration-cat",
+      "date": "2026-05-13",
+      "dateLabel": "May 13, 2026",
+      "month": 5,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "The design inspiration cat",
+      "summary": "The first entry in the design-inspiration cat collection, saved from ComputerLove_ on X.",
+      "detail": "A cat post kept as a visual reference for design inspiration.",
+      "tags": [
+        "cat",
+        "design inspiration",
+        "meme",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "ComputerLove_ · original post on X",
+          "url": "https://x.com/ComputerLove_/status/2054702965420924961"
+        }
+      ],
+      "status": "curated",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/ComputerLove_/status/2054702965420924961",
+            "title": "The design inspiration cat",
+            "caption": "The first cat saved to the design-inspiration collection.",
+            "text": "",
+            "author": "ComputerLove_ (@ComputerLove_)",
+            "dateLabel": "May 13, 2026",
+            "sourceUrl": "https://x.com/ComputerLove_/status/2054702965420924961"
+          }
+        ]
+      }
+    },
+    {
       "id": "may-ebola",
       "date": "2026-05-17",
       "dateLabel": "May 17, 2026",
