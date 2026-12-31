@@ -658,46 +658,64 @@
     color: var(--cool-blue, #E0E9FE);
 }
 
+/* Wrapped footer — typography and layout matched to the Issues footer. */
 .wrapped-footer {
+    position: relative;
+    z-index: 1;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
     border-top: 1px solid rgba(224, 233, 254, .12);
     background: #080a0d;
 }
 
 .wrapped-footer-inner {
+    width: 100%;
+    padding: 38px var(--page-gutter, 4vw);
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 20px;
-    align-items: end;
-    width: min(1120px, calc(100% - 48px));
-    margin: auto;
-    padding: 40px 0 32px;
+    gap: 1.5rem;
+    align-items: center;
 }
 
-.footer-mark {
+.wrapped-footer .footer-mark {
     color: #e0e9fe;
-    font-size: 1.15rem;
+    font-size: var(--text-brand, 1.53rem);
+    letter-spacing: .12em;
     text-decoration: none;
 }
 
-.footer-note {
-    color: #8996b0;
-    font-size: .82rem;
+.wrapped-footer .footer-mark strong {
+    font-weight: 900;
+    letter-spacing: .152rem;
+}
+
+.wrapped-footer .footer-note {
+    margin: .3rem 0 0;
+    color: var(--muted, #8996b0);
+    font-size: var(--text-large, 1.5rem);
 }
 
 .wrapped-footer nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1.4rem;
+    font-size: var(--text-large, 1.5rem);
 }
 
 .wrapped-footer nav a {
     color: var(--cool-blue, #E0E9FE);
-    font-size: .85rem;
+    text-decoration: none;
+}
+
+.wrapped-footer nav a:hover {
+    color: #fff;
 }
 
 .wrapped-footer small {
     grid-column: 1 / -1;
     color: #758198;
+    font-size: var(--text-body, 1.25rem);
 }
 
 .visually-hidden {
