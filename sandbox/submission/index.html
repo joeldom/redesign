@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Submission — Joel Dombek</title>
+    <meta name="description" content="A working project space for a reusable submission experience and shared message-processing foundation.">
+    <meta name="author" content="Joel Dombek">
+    <meta name="theme-color" content="#0a0c0e">
+    <meta property="og:url" content="https://joeldom.github.io/redesign/sandbox/submission/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Submission — Joel Dombek">
+    <meta property="og:description" content="A reusable submission experience for messages, inquiries, feedback, and opportunities.">
+    <meta property="og:image" content="https://joeldom.github.io/asset/chip-logo.png">
+    <meta property="og:image:alt" content="Joel Dombek logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Submission — Joel Dombek">
+    <meta name="twitter:description" content="A reusable submission experience for messages, inquiries, feedback, and opportunities.">
+    <meta name="twitter:image" content="https://joeldom.github.io/asset/chip-logo.png">
+    <link rel="canonical" href="https://joeldom.github.io/redesign/sandbox/submission/">
+    <link rel="icon" href="https://joeldom.github.io/asset/favicon/64x64.png" sizes="64x64">
+    <link rel="stylesheet" href="../index/v3/index.css">
+    <link rel="stylesheet" href="../../greybox/css/coma.css">
+    <link rel="stylesheet" href="../../css/tao.css">
+    <link rel="stylesheet" href="../../css/lib.css">
+    <link rel="stylesheet" href="../../css/sandbox.css">
+    <link rel="stylesheet" href="../../css/packet.css">
+    <link rel="stylesheet" href="../../css/prompt.css">
+    <link rel="stylesheet" href="../../../../style-guide/css/theme.css">
+    <link rel="stylesheet" href="../issues/issues.css">
+    <link rel="stylesheet" href="submission.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://joeldom.github.io/14-redesign/js/modernizr.min.js"></script>
+    <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery.js?ver=1.11.3"></script>
+    <script src="https://www.joeldombek.com/blog/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.2.1"></script>
+</head>
+<body id="issues" class="dark-mode">
+    <span id="top" class="top-anchor" aria-hidden="true"></span>
+    <div class="wrapper">
+        <div id="navbar" class="navbar navbar-fixed-top headroom" role="banner">
+            <div>
+                <a class="navbar-brand" href="https://joeldom.github.io/">JOEL<strong>DOMBEK</strong></a>
+                <nav class="navbar-responsive-collapse" aria-label="Primary navigation">
+                    <ul class="nav navbar-nav pull-right">
+                        <li><a href="https://joeldom.github.io/redesign/">Home</a></li>
+                        <li><a href="https://joeldom.github.io/redesign/all/">Work</a></li>
+                        <li><a href="https://joeldom.github.io/redesign/sandbox/">Sandbox</a></li>
+                        <li><a href="https://joeldom.github.io/resume/">Resume</a></li>
+                    </ul>
+                </nav>
+                <button type="button" class="navbar-toggle" aria-label="Navigation menu">
+                    <span class="ventnav" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                            <path d="M7.776 0.8V8.54H.037L7.776.8Zm0 8.63v7.74H.037l7.74-7.74Zm0 8.63v7.74H.037l7.74-7.74ZM16.407.8v7.74H8.667l7.74-7.74Zm0 8.63v7.74H8.667l7.74-7.74Zm0 8.63v7.74H8.667l7.74-7.74ZM25.037.8v7.74h-7.74l7.74-7.74Zm0 8.63v7.74h-7.74l7.74-7.74Zm0 8.63v7.74h-7.74l7.74-7.74Z" fill="#C5C5C5"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+        <section class="issues-intro" aria-labelledby="page-title">
+            <p class="eyebrow">Sandbox / Project / Submission</p>
+            <h1 id="page-title">Submission<em>.</em></h1>
+            <p class="lede">A shared foundation for receiving messages, inquiries, feedback, and opportunities. The project explores a consistent submission experience and a reusable way to validate, process, and deliver incoming information.</p>
+            <div class="issues-intro-links">
+                <a href="#overview">Overview ↓</a>
+                <a href="#direction">Current direction ↓</a>
+                <a href="#structure">Structure ↓</a>
+                <a href="#work">Work items ↓</a>
+                <a href="#references">References ↓</a>
+                <a href="https://joeldom.github.io/redesign/sandbox/issues/">Issues &amp; Work ↗</a>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="overview" aria-labelledby="overview-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">00 / Overview</p>
+                    <h2 id="overview-title">Project overview</h2>
+                    <p class="issues-note">Submission is a project-level starting point for a reusable message and inquiry workflow—not a standalone CRM or a replacement for the existing Contact and Issues experiences.</p>
+                </div>
+                <span class="count">Early concept</span>
+            </div>
+            <div class="submission-grid">
+                <article class="submission-card">
+                    <p class="eyebrow">Purpose</p>
+                    <h3>One shared foundation</h3>
+                    <p>Support different submission experiences through common validation, contact handling, anti-bot protection, payload normalization, and delivery.</p>
+                </article>
+                <article class="submission-card">
+                    <p class="eyebrow">Initial scope</p>
+                    <h3>Message-first POC</h3>
+                    <p>Accept structured fields, freeform messages, contact methods, URLs, and automatically captured page context. Defer file uploads and account authorization.</p>
+                </article>
+                <article class="submission-card">
+                    <p class="eyebrow">Constraint</p>
+                    <h3>Keep it lightweight</h3>
+                    <p>Build around the existing static-site and Bluehost shared-hosting setup. No database or persistent message store in the initial proof of concept.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="direction" aria-labelledby="direction-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / Current direction</p>
+                    <h2 id="direction-title">What we're building</h2>
+                </div>
+                <span class="count">Working decisions</span>
+            </div>
+            <div class="submission-panel">
+                <h3>Submission experiences</h3>
+                <div class="submission-chips">
+                    <span>Contact</span><span>Issue reporting</span><span>Engagement</span>
+                </div>
+                <p>Each experience defines its own purpose and fields while using shared processing where it makes sense.</p>
+            </div>
+            <div class="submission-panel">
+                <h3>Shared processing</h3>
+                <div class="submission-steps">
+                    <span>Validate</span><span>Normalize</span><span>Protect</span><span>Route</span><span>Deliver</span>
+                </div>
+                <p>Common server-side functions should handle request validation, sanitization, anti-bot checks, rate limiting, payload formatting, and email delivery.</p>
+            </div>
+            <div class="submission-panel">
+                <h3>Initial delivery</h3>
+                <p>Static frontend → PHP endpoint → authenticated SMTP → private inbox. Keep submission-specific endpoints separate while extracting reusable processing functions.</p>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="structure" aria-labelledby="structure-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / Structure</p>
+                    <h2 id="structure-title">Submission model</h2>
+                    <p class="issues-note">Keep the initial payload predictable. Expand the accepted data types only when a real use case requires it.</p>
+                </div>
+            </div>
+            <div class="submission-grid submission-grid--two">
+                <article class="submission-card">
+                    <h3>Accept in the POC</h3>
+                    <ul>
+                        <li>Submission type and category</li>
+                        <li>Name, organization, and role</li>
+                        <li>Multiple communication methods</li>
+                        <li>Preferred response method</li>
+                        <li>Subject and freeform message</li>
+                        <li>External URLs and references</li>
+                        <li>Originating page and submission context</li>
+                    </ul>
+                </article>
+                <article class="submission-card">
+                    <h3>Defer for later</h3>
+                    <ul>
+                        <li>File uploads and attachments</li>
+                        <li>OAuth and account connections</li>
+                        <li>Persistent submission storage</li>
+                        <li>Conversation history or CRM features</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="submission-note">
+                <strong>Keep these distinctions:</strong> a message is submitted content; a reference is a URL to an existing resource; an attachment is a file that must be received, validated, stored or processed, and delivered. A provided contact method is not necessarily verified, and a preferred method is not proof of ownership.
+            </div>
+        </section>
+
+        <section class="catalog-section" id="work" aria-labelledby="work-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / Work</p>
+                    <h2 id="work-title">Initial work items</h2>
+                </div>
+                <span class="count">Starter checklist</span>
+            </div>
+            <div class="submission-work-list">
+                <article class="submission-work-item">
+                    <span class="submission-work-status">01</span>
+                    <div><h3>Audit Contact and Issues implementations</h3><p>Identify existing PHP delivery, validation, anti-bot, context-capture, and communication-field logic worth reusing.</p></div>
+                </article>
+                <article class="submission-work-item">
+                    <span class="submission-work-status">02</span>
+                    <div><h3>Define the shared submission envelope</h3><p>Agree on the common payload structure and the fields that remain specific to each submission type.</p></div>
+                </article>
+                <article class="submission-work-item">
+                    <span class="submission-work-status">03</span>
+                    <div><h3>Build the message-first POC</h3><p>Keep the first implementation to structured fields, a message, contact methods, references, and captured context.</p></div>
+                </article>
+                <article class="submission-work-item">
+                    <span class="submission-work-status">04</span>
+                    <div><h3>Document future extensions</h3><p>Record attachment handling, account verification, and ongoing conversation management without implementing them yet.</p></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="references" aria-labelledby="references-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">04 / References</p>
+                    <h2 id="references-title">Related work</h2>
+                </div>
+            </div>
+            <div class="submission-links">
+                <a href="https://joeldom.github.io/redesign/contact/">Contact <span>Existing contact experience ↗</span></a>
+                <a href="https://joeldom.github.io/redesign/sandbox/issues/">Issues &amp; Work <span>Issue reporting and project register ↗</span></a>
+                <a href="https://github.com/joeldom/redesign/tree/gh-pages/sandbox/submission/">Repository directory <span>Source files and project notes ↗</span></a>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="notes" aria-labelledby="notes-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">05 / Notes</p>
+                    <h2 id="notes-title">Open questions</h2>
+                </div>
+            </div>
+            <ul class="submission-open-list">
+                <li>Which common functions can be extracted without destabilizing Contact or Issues?</li>
+                <li>How should provided and verified communication methods be represented consistently?</li>
+                <li>What limits and safeguards should apply if attachment support is added later?</li>
+                <li>Should future submissions be routed by category, destination, or both?</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="submission-footer">
+        <a href="https://joeldom.github.io/redesign/sandbox/">Sandbox</a>
+        <span>Submission / Working project</span>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector(".navbar-toggle");
+            const nav = document.querySelector(".navbar-responsive-collapse");
+            if (!toggle || !nav) return;
+            toggle.addEventListener("click", function () {
+                const expanded = toggle.getAttribute("aria-expanded") === "true";
+                toggle.setAttribute("aria-expanded", String(!expanded));
+                nav.classList.toggle("in", !expanded);
+            });
+        })();
+    </script>
+</body>
+</html>
