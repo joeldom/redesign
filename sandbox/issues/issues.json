@@ -143,6 +143,11 @@
               "label": "Resume repository",
               "url": "https://github.com/joeldom/resume",
               "external": true
+            },
+            {
+              "label": "2027 Career Initiative #65",
+              "url": "https://github.com/joeldom/redesign/issues/65",
+              "external": true
             }
           ],
           "context": {
@@ -175,6 +180,11 @@
             {
               "label": "Current main page",
               "url": "https://joeldom.github.io/redesign/"
+            },
+            {
+              "label": "2027 Career Initiative #65",
+              "url": "https://github.com/joeldom/redesign/issues/65",
+              "external": true
             }
           ],
           "context": {
@@ -369,6 +379,79 @@
               "completed": true,
               "text": "Added the Sports tag to the Pittsburgh NFL Draft entry while preserving its existing local, place, and event tags."
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career-initiative",
+      "title": "2027 Career Initiative & Opportunity Pipeline",
+      "area": "Career development",
+      "priority": 1,
+      "description": "Build a focused, repeatable system for making a meaningful career step forward in 2027: clarify positioning across product design, UX/UI, front-end and emerging agentic development; broaden opportunity discovery; centralize job tracking; evaluate fit and effort; and align the main page, resume, portfolio, and professional profiles around the value offered to employers.",
+      "items": [
+        {
+          "id": "career-next-step",
+          "title": "2027 Career Initiative — Positioning, Opportunity Pipeline & Next Step",
+          "type": "feature",
+          "priority": 1,
+          "stage": "active",
+          "description": "Make a deliberate career step forward by building a coherent candidate proposition and an operating system for discovering, evaluating, prioritizing, and pursuing the right opportunities. Connect the main page and resume work to a broader strategy for target roles, employers, opportunity tracking, and time allocation.",
+          "tags": [
+            "career",
+            "job search",
+            "positioning",
+            "product design",
+            "UX/UI",
+            "front-end",
+            "agentic development",
+            "opportunity pipeline"
+          ],
+          "links": [
+            {
+              "label": "GitHub issue #65 — Career Initiative",
+              "url": "https://github.com/joeldom/redesign/issues/65",
+              "external": true
+            },
+            {
+              "label": "Main page — 2027 rework",
+              "url": "https://joeldom.github.io/redesign/"
+            },
+            {
+              "label": "Resume",
+              "url": "https://joeldom.github.io/resume/"
+            },
+            {
+              "label": "Work catalog",
+              "url": "https://joeldom.github.io/redesign/all/"
+            },
+            {
+              "label": "About content issue #49",
+              "url": "https://github.com/joeldom/redesign/issues/49",
+              "external": true
+            },
+            {
+              "label": "Issues & Work register",
+              "url": "https://joeldom.github.io/redesign/sandbox/issues/"
+            }
+          ],
+          "context": {
+            "summary": "An umbrella initiative to turn the existing portfolio, resume, and design/implementation work into a coherent career strategy and a disciplined opportunity pipeline. The objective is a strong next career step, not simply a higher volume of applications.",
+            "rationale": "A fragmented process across job boards, spreadsheets, recruiter emails, and Gmail makes it difficult to compare opportunities, confirm submission status, allocate effort, and learn from outcomes. At the same time, a changing market is creating adjacent opportunities across product design, UX/UI, front-end implementation, design engineering, and AI-enabled or agentic workflows. A joined-up strategy is needed to identify where the user's combination of skills creates distinctive value and how to communicate that value in employer-relevant terms.",
+            "desiredOutcome": "A validated set of target role and company hypotheses; a clear, evidence-backed candidate narrative; a centralized opportunity register with fit/effort scoring and follow-up; broader and evaluated search channels; and aligned main-page, resume, profile, and case-study materials supported by a sustainable weekly operating rhythm."
+          },
+          "details": [
+            "Career direction and positioning: define the next step in terms of role scope, business problems, team environment, growth, and practical constraints. Test adjacent lanes such as product design, UX/UI, design engineering/front-end, design systems, prototyping, and AI-enabled product or agent workflow work against real market demand rather than assuming every title is an equally good fit.",
+            "Candidate narrative: connect product/UI/UX design, front-end implementation, visual and brand thinking, systems work, technical communication, and emerging agentic coding / AI-assisted workflows into a coherent proposition. Explain the value in terms of employer needs and demonstrated outcomes, not as an unfocused list of skills.",
+            "Opportunity discovery: audit current channels and broaden beyond LinkedIn. Identify relevant job boards, specialist product/design networks, company career pages, recruiter channels, and referrals. Track which sources produce relevant roles, noise, duplicates, and useful conversations; do not assume the name of any previously used secondary platform until verified.",
+            "Opportunity register: replace the fragmented spreadsheet / email / Gmail process with one maintained pipeline. Capture company, role, source URL, date found, location/remote expectations, compensation, requirements, recruiter/contact, stage, next action, follow-up date, tailored materials, correspondence context, and outcome.",
+            "Submission integrity: track duplicate postings, repeat recruiter outreach, prior submissions, right-to-represent / representation status, and written submission confirmations. A recruiter conversation or authorization should not be treated as proof that an application was submitted.",
+            "Fit and effort scoring: assess role fit, directional career value, company/team fit, evidence available, compensation and practical constraints, opportunity quality, and the effort required for research, tailoring, networking, and interviews. Use a weighted score or tiers to distinguish deep pursuit, selective pursuit, monitor, and pass.",
+            "Candidate assets: treat the main page, resume, Work catalog, case studies, About/Writing, and professional profiles as one connected experience with distinct jobs. The main page establishes identity and point of view; the resume summarizes relevant experience; case studies demonstrate decisions and outcomes; profiles create discovery and reinforce the same narrative.",
+            "Agentic and AI-enabled work: demonstrate practical workflows and implementation depth through concrete examples, clearly distinguishing personal contribution, tools used, and limitations. Position this capability as an extension of product/design/engineering value rather than relying on hype or unsupported claims.",
+            "Time and operating rhythm: set a realistic weekly allocation for discovery, screening, applications, networking, asset improvements, and interview preparation. Maintain an active shortlist with next actions; review pipeline health weekly and role/channel traction monthly.",
+            "Learning loop: track qualified opportunities, progression rates, response and interview conversion, time spent per opportunity, channel quality, and feedback from recruiters/interviews. Use evidence to refine role hypotheses, positioning, and the scoring model; do not treat raw application volume as the primary success metric.",
+            "Initial sequence: audit existing assets and search artifacts; define target-role hypotheses and practical constraints; identify current channels and verify the platforms already used; design the register and scoring rubric; migrate active/recent opportunities where practical; build a target-company list; then align the main page, resume, profiles, and case studies to the validated direction."
           ]
         }
       ]
