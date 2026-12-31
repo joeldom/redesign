@@ -1,0 +1,177 @@
+/* Submission — project page layer.
+   Reuses the shared sandbox and Issues & Work foundations. */
+
+#issues .submission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+}
+
+#issues .submission-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#issues .submission-card,
+#issues .submission-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(224, 233, 254, .055), rgba(224, 233, 254, .018));
+}
+
+#issues .submission-card h3,
+#issues .submission-panel h3,
+#issues .submission-work-item h3 {
+    margin: 0 0 .65rem;
+    color: #e0e9fe;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+#issues .submission-card p,
+#issues .submission-panel p,
+#issues .submission-work-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+
+#issues .submission-card ul {
+    margin: .75rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+
+#issues .submission-card li + li,
+#issues .submission-open-list li + li {
+    margin-top: .4rem;
+}
+
+#issues .submission-panel + .submission-panel {
+    margin-top: 12px;
+}
+
+#issues .submission-chips,
+#issues .submission-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1rem 0;
+}
+
+#issues .submission-chips span,
+#issues .submission-steps span {
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: #e0e9fe;
+    font-size: .9rem;
+}
+
+#issues .submission-steps span {
+    color: #c9ff6a;
+}
+
+#issues .submission-note {
+    margin-top: 12px;
+    padding: 18px 22px;
+    border-left: 2px solid #5370f2;
+    background: rgba(224, 233, 254, .035);
+    color: var(--muted);
+    font-size: var(--text-body, 1.15rem);
+}
+
+#issues .submission-note strong {
+    color: #e0e9fe;
+    font-weight: 500;
+}
+
+#issues .submission-work-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+}
+
+#issues .submission-work-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+#issues .submission-work-status {
+    color: #8299ff;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#issues .submission-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#issues .submission-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: #e0e9fe;
+    text-decoration: none;
+}
+
+#issues .submission-links a span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+#issues .submission-links a:hover {
+    border-color: #5370f2;
+}
+
+#issues .submission-open-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--muted);
+    font-size: var(--text-body, 1.25rem);
+}
+
+#issues .submission-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+#issues .submission-footer a {
+    color: #e0e9fe;
+}
+
+@media (max-width: 767px) {
+    #issues .submission-grid,
+    #issues .submission-grid--two,
+    #issues .submission-links {
+        grid-template-columns: 1fr;
+    }
+
+    #issues .submission-card,
+    #issues .submission-panel {
+        padding: 19px;
+    }
+
+    #issues .submission-footer {
+        flex-wrap: wrap;
+    }
+}
