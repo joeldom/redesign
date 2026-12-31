@@ -2,7 +2,7 @@
   "meta": {
     "schemaVersion": "1.0.0",
     "title": "Issues & Work",
-    "label": "Working register · Dec 2026 · EXO added",
+    "label": "Working register · Dec 2026 · 2027 social previews added",
     "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion. Concepts & future states are retained ideas, not release commitments."
   },
   "workstreams": [
@@ -560,6 +560,68 @@
       "priority": 3,
       "description": "Reduce drift across shared styling and understand the assets that the live site actually depends on.",
       "items": [
+        {
+          "id": "social-preview-2027",
+          "title": "2027 social previews — Index, Wrapped & Issues",
+          "type": "feature",
+          "priority": 1,
+          "stage": "active",
+          "description": "Create a coordinated 2027 social-preview system for the three sibling landing pages—Sandbox Index, 2026 Wrapped, and Issues & Work. Replace the current generic chip-logo-only previews with richer, page-specific compositions built around a reusable 2027 microchip identity. Each preview should communicate what the page is, why it matters, and how it fits into the broader JOELDOMBEK / redesign ecosystem when shared in Discord, X, Facebook, and other link-preview surfaces.",
+          "tags": [
+            "2027",
+            "social preview",
+            "Open Graph",
+            "SEO",
+            "microchip",
+            "branding",
+            "Index",
+            "Wrapped",
+            "Issues"
+          ],
+          "links": [
+            {
+              "label": "Sandbox Index",
+              "url": "https://joeldom.github.io/redesign/sandbox/index/"
+            },
+            {
+              "label": "2026 Wrapped",
+              "url": "https://joeldom.github.io/redesign/sandbox/wrapped/"
+            },
+            {
+              "label": "Issues & Work",
+              "url": "https://joeldom.github.io/redesign/sandbox/issues/"
+            },
+            {
+              "label": "2027 microchip asset issue #58",
+              "url": "https://github.com/joeldom/redesign/issues/58",
+              "external": true
+            },
+            {
+              "label": "Figma ↔ GPT workflow issue #59",
+              "url": "https://github.com/joeldom/redesign/issues/59",
+              "external": true
+            }
+          ],
+          "context": {
+            "summary": "The Index, Wrapped, and Issues pages are related public-facing entry points into the next phase of the site. They should feel like siblings: a shared 2027 visual identity and microchip motif, with a distinct visual and message for each destination. The Index represents the directory and map of the work; Wrapped is the year-end time capsule and release moment; Issues & Work is the living project register and forward-looking development hub. The current chip-logo image provides brand recognition but not enough context or visual information to make each shared link compelling.",
+            "rationale": "These previews are often the first impression someone gets when a page is pasted into a chat or social feed. A generic logo does not explain the destination, the 2027 edition, or the value of opening the link. A coordinated set can make the three pages recognizable as one ecosystem while giving each a clear purpose. The immediate deadline is the year-end Wrapped release: design should be ready for sharing as close to the New Year as practical, with the same system then carried across the Index and Issues pages.",
+            "desiredOutcome": "A reusable Figma-led 2027 chip identity and three finished, page-specific social-preview images; concise platform-ready copy for each page; correct page-specific Open Graph and Twitter/X card metadata, canonical URLs, descriptions, and image alt text; and verified previews in Discord, X, and Facebook link-sharing contexts."
+          },
+          "details": [
+            "Shared visual system: develop the detailed 2027 microchip illustration as the central recurring asset. It should read as an intentional 2027 edition mark, not merely a year badge or generic circuit-board decoration. Explore a master illustration plus compact and integrated variants. Preserve enough internal technical detail to reward closer inspection while keeping the silhouette, 2027 marking, and JOELDOMBEK / redesign identity legible at preview scale.",
+            "Sibling-page relationship: keep a consistent visual grammar across all three previews—chip treatment, brand signature, typography, color language, and layout logic—while giving each page its own title, supporting descriptor, and page-specific visual emphasis. Avoid three unrelated compositions and avoid making the pages look interchangeable.",
+            "Sandbox Index — proposed message: “A map of the work, experiments, and systems behind JOELDOMBEK.” Supporting line: “Explore projects, prototypes, tools, and the ideas shaping the next iteration.” The preview should signal discovery, breadth, and navigation through the work.",
+            "2026 Wrapped — proposed message: “2026 WRAPPED — A year, collected.” Supporting line: “A personal time capsule of the moments, media, releases, and internet culture that shaped the year.” Keep this one especially release-ready and celebratory; it is the immediate year-end publishing priority. The page title and preview should make clear that this is a curated year-in-review, not a generic analytics report.",
+            "Issues & Work — proposed message: “What’s being built next.” Supporting line: “The living register of priorities, features, experiments, and ideas moving JOELDOMBEK into 2027.” The preview should communicate that this is an active, evolving project hub and a window into the work ahead.",
+            "Release and sharing channels: prepare the images and copy for Discord (including embeds in announcement or community channels), X / Twitter posts and link cards, and Facebook posts/link previews. Also keep the assets compatible with standard Open Graph consumers and other platforms that unfurl shared URLs, so the same metadata can serve additional destinations without a separate image for every network.",
+            "Image production: use a reliable landscape social-card composition, with 1200 × 630 px as the primary Open Graph export target. Keep important text and the chip within safe margins because platforms crop or scale previews differently. Export optimized PNG or JPG as appropriate, retain a high-quality editable Figma source, and define predictable filenames and paths under the shared asset repository.",
+            "Metadata and SEO: give each page its own accurate title, concise description, canonical URL, Open Graph title/description/type/url/image/image-alt fields, and X/Twitter card metadata. Use a large-image card where supported. Ensure the metadata describes the actual page rather than repeating generic site copy. Social preview images improve presentation and share clarity; do not treat Open Graph tags as a direct search-ranking shortcut. Support discoverability with clear page titles, useful descriptions, semantic page content, canonical URLs, and consistent branding.",
+            "Figma source and traceability: build the chip and preview layouts from reusable, clearly named components/variants in the design file. Link the source file and specific component/node references from the work record when available. Document which component produced each export, its intended page, dimensions, format, and destination path. Use issue #59 to establish the wider Figma ↔ GPT component workflow; do not block the immediate export on completing that broader workflow.",
+            "Verification: inspect each page's actual head metadata and confirm that its image URL resolves publicly. Test the shared URLs in Discord, X, and Facebook preview/debug tools where available; verify title, description, image, crop, and cache behavior. Re-scrape or refresh platform caches after final metadata changes. Check both desktop and mobile feed/chat presentation, including small-size legibility.",
+            "Priority and sequencing: complete the Wrapped preview first for the December 31 / New Year release window, then carry the same system across the Sandbox Index and Issues & Work. The three pages should be treated as one coordinated 2027 identity task, not three independent redesigns.",
+            "Completion criteria: approved shared 2027 chip direction; page-specific preview composition and copy for Index, Wrapped, and Issues; source components and exports traceable in Figma; correct per-page metadata and canonical URLs; successful link-preview checks on the intended platforms; and documented asset paths so later updates do not require recreating the system."
+          ]
+        },
         {
           "id": "style-reconciliation",
           "title": "Reconcile Style-guide, Coma, Tao and Theme styles",
