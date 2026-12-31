@@ -2,7 +2,7 @@
   "meta": {
     "schemaVersion": "1.0.0",
     "title": "Issues & Work",
-    "label": "Working register · Dec 2026 · Wrapped added",
+    "label": "Working register · Dec 2026 · EXO added",
     "note": "Priorities are provisional. Stages describe current planning assumptions, not verified task completion. Concepts & future states are retained ideas, not release commitments."
   },
   "workstreams": [
@@ -1003,6 +1003,67 @@
             "If the Contact and Issue PHP endpoints remain on Bluehost, give them a dedicated Bluehost-hosted subdomain (for example api.joeldombek.com) with its own DNS record and update the frontend endpoint URLs and CORS allowlist; do not assume the apex domain can simultaneously serve GitHub Pages and the Bluehost PHP document root",
             "Stage the change with a recoverable DNS snapshot and rollback plan, verify root/www redirects, HTTPS, canonical/social metadata, all critical routes and assets, form submissions, and the existing /redesign/ and /resume/ project URLs",
             "Retire the portable FTP copy only after the GitHub-hosted root is verified in production"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exo-personal-agent",
+      "title": "EXO — External Communicator & Personal Agent",
+      "area": "Agent ecosystem",
+      "priority": 1,
+      "description": "Develop EXO as a personal external communicator: an umbrella agent that carries useful context about the person it represents and helps translate intent into clear, appropriate communication and action across languages, people, channels, and everyday workflows. Translation is an entry point, not the product boundary.",
+      "items": [
+        {
+          "id": "exo-external-communicator",
+          "title": "EXO — External Communicator & Personal Agent",
+          "type": "feature",
+          "priority": 1,
+          "stage": "planned",
+          "description": "Explore and define EXO as a personal communication layer and modular agent system. Start with practical, human-facing communication—especially workplace conversations across language barriers—then build toward a broader assistant that can understand context, represent preferences, coordinate follow-ups, and operate purpose-built tools with appropriate permission.",
+          "tags": [
+            "EXO",
+            "personal agent",
+            "communication",
+            "translation",
+            "context",
+            "orchestration",
+            "local models"
+          ],
+          "links": [
+            {
+              "label": "EXO / Work overview",
+              "url": "https://joeldom.github.io/redesign/all/"
+            },
+            {
+              "label": "GitHub issue #63",
+              "url": "https://github.com/joeldom/redesign/issues/63",
+              "external": true
+            },
+            {
+              "label": "Model evaluation issue #57",
+              "url": "https://github.com/joeldom/redesign/issues/57",
+              "external": true
+            }
+          ],
+          "context": {
+            "summary": "EXO is envisioned as an external communicator: a system that can carry and apply a useful model of the person it represents—how they communicate, what they know, what they prefer, what they are trying to accomplish, and where their boundaries are. Rather than acting as a generic chatbot or a translation utility, EXO would sit between the person and the communication or task at hand, helping preserve intent while adapting the delivery to the audience, language, channel, and situation. The Ghost in the Shell analogy is conceptual: an externalized interface to identity, context, and agency, not a literal digital copy of a person.",
+            "rationale": "A great deal of everyday friction comes from the gap between what someone means and what they can practically communicate or coordinate in the moment. Language differences are one visible example, but tone, missing context, social expectations, fragmented channels, time, and follow-through create similar problems. A useful personal agent should do more than convert words: it should help understand the situation, identify what needs a response, prepare communication that sounds appropriate to its owner, and keep the exchange moving without quietly taking control away from them. Treating EXO as an umbrella system also gives its individual capabilities a coherent identity and architecture instead of creating a disconnected collection of small bots.",
+            "desiredOutcome": "A clear EXO concept and product direction, an initial communication workflow that can be prototyped and evaluated, a modular skills/orchestration architecture, explicit personal-context and permission boundaries, and a grounded cloud/local/hybrid model strategy. The first result should be useful in a real communication situation while leaving room for EXO to grow into a broader personal agent."
+          },
+          "details": [
+            "Core idea and identity: define EXO as an external communicator and personal agent that can represent the user's communication preferences, relevant context, intent, and boundaries. Distinguish this from a general-purpose assistant, a simple chatbot, or a standalone translation app. Keep the Ghost in the Shell reference as a conceptual influence around externalized identity and agency, not as a literal product claim.",
+            "First practical use case — workplace communication: help conversations continue when participants do not share a strong common language. Go beyond literal translation by considering intent, tone, context, formality, workplace vocabulary, and what the other person needs to understand. Support incoming-message interpretation, response drafting in the appropriate language, and checking the meaning or tone before a message is sent.",
+            "Communication triage and follow-through: help sort incoming messages by person, channel, urgency, and required action; surface what needs attention; draft or suggest replies; identify unanswered questions; and help manage follow-ups so conversations do not stall. Make it possible to move between work, family, friends, and other contexts without treating every conversation as interchangeable.",
+            "Status, availability, and coordination: support practical messages such as availability updates, schedule changes, delayed responses, handoffs, reminders, and simple coordination. Explore how EXO could help communicate a person's current status without exposing more personal information than the situation requires.",
+            "Personal context and voice: establish what context is useful to retain—communication style, preferred phrasing, language ability, recurring people and roles, work terminology, active commitments, and relevant preferences. Separate stable preferences from temporary situation context. The goal is not to imitate a person indiscriminately; it is to help express their actual intent more consistently.",
+            "Umbrella agent and modular skills: keep EXO as the coordinating layer, with capabilities that can be invoked independently or composed as needed. Initial skill candidates include translation and interpretation, message drafting, inbox/message triage, follow-up tracking, scheduling and availability, status communication, research/context retrieval, and purpose-built tools for specific work or everyday needs.",
+            "Architecture and orchestration: define how the top-level agent identifies intent, selects the right skill, supplies only the context that skill needs, and returns a result for review or action. Explore skill interfaces, shared context contracts, tool permissions, routing, error handling, and how multiple skills hand work between one another without losing the original intent.",
+            "Trust, privacy, and autonomy: make the distinction between suggesting, drafting, preparing, and sending explicit. Establish which actions require confirmation, what can be automated, how uncertainty is surfaced, and how a person can inspect or correct the context being used. Consider per-person, per-channel, and per-task boundaries; minimize retained or transmitted data; and avoid allowing one context to leak into another.",
+            "Interaction model and channels: explore how EXO is accessed in the flow of communication rather than requiring the user to constantly open a separate chat. Consider message surfaces, notifications, quick actions, review queues, voice, and channel integrations. Keep the interaction lightweight for simple tasks while making deeper context available when needed.",
+            "Model strategy — cloud, local, and hybrid: evaluate models against the actual EXO tasks rather than relying on general benchmark rankings. Compare nuanced multilingual interpretation, tone preservation, long-context reasoning, message classification, drafting quality, retrieval, tool use, structured output, latency, cost, privacy, reliability, and hardware fit. Determine which tasks benefit from cloud models, which can run locally, and when routing or fallback between them makes sense.",
+            "Prototype and evaluation: choose one narrow, repeatable communication workflow and test it with realistic examples. Measure whether the proposed message preserves intent, uses an appropriate tone and language, asks for clarification when context is missing, and avoids taking an action without the required approval. Record failure cases and use them to shape context, skill boundaries, and model selection.",
+            "Longer-term direction: allow EXO to grow from communication assistance into a broader personal operating layer for coordinating information, people, and purpose-built tools. New capabilities should attach to the same personal context, orchestration, and trust model rather than expanding into an unbounded assistant with unclear authority."
           ]
         }
       ]
