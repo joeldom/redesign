@@ -559,6 +559,50 @@
       "origin": "generated"
     },
     {
+      "id": "mar-mac-mini-vince-mcmahon",
+      "date": "2026-03-23",
+      "dateLabel": "March 23, 2026 · 8:07 PM ET",
+      "month": 3,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "The Mac mini local-AI spending meme",
+      "summary": "A Vince McMahon reaction meme pokes fun at people spending hundreds of dollars on Mac minis to run local AI models when cloud access to Claude or GPT can cost around $20 a month.",
+      "detail": "A snapshot of the local-versus-cloud AI debate: the joke frames the Mac mini purchase as overkill compared with a relatively inexpensive cloud subscription. It is one use of the established Vince McMahon crying meme, not the origin of the format. The post's timestamp is March 24, 2026 at 00:07 UTC, which is March 23 at 8:07 PM Eastern.",
+      "tags": [
+        "Vince McMahon",
+        "WWE",
+        "meme",
+        "Mac mini",
+        "local AI",
+        "Claude",
+        "GPT",
+        "cloud AI"
+      ],
+      "links": [
+        {
+          "label": "David Onchain · original post on X",
+          "url": "https://x.com/davidonchainx/status/2036233287115460852"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/davidonchainx/status/2036233287115460852",
+            "title": "Vince McMahon meme · Mac mini local-AI spending",
+            "caption": "David Onchain's post using the Vince McMahon reaction meme to joke about Mac minis for local AI versus cloud subscriptions.",
+            "text": "",
+            "author": "David Onchain (@davidonchainx)",
+            "dateLabel": "March 23, 2026",
+            "sourceUrl": "https://x.com/davidonchainx/status/2036233287115460852"
+          }
+        ]
+      }
+    },
+    {
       "id": "apr-artemis",
       "date": "2026-04-01",
       "dateLabel": "April 1–10, 2026",
