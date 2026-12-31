@@ -736,6 +736,45 @@
       "origin": "generated"
     },
     {
+      "id": "may-joe-rogan-recaps-meme",
+      "date": "2026-05-28",
+      "dateLabel": "May 28, 2026 · 2:12 PM ET",
+      "month": 5,
+      "category": "Internet",
+      "type": "meme",
+      "origin": "curated",
+      "title": "Joe Rogan Recaps meme post",
+      "summary": "A meme post from Joe Rogan Recaps, kept as a snapshot of the internet humor that surfaced during the year.",
+      "detail": "The original X post is preserved as the reference; the entry is intentionally kept broad rather than adding context that isn't needed for the memory.",
+      "tags": [
+        "Joe Rogan Recaps",
+        "meme",
+        "internet culture"
+      ],
+      "links": [
+        {
+          "label": "Joe Rogan Recaps · original post on X",
+          "url": "https://x.com/JoeRoganRecaps/status/2060061636518691263"
+        }
+      ],
+      "status": "researched",
+      "media": {
+        "items": [
+          {
+            "type": "tweet-embed",
+            "provider": "x",
+            "src": "https://x.com/JoeRoganRecaps/status/2060061636518691263",
+            "title": "Joe Rogan Recaps · meme post",
+            "caption": "A Joe Rogan Recaps meme post from May 28, 2026.",
+            "text": "",
+            "author": "Joe Rogan Recaps (@JoeRoganRecaps)",
+            "dateLabel": "May 28, 2026",
+            "sourceUrl": "https://x.com/JoeRoganRecaps/status/2060061636518691263"
+          }
+        ]
+      }
+    },
+    {
       "id": "jun-onimusha-date",
       "date": "2026-06-02",
       "dateLabel": "June 2, 2026",
@@ -1654,36 +1693,6 @@
       ]
     },
     {
-      "id": "nov-jensen-huang-leaves-nvidia",
-      "date": "2026-11-12",
-      "dateLabel": "November 12, 2026",
-      "month": 11,
-      "category": "World",
-      "type": "event",
-      "origin": "curated",
-      "title": "Jensen Huang leaves NVIDIA",
-      "summary": "After more than three decades at the company he co-founded, Jensen Huang resigns as NVIDIA's CEO and leaves its board. The AI industry briefly has to imagine a world without its leather-jacketed overlord.",
-      "detail": "NVIDIA announced that Huang's resignation was effective immediately. CFO Colette Kress was appointed interim CEO while the board began searching for a permanent successor. This was a departure from the company's leadership—not a quiet retirement from the GPU business. The plot twist would arrive less than two weeks later.",
-      "tags": [
-        "Jensen Huang",
-        "NVIDIA",
-        "CEO resignation",
-        "AI",
-        "tech news"
-      ],
-      "links": [
-        {
-          "label": "NVIDIA · resignation announcement (November 12, 2026)",
-          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition/"
-        },
-        {
-          "label": "CBS News · timeline of the resignation and return",
-          "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/"
-        }
-      ],
-      "status": "researched"
-    },
-    {
       "id": "nov-microsoft-365-outage",
       "date": "2026-11-12",
       "dateLabel": "November 12–13, 2026",
@@ -1713,6 +1722,36 @@
       ],
       "status": "researched",
       "origin": "curated"
+    },
+    {
+      "id": "nov-jensen-huang-leaves-nvidia",
+      "date": "2026-11-12",
+      "dateLabel": "November 12, 2026",
+      "month": 11,
+      "category": "World",
+      "type": "event",
+      "origin": "curated",
+      "title": "Jensen Huang leaves NVIDIA",
+      "summary": "After more than three decades at the company he co-founded, Jensen Huang resigns as NVIDIA's CEO and leaves its board. The AI industry briefly has to imagine a world without its leather-jacketed overlord.",
+      "detail": "NVIDIA announced that Huang's resignation was effective immediately. CFO Colette Kress was appointed interim CEO while the board began searching for a permanent successor. This was a departure from the company's leadership—not a quiet retirement from the GPU business. The plot twist would arrive less than two weeks later.",
+      "tags": [
+        "Jensen Huang",
+        "NVIDIA",
+        "CEO resignation",
+        "AI",
+        "tech news"
+      ],
+      "links": [
+        {
+          "label": "NVIDIA · resignation announcement (November 12, 2026)",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition/"
+        },
+        {
+          "label": "CBS News · timeline of the resignation and return",
+          "url": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/"
+        }
+      ],
+      "status": "researched"
     },
     {
       "id": "nov-faa-ground-stop",
