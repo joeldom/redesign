@@ -1,0 +1,3 @@
+# Keep the Wrapped runtime out of automatic Prettier rewrites.
+# Its syntax and formatting are maintained deliberately.
+sandbox/wrapped/wrapped.js
